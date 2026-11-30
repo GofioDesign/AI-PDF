@@ -255,13 +255,13 @@
   // mientras la tabla está a la vista…). Si no, el mismo mensaje cambia de
   // texto durante el scroll y sale repetido (Perplexity).
   function keyText(src) {
-    const ui = [...src.querySelectorAll(REMOVE)];
-    let text = src.textContent || '';
-    for (const n of ui) {
-      if (ui.some((o) => o !== n && o.contains(n))) continue;
-      const t = n.textContent;
-      if (t) text = text.replace(t, '');
-    }
+    const ui = new Set(src.querySelectorAll(REMOVE));
+    if (!ui.size) return (src.textContent || '').trim();
+    const walker = document.createTreeWalker(src, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (ui.has(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+    });
+    let text = '';
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) if (n.nodeType === 3) text += n.data;
     return text.trim();
   }
 
