@@ -12,7 +12,15 @@
   const framesOnly = !!globalThis.__aiPdfFramesOnly;
   delete globalThis.__aiPdfFramesOnly;
   const ARTIFACT_HOST = /(^|\.)claudeusercontent\.com$/;
-  if (framesOnly && !ARTIFACT_HOST.test(location.hostname)) return null;
+  // Los documentos about:srcdoc (las «mesas de trabajo» de un diseño) no tienen
+  // host propio: cuenta el origen que heredan.
+  const hostOf = (o) => { try { return new URL(o).hostname; } catch { return ''; } };
+  const inArtifact = (w) => ARTIFACT_HOST.test(w.location.hostname) || ARTIFACT_HOST.test(hostOf(w.origin));
+  if (framesOnly) {
+    if (!inArtifact(window)) return null;
+    // Si el marco padre es del mismo artefacto, ya lo lee él (ver artboards)
+    try { if (window.parent !== window && inArtifact(window.parent)) return null; } catch {}
+  }
 
   // ---------------------------------------------------------------------------
   // Adaptadores por sitio. `items` devuelve los nodos de mensaje en orden;
@@ -421,6 +429,58 @@
       }
     } catch (err) {
       console.warn('[IA → PDF]', err);
+    }
+  }
+
+  // c') Marco de un artefacto de Claude. Los diseños pintan cada página
+  // («mesa de trabajo») en un iframe srcdoc del mismo origen: se copia el
+  // contenido de esos iframes y se deja fuera la interfaz del lienzo.
+  if (framesOnly) {
+    const boards = (doc, depth = 0) => {
+      const out = [];
+      for (const f of doc.querySelectorAll('iframe')) {
+        if (f.getAttribute('aria-hidden') === 'true') continue;
+        const r = f.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) continue;
+        let d = null;
+        try { d = f.contentDocument; } catch {}
+        if (!d?.body) continue;
+        const inner = depth < 3 ? boards(d, depth + 1) : [];
+        if (inner.length) out.push(...inner);
+        else if (d.body.innerText.trim()) out.push(d.body);
+      }
+      return out;
+    };
+    const found = boards(document);
+    if (found.length) {
+      // Cada página tal cual se ve (HTML ya pintado, con sus estilos y sin
+      // scripts), para que la vista de impresión la muestre con su diseño
+      const pages = found.map((b) => {
+        const d = b.ownerDocument;
+        const root = d.documentElement.cloneNode(true);
+        root.querySelectorAll('script, noscript, base').forEach((n) => n.remove());
+        const head = root.querySelector('head') || root.insertBefore(d.createElement('head'), root.firstChild);
+        const base = d.createElement('base');
+        base.href = d.baseURI;
+        head.prepend(base);
+        return {
+          html: '<!doctype html>' + root.outerHTML,
+          w: Math.max(d.documentElement.scrollWidth, 1),
+          h: Math.max(d.documentElement.scrollHeight, 1)
+        };
+      });
+      const wrap = document.createElement('div');
+      for (const b of found) {
+        const page = document.createElement('section');
+        page.append(...[...b.childNodes].map((n) => document.importNode(n, true)));
+        page.querySelectorAll('script, style, link, template, helmet').forEach((n) => n.remove());
+        wrap.appendChild(page);
+      }
+      document.body.appendChild(wrap);
+      wrap.style.cssText = 'position:fixed;left:-99999px;top:0;';
+      const html = cleanNode(wrap);
+      wrap.remove();
+      return { ...base, mode: 'page', title: rawTitle, messages: html ? [{ role: 'content', html, boards: pages }] : [] };
     }
   }
 

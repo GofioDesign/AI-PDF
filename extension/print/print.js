@@ -102,6 +102,36 @@ async function initOpts() {
 }
 
 // ---------------------------------------------------------------------------
+// Páginas de un diseño de Claude: cada una en un iframe aislado (sin scripts),
+// reducida para caber en el ancho y, al imprimir, en una hoja.
+// ---------------------------------------------------------------------------
+const PRINT_W = 680, PRINT_H = 880;   // px útiles de un A4/Carta con los márgenes de @page (y sitio para el crédito)
+
+function renderBoard(b) {
+  const box = document.createElement('div');
+  box.className = 'board';
+  const f = document.createElement('iframe');
+  f.setAttribute('sandbox', '');
+  f.setAttribute('scrolling', 'no');
+  f.title = '';
+  // Que los fondos (círculos, bandas de color…) también salgan al imprimir
+  f.srcdoc = b.html.replace(/<head>/i, '<head><style>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style>');
+  box.style.setProperty('--w', b.w);
+  box.style.setProperty('--h', b.h);
+  box.style.setProperty('--sp', Math.min(1, PRINT_W / b.w, PRINT_H / b.h));
+  box.appendChild(f);
+  return box;
+}
+
+function fitBoards() {
+  document.querySelectorAll('.board').forEach((box) => {
+    const avail = box.parentElement.clientWidth || 700;
+    box.style.setProperty('--s', Math.min(1, avail / Number(box.style.getPropertyValue('--w'))));
+  });
+}
+window.addEventListener('resize', fitBoards);
+
+// ---------------------------------------------------------------------------
 // Artefactos (Claude): documentos, código, SVG y HTML
 // ---------------------------------------------------------------------------
 function renderArtifact(a) {
@@ -112,7 +142,9 @@ function renderArtifact(a) {
   head.textContent = a.title || '';
   box.appendChild(head);
   const content = String(a.content || '');
-  if (a.kind === 'markdown' && window.marked) {
+  if (a.kind === 'boards') {
+    for (const b of a.boards || []) box.appendChild(renderBoard(b));
+  } else if (a.kind === 'markdown' && window.marked) {
     const html = marked.parse(content, { gfm: true })
       .replace(/<pre><code class="language-([\w+#-]+)">/g, '<pre data-lang="$1"><code>');
     box.append(...sanitize(html).childNodes);
@@ -176,11 +208,14 @@ function render(data) {
     const body = document.createElement('div');
     body.className = 'body';
     body.append(...sanitize(m.html || '').childNodes);
+    for (const b of m.boards || []) body.appendChild(renderBoard(b));
     for (const a of m.artifacts || []) body.appendChild(renderArtifact(a));
     wrap.appendChild(body);
     box.appendChild(wrap);
   }
   if (data.mode !== 'chat') document.getElementById('optPrompts').closest('label').hidden = true;
+  // Página propia de un diseño: en papel, solo sus páginas (sin cabecera)
+  if (data.mode === 'artifact' && data.messages.every((m) => m.boards?.length)) document.body.classList.add('only-boards');
 
   // Artefacto de Claude abierto pero sin permiso para leer su marco
   if (data.artifactsPending) {
@@ -197,6 +232,8 @@ function render(data) {
       }
     });
   }
+
+  fitBoards();
 
   // Resaltado de código
   if (window.hljs) {

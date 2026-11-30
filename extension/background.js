@@ -57,7 +57,7 @@ async function addArtifacts(tabId, data) {
   const found = results
     .map((r) => r.result)
     .filter((r) => r?.messages?.[0]?.html)
-    .map((r) => ({ title: r.title, html: r.messages[0].html, len: r.messages[0].html.replace(/<[^>]+>/g, '').trim().length }))
+    .map((r) => ({ title: r.title, html: r.messages[0].html, boards: r.messages[0].boards, len: r.messages[0].html.replace(/<[^>]+>/g, '').trim().length }))
     .filter((r) => r.len > 0)
     .sort((a, b) => b.len - a.len)[0];
   delete data.artifactsPending;
@@ -67,7 +67,9 @@ async function addArtifacts(tabId, data) {
     // Página propia del artefacto: el artefacto es todo el documento
     data.mode = 'artifact';
     if (found.title) data.title = found.title;
-    data.messages = [{ role: 'content', html: found.html }];
+    data.messages = [found.boards ? { role: 'content', html: '', boards: found.boards } : { role: 'content', html: found.html }];
+  } else if (found.boards) {
+    data.messages.push({ role: 'assistant', html: '', artifacts: [{ title: found.title, kind: 'boards', boards: found.boards }] });
   } else {
     data.messages.push({ role: 'assistant', html: '', artifacts: [{ title: found.title, kind: 'html', content: found.html }] });
   }
