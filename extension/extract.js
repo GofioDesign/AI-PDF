@@ -55,10 +55,16 @@
       title: (t) => t.replace(/\s*[-|–]\s*(Google\s+)?Gemini\s*$/i, '')
     },
     {
+      // copilot.microsoft.com redirige a copilot.com, que manda al chat de
+      // copilot.cloud.microsoft (o m365.cloud.microsoft/chat con cuenta de trabajo).
+      // Interfaz nueva: componentes «fai-» de Fluent; la lista es virtual.
       name: 'Copilot',
-      match: /(^|\.)copilot\.microsoft\.com$/,
-      selector: '[data-content="user-message"], [data-content="ai-message"]',
-      role: (el) => (el.dataset.content === 'user-message' ? 'user' : 'assistant')
+      match: /(^|\.)copilot\.(microsoft\.com|com|cloud\.microsoft)$|(^|\.)m365\.cloud\.microsoft$/,
+      selector: '.fai-UserMessage__message, [data-testid="markdown-reply"], ' +
+        '[data-content="user-message"], [data-content="ai-message"]',
+      role: (el) =>
+        el.matches('.fai-UserMessage__message, [data-content="user-message"]') ? 'user' : 'assistant',
+      title: (t) => t.replace(/\s*[-|–]\s*(Microsoft\s+)?(365\s+)?Copilot(\s+Chat)?\s*$/i, '')
     },
     {
       name: 'Perplexity',
@@ -224,7 +230,8 @@
 
   function keyFor(el, role, text) {
     const turn = el.closest('[data-turn-key]')?.getAttribute('data-turn-key') ||
-      el.closest('[data-message-id]')?.getAttribute('data-message-id') || '';
+      el.closest('[data-message-id]')?.getAttribute('data-message-id') ||
+      el.closest('[data-virtualizer-key]')?.getAttribute('data-virtualizer-key') || '';
     let h = 0;
     for (let i = 0; i < Math.min(text.length, 400); i++) h = (h * 31 + text.charCodeAt(i)) | 0;
     return `${turn}|${role}|${text.length}|${h}`;
