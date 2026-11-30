@@ -12,6 +12,7 @@ QUÉ OBTIENES
 • Código con resaltado de sintaxis y el nombre del lenguaje, venga de webs que usan Prism, Highlight.js u otro sistema.
 • Tablas, listas, enlaces, imágenes y fórmulas matemáticas.
 • Conversaciones completas, también las largas que la web carga a trozos.
+• Los artefactos de Claude que tengas abiertos: documentos, páginas y diseños.
 • Un PDF siempre claro y legible, aunque uses el tema oscuro.
 
 AJUSTES ANTES DE IMPRIMIR

@@ -12,6 +12,7 @@ WHAT YOU GET
 • Syntax-highlighted code with the language name, whether the site uses Prism, Highlight.js or something else.
 • Tables, lists, links, images and math formulas.
 • Full conversations, including long ones the site loads in chunks.
+• Claude artifacts you have open: documents, pages and designs.
 • A PDF that is always clean and readable, even if you use dark mode.
 
 SETTINGS BEFORE PRINTING

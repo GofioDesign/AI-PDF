@@ -12,6 +12,7 @@ CE QUE VOUS OBTENEZ
 • Le code avec coloration syntaxique et le nom du langage, que le site utilise Prism, Highlight.js ou autre chose.
 • Tableaux, listes, liens, images et formules mathématiques.
 • Les conversations complètes, même les longues que le site charge par morceaux.
+• Les artefacts de Claude ouverts à l’écran : documents, pages et designs.
 • Un PDF toujours clair et lisible, même si vous utilisez le thème sombre.
 
 RÉGLAGES AVANT D’IMPRIMER

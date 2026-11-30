@@ -14,6 +14,7 @@ QUÉ OBTIENES
 • Código con resaltado de sintaxis y el nombre del lenguaje, venga de webs que usan Prism, Highlight.js u otro sistema.
 • Tablas, listas, enlaces, imágenes y fórmulas matemáticas.
 • Conversaciones completas, también las largas que la web carga a trozos.
+• Los artefactos de Claude que tengas abiertos: documentos, páginas y diseños.
 • Un PDF siempre claro y legible, aunque uses el tema oscuro.
 
 AJUSTES ANTES DE IMPRIMIR
@@ -66,6 +67,7 @@ WHAT YOU GET
 • Syntax-highlighted code with the language name, whether the site uses Prism, Highlight.js or something else.
 • Tables, lists, links, images and math formulas.
 • Full conversations, including long ones the site loads in chunks.
+• Claude artifacts you have open: documents, pages and designs.
 • A PDF that is always clean and readable, even if you use dark mode.
 
 SETTINGS BEFORE PRINTING

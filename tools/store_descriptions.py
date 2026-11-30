@@ -751,6 +751,30 @@ WORKS = {
 for _k in D:
     D[_k] = D[_k].replace(SITES, WORKS[_k])
 
+# 2.1.0: artefactos de Claude. Va en «Qué obtienes», antes de la última viñeta.
+ARTIFACTS = {
+ 'es': '• Los artefactos de Claude que tengas abiertos: documentos, páginas y diseños.',
+ 'en': '• Claude artifacts you have open: documents, pages and designs.',
+ 'fr': '• Les artefacts de Claude ouverts à l’écran : documents, pages et designs.',
+ 'de': '• Geöffnete Artefakte von Claude: Dokumente, Seiten und Designs.',
+ 'it': '• Gli artefatti di Claude che hai aperti: documenti, pagine e design.',
+ 'pt_BR': '• Os artefatos do Claude que estiverem abertos: documentos, páginas e designs.',
+ 'pt_PT': '• Os artefactos do Claude que estiverem abertos: documentos, páginas e designs.',
+ 'nl': '• Geopende artefacten van Claude: documenten, pagina’s en ontwerpen.',
+ 'pl': '• Otwarte artefakty Claude’a: dokumenty, strony i projekty.',
+ 'tr': '• Claude’da açık olan Artifact’ler: belgeler, sayfalar ve tasarımlar.',
+ 'ru': '• Открытые артефакты Claude: документы, страницы и дизайны.',
+ 'ja': '• 開いている Claude のアーティファクト（ドキュメント、ページ、デザイン）。',
+ 'ko': '• 열려 있는 Claude 아티팩트(문서, 페이지, 디자인).',
+ 'zh_CN': '• 已打开的 Claude Artifacts（文档、页面和设计）。',
+ 'zh_TW': '• 已開啟的 Claude Artifacts（文件、頁面和設計）。',
+}
+for _k in D:
+    _s = D[_k].split('\n\n')
+    _l = _s[3].split('\n')
+    _s[3] = '\n'.join(_l[:-1] + [ARTIFACTS[_k], _l[-1]])
+    D[_k] = '\n\n'.join(_s)
+
 NAMES = {'es': 'Español', 'en': 'English', 'fr': 'Français (French)', 'de': 'Deutsch (German)', 'it': 'Italiano (Italian)',
          'pt_BR': 'Português – Brasil', 'pt_PT': 'Português – Portugal', 'nl': 'Nederlands (Dutch)', 'pl': 'Polski (Polish)',
          'tr': 'Türkçe (Turkish)', 'ru': 'Русский (Russian)', 'ja': '日本語 (Japanese)', 'ko': '한국어 (Korean)',
