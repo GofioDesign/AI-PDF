@@ -89,8 +89,8 @@
     {
       name: 'Perplexity',
       match: /(^|\.)perplexity\.ai$/,
-      selector: '[class*="group/query"], h1[class*="query"], [id^="markdown-content"], .prose',
-      role: (el) => (el.matches('[class*="group/query"], h1') ? 'user' : 'assistant')
+      selector: '[data-message-bubble], [class*="group/query"], h1[class*="query"], [id^="markdown-content"], .prose',
+      role: (el) => (el.matches('[data-message-bubble], [class*="group/query"], h1') ? 'user' : 'assistant')
     },
     {
       name: 'DeepSeek',
@@ -134,6 +134,8 @@
     '.sr-only', '[data-markdown-copy="exclude"]', 'h3.sr-only', 'h4[data-conversation-role]',
     '[data-testid*="action"]', '[data-testid*="copy"]', '[data-testid*="feedback"]',
     '[class*="copy-button"]', '[aria-label*="Copy" i]', '[aria-label*="Copiar" i]',
+    // Copias de la cabecera de una tabla que se quedan fijas al hacer scroll (Perplexity)
+    '[aria-hidden="true"]:has(table)',
     'message-actions', 'mat-icon', '.cdk-visually-hidden', 'source-footnote', 'sources-carousel'
   ].join(',');
 
@@ -278,7 +280,12 @@
       for (const el of currentItems()) {
         const role = adapter.role(el);
         const src = adapter.content ? adapter.content(el) : el;
-        const text = (src.textContent || '').trim();
+        // Sin las copias ocultas (p. ej. la cabecera fija de una tabla, que solo
+        // aparece mientras la tabla está a la vista): si no, el mismo mensaje
+        // cambia de texto al hacer scroll y sale repetido.
+        let text = src.textContent || '';
+        for (const h of src.querySelectorAll('[aria-hidden="true"]:has(table)')) text = text.replace(h.textContent, '');
+        text = text.trim();
         if (!text && !src.querySelector('img')) continue;
         const own = adapter.key?.(el, role);
         const key = own || keyFor(el, role, text);
