@@ -148,6 +148,7 @@ https://github.com/GofioDesign/AI-PDF/blob/main/PRIVACY.md
 
 | Versión | Fecha | Cambios | Estado |
 |---|---|---|---|
+| 2.1.2 | 2026-11-30 | Perplexity: la respuesta ya no sale repetida (la cabecera fija de las tablas cambiaba el texto al hacer scroll) e incluye la pregunta del usuario en la nueva web. Sin permisos nuevos. | Pendiente de enviar |
 | 2.1.1 | 2026-11-30 | Copilot: funciona en la nueva web (copilot.com, copilot.cloud.microsoft y m365.cloud.microsoft/chat); recorre las conversaciones largas sin repetir ni desordenar mensajes. Sin permisos nuevos. | Pendiente de enviar |
 | 2.1.0 | 2026-11-30 | Claude: imprime los artefactos (el abierto en el panel o en su propia página, con permiso opcional para *.claudeusercontent.com; y los del antiguo panel de artefactos, sin permisos nuevos). | Pendiente de enviar |
 | 2.0.0 | 2026-11-22 | Rechazada por «Yellow Argon» (lista de nombres de IAs en la descripción = keyword stuffing). Corregido: nombres solo en una frase (ChatGPT, Claude o Gemini) y sin lista de empresas. Reenviada. |
