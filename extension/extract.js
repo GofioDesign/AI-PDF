@@ -64,6 +64,13 @@
         '[data-content="user-message"], [data-content="ai-message"]',
       role: (el) =>
         el.matches('.fai-UserMessage__message, [data-content="user-message"]') ? 'user' : 'assistant',
+      // La lista reutiliza nodos al hacer scroll y a veces un mensaje enseña un
+      // instante el texto de otro: clave por elemento de la lista y gana la
+      // última lectura.
+      key: (el, role) => {
+        const item = el.closest('[data-virtualizer-key]')?.getAttribute('data-virtualizer-key');
+        return item && `${item}|${role}`;
+      },
       title: (t) => t.replace(/\s*[-|–]\s*(Microsoft\s+)?(365\s+)?Copilot(\s+Chat)?\s*$/i, '')
     },
     {
@@ -230,8 +237,7 @@
 
   function keyFor(el, role, text) {
     const turn = el.closest('[data-turn-key]')?.getAttribute('data-turn-key') ||
-      el.closest('[data-message-id]')?.getAttribute('data-message-id') ||
-      el.closest('[data-virtualizer-key]')?.getAttribute('data-virtualizer-key') || '';
+      el.closest('[data-message-id]')?.getAttribute('data-message-id') || '';
     let h = 0;
     for (let i = 0; i < Math.min(text.length, 400); i++) h = (h * 31 + text.charCodeAt(i)) | 0;
     return `${turn}|${role}|${text.length}|${h}`;
@@ -261,8 +267,9 @@
         const src = adapter.content ? adapter.content(el) : el;
         const text = (src.textContent || '').trim();
         if (!text && !src.querySelector('img')) continue;
-        const key = keyFor(el, role, text);
-        if (!seen.has(key)) seen.set(key, { role, html: cleanNode(src) });
+        const own = adapter.key?.(el, role);
+        const key = own || keyFor(el, role, text);
+        if (own || !seen.has(key)) seen.set(key, { role, html: cleanNode(src) });
       }
     };
     const step = Math.max(300, scroller.clientHeight * 0.8);
