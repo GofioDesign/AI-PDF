@@ -1,0 +1,72 @@
+# Publica un release de GitHub cada vez que llega a main una versión nueva
+# (el campo "version" de extension/manifest.json). Si el release vX.Y.Z ya existe, no hace nada.
+# También se puede lanzar a mano: Actions → Release → Run workflow.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - extension/**
+      - CHROMEWEBSTORE.md
+      - build.sh
+      - tools/release_notes.py
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Leer la versión del manifest
+        id: v
+        run: |
+          VERSION=$(python3 -c "import json;print(json.load(open('extension/manifest.json'))['version'])")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Versión del manifest: $VERSION"
+
+      - name: ¿Ya existe el release?
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ steps.v.outputs.tag }}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::El release ${{ steps.v.outputs.tag }} ya existe; no se crea otro. Sube la versión en manifest.json para publicar uno nuevo."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generar el zip
+        if: steps.exists.outputs.skip == 'false'
+        run: |
+          ./build.sh
+          unzip -l "dist/ai-pdf-${{ steps.v.outputs.version }}.zip" | grep -q ' manifest.json$' \
+            || { echo "::error::El zip no tiene manifest.json en la raíz"; exit 1; }
+
+      - name: Notas del release
+        if: steps.exists.outputs.skip == 'false'
+        run: python3 tools/release_notes.py "${{ steps.v.outputs.version }}" > notas.md
+
+      - name: Crear el release
+        if: steps.exists.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" \
+            "dist/ai-pdf-${{ steps.v.outputs.version }}.zip" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "IA → PDF ${{ steps.v.outputs.version }}" \
+            --notes-file notas.md \
+            --latest

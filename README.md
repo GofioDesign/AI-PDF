@@ -41,11 +41,11 @@ No recoge, envía ni guarda ningún dato. Solo lee la pestaña en el momento en 
 
 ## Descarga
 
-Paquete listo para la Chrome Web Store o para instalar a mano: [`releases/ai-pdf-2.0.0.zip`](releases/ai-pdf-2.0.0.zip)
+Paquete listo para la Chrome Web Store o para instalar a mano: el zip `ai-pdf-<versión>.zip` de [la última versión](https://github.com/GofioDesign/AI-PDF/releases/latest) en *Releases*.
 
 ## Instalación manual
 
-1. Descarga [`releases/ai-pdf-2.0.0.zip`](releases/ai-pdf-2.0.0.zip) (o el repositorio entero) y descomprímelo.
+1. Descarga el zip de [la última versión](https://github.com/GofioDesign/AI-PDF/releases/latest) (o el repositorio entero) y descomprímelo.
 2. Abre `chrome://extensions` y activa el **Modo de desarrollador**.
 3. Pulsa **Cargar descomprimida** y elige la carpeta descomprimida (o la carpeta `extension` si bajaste el repositorio).
 
@@ -55,8 +55,14 @@ Las webs de IA cambian a menudo. Si en alguna sale vacío o mal, abre un [issue]
 
 ## Publicar una versión nueva
 
+1. Sube `"version"` en `extension/manifest.json` y añade la fila de esa versión al *Historial* de `CHROMEWEBSTORE.md` (será la nota del release).
+2. Fusiona en `main`. El workflow **Release** (`.github/workflows/release.yml`) genera el zip y publica el release `v<versión>` con el zip adjunto. Si ese release ya existe, no hace nada.
+3. Sube el zip del release a la Chrome Web Store (elemento existente → *Package → Upload new package*).
+
+También se puede lanzar a mano en *Actions → Release → Run workflow*. Para generar el zip en local:
+
 ```bash
-./build.sh   # genera dist/ai-pdf-<versión>.zip para la Chrome Web Store
+./build.sh   # genera dist/ai-pdf-<versión>.zip
 ```
 
 ## Créditos

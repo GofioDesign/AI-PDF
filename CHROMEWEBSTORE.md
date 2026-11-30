@@ -3,7 +3,7 @@
 > Última actualización: 2026-11-22 · Versión 2.0.0
 > Elemento existente: `debjfadjodahfmiabgdclllhgoggaiap` (antes «ChatGPT → Vista limpia + impresión», v1.5.1)
 
-**Cómo subirla:** en la consola de desarrollador abre el elemento existente → **Package → Upload new package** → `dist/ai-pdf-2.0.0.zip`. No crees un elemento nuevo, para conservar usuarios, valoraciones e ID.
+**Cómo subirla:** en la consola de desarrollador abre el elemento existente → **Package → Upload new package** → el zip del [último release](https://github.com/GofioDesign/AI-PDF/releases/latest) (o `dist/ai-pdf-<versión>.zip` de `./build.sh`). No crees un elemento nuevo, para conservar usuarios, valoraciones e ID.
 
 ---
 
