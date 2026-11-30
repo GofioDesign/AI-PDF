@@ -38,7 +38,8 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 - `ADAPTERS`: uno por sitio con `match` (regex de host o función), `selector` de los nodos de mensaje, `role(el)` → `user`/`assistant`, `content(el)` opcional y `title(t)` para limpiar el título de la pestaña.
   - Probados a fondo: **ChatGPT, Claude (incluidas conversaciones largas), Gemini y Copilot**.
-  - Con adaptador pero sin probar a fondo: Perplexity, DeepSeek, Grok, Le Chat.
+  - **Perplexity** (2.1.2): pregunta en `[data-message-bubble]`, respuesta en `.prose`. Las tablas tienen una cabecera fija clonada (`[aria-hidden="true"]:has(table)`) que solo existe mientras la tabla está a la vista: la clave de cada mensaje (`keyText`) se calcula sin lo que `cleanNode` quita, para que no cambie con el scroll. Probado con un turno.
+  - Con adaptador pero sin probar a fondo: DeepSeek, Grok, Le Chat.
   - **Copilot** (2.1.1): copilot.microsoft.com → copilot.com, que manda al chat de `copilot.cloud.microsoft` (o `m365.cloud.microsoft/chat`); exige sesión. Interfaz Fluent (`.fai-UserMessage__message`, `[data-testid="markdown-reply"]`) en una lista **virtual** que solo monta ~7 turnos y reutiliza nodos: el adaptador da `key` (por `data-virtualizer-key`, gana la última lectura), `order` (por `data-virtualizer-index`) y `step` (salta al final del último turno montado). Solo carga si la pestaña está visible.
   - Genérico: cualquier web con `[data-message-author-role]`.
 - **Sin adaptador** imprime el contenido principal (`main article, article, main, [role=main]` o `body`). **Con texto seleccionado** imprime solo la selección, en cualquier web.
@@ -87,4 +88,4 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 ## Ideas pendientes
 
-- Probar a fondo los adaptadores de Perplexity, DeepSeek, Grok y Le Chat.
+- Probar a fondo los adaptadores de DeepSeek, Grok y Le Chat (y Perplexity con varios turnos).
