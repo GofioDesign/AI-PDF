@@ -78,6 +78,12 @@
         const item = el.closest('[data-virtualizer-key]')?.getAttribute('data-virtualizer-key');
         return item && `${item}|${role}`;
       },
+      // …y la respuesta puede pintarse después que la pregunta siguiente: se
+      // ordena por la posición en la lista
+      order: (el, role) => {
+        const i = el.closest('[data-virtualizer-index]')?.getAttribute('data-virtualizer-index');
+        return i == null ? null : Number(i) * 2 + (role === 'user' ? 0 : 1);
+      },
       title: (t) => t.replace(/\s*[-|–]\s*(Microsoft\s+)?(365\s+)?Copilot(\s+Chat)?\s*$/i, '')
     },
     {
@@ -276,7 +282,7 @@
         if (!text && !src.querySelector('img')) continue;
         const own = adapter.key?.(el, role);
         const key = own || keyFor(el, role, text);
-        if (own || !seen.has(key)) seen.set(key, { role, html: cleanNode(src) });
+        if (own || !seen.has(key)) seen.set(key, { role, html: cleanNode(src), pos: adapter.order?.(el, role) });
       }
     };
     const step = Math.max(300, scroller.clientHeight * 0.8);
@@ -289,7 +295,9 @@
     grab();
 
     scroller.scrollTop = startTop;
-    return [...seen.values()].filter((m) => m.html);
+    const out = [...seen.values()].filter((m) => m.html);
+    if (out.every((m) => Number.isFinite(m.pos))) out.sort((a, b) => a.pos - b.pos);
+    return out.map(({ role, html }) => ({ role, html }));
   }
 
   // ---------------------------------------------------------------------------
