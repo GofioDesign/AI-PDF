@@ -68,10 +68,11 @@
       // instante el texto de otro: clave por elemento de la lista y gana la
       // última lectura.
       // Las conversaciones largas pasan de 70 000 px: en vez de bajar media
-      // pantalla cada vez, se salta hasta el último elemento montado.
+      // pantalla cada vez, se salta hasta el final del último elemento montado
+      // (ya leído); así la lista monta los siguientes.
       step: (scroller) => {
         const last = [...document.querySelectorAll('[data-virtualizer-key]')].pop();
-        return last ? last.getBoundingClientRect().top - scroller.getBoundingClientRect().top : 0;
+        return last ? last.getBoundingClientRect().bottom - scroller.getBoundingClientRect().top - scroller.clientHeight : 0;
       },
       key: (el, role) => {
         const item = el.closest('[data-virtualizer-key]')?.getAttribute('data-virtualizer-key');
