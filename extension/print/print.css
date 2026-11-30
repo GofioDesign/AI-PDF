@@ -47,8 +47,12 @@ body {
 .toolbar label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--muted); }
 .toolbar input { accent-color: var(--accent); }
 .toolbar select { font: inherit; padding: 2px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--text); }
+.print-col { margin-left: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.support { font-weight: 600; color: var(--accent); text-decoration: none; }
+.support:hover { text-decoration: underline; }
+.support .heart { color: #d93025; }
 #printBtn {
-  margin-left: auto; font: inherit; font-weight: 600; color: #fff; background: var(--accent);
+  font: inherit; font-weight: 600; color: #fff; background: var(--accent);
   border: 0; border-radius: 999px; padding: 8px 18px; cursor: pointer;
 }
 #printBtn:hover { filter: brightness(1.08); }

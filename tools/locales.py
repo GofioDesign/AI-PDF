@@ -11,7 +11,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'step3Title', 'step3Text', 'tipsTitle', 'tipShortcut', 'tipSelection', 'tipOther', 'welcomePrivacy',
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
-        'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton']
+        'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
 EXT_EN = 'https://gofiodesign.eu/extensions.html'
@@ -509,6 +509,11 @@ ARTIFACT = {
 for _lang, (_ask, _btn) in ARTIFACT.items():
     L[_lang].update(artifactAsk=_ask, artifactButton=_btn)
 
+# Vista de impresión: «Más extensiones» en la línea de ayuda y «Apoya el
+# proyecto» bajo el botón de imprimir (las dos mitades de moreLink)
+for _d in L.values():
+    _more, _support = _d['moreLink'].split(' · ')
+    _d.update(moreExtensions=_more, supportProject=_support.replace('♥', '').strip())
 
 def build(root):
     errors = []

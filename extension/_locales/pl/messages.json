@@ -165,5 +165,11 @@
   },
   "artifactButton": {
     "message": "Dołącz artefakt"
+  },
+  "moreExtensions": {
+    "message": "Więcej rozszerzeń"
+  },
+  "supportProject": {
+    "message": "Wesprzyj projekt"
   }
 }

@@ -165,5 +165,11 @@
   },
   "artifactButton": {
     "message": "Добавить артефакт"
+  },
+  "moreExtensions": {
+    "message": "Другие расширения"
+  },
+  "supportProject": {
+    "message": "Поддержать проект"
   }
 }

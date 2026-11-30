@@ -165,5 +165,11 @@
   },
   "artifactButton": {
     "message": "アーティファクトを含める"
+  },
+  "moreExtensions": {
+    "message": "ほかの拡張機能"
+  },
+  "supportProject": {
+    "message": "プロジェクトを応援"
   }
 }

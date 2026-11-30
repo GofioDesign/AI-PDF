@@ -165,5 +165,11 @@
   },
   "artifactButton": {
     "message": "包含成品"
+  },
+  "moreExtensions": {
+    "message": "更多擴充功能"
+  },
+  "supportProject": {
+    "message": "支持這個專案"
   }
 }

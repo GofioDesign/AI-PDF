@@ -302,6 +302,7 @@ function notFound() {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.title = t('printTitle');
   document.getElementById('moreLink').href = t('moreUrl');
+  document.getElementById('supportLink').href = `${t('moreUrl')}#donar`;
   const cl = document.getElementById('creditLink');
   cl.textContent = t('extShortName');
   cl.href = t('moreUrl');

@@ -165,5 +165,11 @@
   },
   "artifactButton": {
     "message": "Include the artifact"
+  },
+  "moreExtensions": {
+    "message": "More extensions"
+  },
+  "supportProject": {
+    "message": "Support the project"
   }
 }

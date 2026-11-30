@@ -165,5 +165,11 @@
   },
   "artifactButton": {
     "message": "아티팩트 포함"
+  },
+  "moreExtensions": {
+    "message": "다른 확장 프로그램"
+  },
+  "supportProject": {
+    "message": "프로젝트 후원"
   }
 }

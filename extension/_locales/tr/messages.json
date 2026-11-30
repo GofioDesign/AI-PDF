@@ -165,5 +165,11 @@
   },
   "artifactButton": {
     "message": "Yapıtı ekle"
+  },
+  "moreExtensions": {
+    "message": "Diğer uzantılar"
+  },
+  "supportProject": {
+    "message": "Projeye destek olun"
   }
 }

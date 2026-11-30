@@ -165,5 +165,11 @@
   },
   "artifactButton": {
     "message": "包含工件"
+  },
+  "moreExtensions": {
+    "message": "更多扩展程序"
+  },
+  "supportProject": {
+    "message": "支持本项目"
   }
 }
