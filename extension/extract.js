@@ -250,6 +250,21 @@
     return all.filter((el) => !all.some((o) => o !== el && o.contains(el)));
   }
 
+  // Texto del mensaje sin la interfaz que cleanNode va a quitar (botones que
+  // salen al pasar el ratón, la cabecera fija de una tabla que solo existe
+  // mientras la tabla está a la vista…). Si no, el mismo mensaje cambia de
+  // texto durante el scroll y sale repetido (Perplexity).
+  function keyText(src) {
+    const ui = [...src.querySelectorAll(REMOVE)];
+    let text = src.textContent || '';
+    for (const n of ui) {
+      if (ui.some((o) => o !== n && o.contains(n))) continue;
+      const t = n.textContent;
+      if (t) text = text.replace(t, '');
+    }
+    return text.trim();
+  }
+
   function keyFor(el, role, text) {
     const turn = el.closest('[data-turn-key]')?.getAttribute('data-turn-key') ||
       el.closest('[data-message-id]')?.getAttribute('data-message-id') || '';
@@ -280,12 +295,7 @@
       for (const el of currentItems()) {
         const role = adapter.role(el);
         const src = adapter.content ? adapter.content(el) : el;
-        // Sin las copias ocultas (p. ej. la cabecera fija de una tabla, que solo
-        // aparece mientras la tabla está a la vista): si no, el mismo mensaje
-        // cambia de texto al hacer scroll y sale repetido.
-        let text = src.textContent || '';
-        for (const h of src.querySelectorAll('[aria-hidden="true"]:has(table)')) text = text.replace(h.textContent, '');
-        text = text.trim();
+        const text = keyText(src);
         if (!text && !src.querySelector('img')) continue;
         const own = adapter.key?.(el, role);
         const key = own || keyFor(el, role, text);
