@@ -159,5 +159,11 @@
   },
   "donateLater": {
     "message": "Nie teraz"
+  },
+  "artifactAsk": {
+    "message": "Otwarty jest artefakt Claude. Aby go dołączyć, zezwól rozszerzeniu na odczyt artefaktów Claude (wystarczy raz)."
+  },
+  "artifactButton": {
+    "message": "Dołącz artefakt"
   }
 }

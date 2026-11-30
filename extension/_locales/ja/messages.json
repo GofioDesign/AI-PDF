@@ -159,5 +159,11 @@
   },
   "donateLater": {
     "message": "今はしない"
+  },
+  "artifactAsk": {
+    "message": "Claude のアーティファクトが開いています。含めるには、拡張機能に Claude のアーティファクトの読み取りを許可してください（初回のみ）。"
+  },
+  "artifactButton": {
+    "message": "アーティファクトを含める"
   }
 }

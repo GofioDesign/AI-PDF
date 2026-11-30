@@ -159,5 +159,11 @@
   },
   "donateLater": {
     "message": "Şimdi değil"
+  },
+  "artifactAsk": {
+    "message": "Açık bir Claude yapıtı var. Eklemek için uzantının Claude yapıtlarını okumasına izin verin (yalnızca bir kez istenir)."
+  },
+  "artifactButton": {
+    "message": "Yapıtı ekle"
   }
 }

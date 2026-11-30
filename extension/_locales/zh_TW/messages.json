@@ -159,5 +159,11 @@
   },
   "donateLater": {
     "message": "稍後再說"
+  },
+  "artifactAsk": {
+    "message": "已開啟一個 Claude 成品。如要包含它，請允許擴充功能讀取 Claude 成品（只需一次）。"
+  },
+  "artifactButton": {
+    "message": "包含成品"
   }
 }

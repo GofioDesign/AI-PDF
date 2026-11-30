@@ -182,6 +182,22 @@ function render(data) {
   }
   if (data.mode !== 'chat') document.getElementById('optPrompts').closest('label').hidden = true;
 
+  // Artefacto de Claude abierto pero sin permiso para leer su marco
+  if (data.artifactsPending) {
+    const bar = document.getElementById('artifactBar');
+    bar.hidden = false;
+    document.getElementById('artifactGo').addEventListener('click', async () => {
+      try {
+        const ok = await chrome.permissions.request({ origins: ['https://*.claudeusercontent.com/*'] });
+        if (!ok) return;
+        const id = new URLSearchParams(location.search).get('id');
+        if (await chrome.runtime.sendMessage({ type: 'addArtifacts', id })) location.reload();
+      } catch (err) {
+        console.warn(err);
+      }
+    });
+  }
+
   // Resaltado de código
   if (window.hljs) {
     box.querySelectorAll('pre code').forEach((code) => {

@@ -7,6 +7,13 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const host = location.hostname.replace(/^www\./, '');
 
+  // Segunda pasada (frames.js marca el modo): solo los marcos donde Claude
+  // pinta sus artefactos (*.claudeusercontent.com); el resto no hace nada.
+  const framesOnly = !!globalThis.__aiPdfFramesOnly;
+  delete globalThis.__aiPdfFramesOnly;
+  const ARTIFACT_HOST = /(^|\.)claudeusercontent\.com$/;
+  if (framesOnly && !ARTIFACT_HOST.test(location.hostname)) return null;
+
   // ---------------------------------------------------------------------------
   // Adaptadores por sitio. `items` devuelve los nodos de mensaje en orden;
   // `role` dice si es del usuario o de la IA; `content` elige el nodo a copiar.
@@ -343,6 +350,21 @@
     return perMessage;
   }
 
+  // Marcos visibles con un artefacto de Claude (también dentro del panel, que es
+  // un iframe de claude.ai). Su contenido es de otro dominio: se lee aparte.
+  function artifactFrameCount(doc = document, depth = 0) {
+    let n = 0;
+    for (const f of doc.querySelectorAll('iframe')) {
+      const r = f.getBoundingClientRect();
+      if (r.width < 150 || r.height < 100) continue;
+      let h = '';
+      try { h = new URL(f.src, location.href).hostname; } catch {}
+      if (ARTIFACT_HOST.test(h)) n++;
+      else if (depth < 2) { try { if (f.contentDocument) n += artifactFrameCount(f.contentDocument, depth + 1); } catch {} }
+    }
+    return n;
+  }
+
   // ---------------------------------------------------------------------------
   // Modo principal
   // ---------------------------------------------------------------------------
@@ -352,6 +374,10 @@
     date: new Date().toISOString(),
     lang: document.documentElement.lang || navigator.language
   };
+  if (adapter?.name === 'Claude' && !framesOnly) {
+    base.artifactFrames = artifactFrameCount();
+    base.artifactPage = /^\/(code\/)?artifact\//.test(location.pathname);
+  }
   const rawTitle = document.title || host;
 
   // a) Texto seleccionado

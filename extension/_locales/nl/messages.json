@@ -159,5 +159,11 @@
   },
   "donateLater": {
     "message": "Niet nu"
+  },
+  "artifactAsk": {
+    "message": "Er is een Claude-artefact geopend. Sta de extensie toe Claude-artefacten te lezen om het op te nemen (dit hoeft maar één keer)."
+  },
+  "artifactButton": {
+    "message": "Artefact opnemen"
   }
 }

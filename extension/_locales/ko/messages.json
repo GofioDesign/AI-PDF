@@ -159,5 +159,11 @@
   },
   "donateLater": {
     "message": "나중에"
+  },
+  "artifactAsk": {
+    "message": "Claude 아티팩트가 열려 있습니다. 포함하려면 확장 프로그램이 Claude 아티팩트를 읽도록 허용하세요(한 번만 필요)."
+  },
+  "artifactButton": {
+    "message": "아티팩트 포함"
   }
 }
