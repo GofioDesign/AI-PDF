@@ -134,6 +134,18 @@ body.dark .hljs-section, body.dark .hljs-name, body.dark .hljs-selector-tag { co
 body.dark .hljs-symbol, body.dark .hljs-bullet, body.dark .hljs-link { color: #ffa657; }
 body.dark .hljs-built_in, body.dark .hljs-type { color: #ffa657; }
 
+/* Artefactos de Claude: documento o código que acompaña a la respuesta */
+.body .artifact {
+  margin: 1.2em 0; padding: 4px 22px 10px; border: 1px solid var(--line); border-radius: 12px;
+  break-inside: auto;
+}
+.body .artifact-title {
+  margin: 0 -22px 10px; padding: 8px 22px; border-bottom: 1px solid var(--line);
+  font-size: .8em; font-weight: 700; color: var(--muted); break-after: avoid;
+}
+.body .artifact > pre:last-child { margin-bottom: 6px; }
+.body .artifact > img { display: block; margin: 10px auto; }
+
 .credit {
   margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line);
   font-size: .78em; color: var(--muted); text-align: center;

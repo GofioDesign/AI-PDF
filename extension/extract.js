@@ -25,6 +25,7 @@
       match: /(^|\.)claude\.ai$/,
       selector: '[data-testid="user-message"], [data-testid="assistant-message"], .font-claude-message, .font-claude-response',
       role: (el) => (el.matches('[data-testid="user-message"]') ? 'user' : 'assistant'),
+      artifacts: () => claudeArtifacts(),
       title: (t) => t.replace(/\s*[-|–]\s*Claude\s*$/i, '')
     },
     {
@@ -256,6 +257,93 @@
   }
 
   // ---------------------------------------------------------------------------
+  // Artefactos de Claude. Se pintan en un panel aparte (a menudo en un iframe de
+  // otro dominio al que la extensión no puede entrar), así que se leen de los
+  // datos de la conversación que la propia web de claude.ai ya carga, con la
+  // sesión del usuario y sin salir de claude.ai. Devuelve, por cada respuesta
+  // de Claude en la rama visible, los artefactos que creó o cambió, en el
+  // estado que tenían tras esa respuesta.
+  // ---------------------------------------------------------------------------
+  const EXT_LANG = {
+    js: 'javascript', mjs: 'javascript', jsx: 'jsx', ts: 'typescript', tsx: 'tsx', py: 'python', rb: 'ruby',
+    sh: 'bash', ps1: 'powershell', yml: 'yaml', md: 'markdown', htm: 'html', rs: 'rust', kt: 'kotlin', cs: 'csharp'
+  };
+  const TEXT_EXT = /\.(md|markdown|txt|html?|svg|css|s?js|mjs|jsx|tsx?|json|ya?ml|xml|csv|tsv|py|rb|php|java|kt|go|rs|c|cc|cpp|h|hpp|cs|swift|sh|bash|ps1|sql|toml|ini|tex|r|lua|dart|vue|mermaid|mmd)$/i;
+
+  function artifactKind(type, lang, name) {
+    const ext = (name.match(/\.([\w]+)$/) || [])[1]?.toLowerCase() || '';
+    if (type === 'text/markdown' || /^(md|markdown|txt)$/.test(ext)) return { kind: 'markdown' };
+    if (type === 'image/svg+xml' || ext === 'svg') return { kind: 'svg' };
+    if (type === 'text/html' || /^html?$/.test(ext)) return { kind: 'html' };
+    if (type === 'application/vnd.ant.react') return { kind: 'code', lang: 'jsx' };
+    if (type === 'application/vnd.ant.mermaid' || /^(mermaid|mmd)$/.test(ext)) return { kind: 'code', lang: 'mermaid' };
+    return { kind: 'code', lang: lang || EXT_LANG[ext] || ext };
+  }
+
+  async function claudeArtifacts() {
+    const conv = location.pathname.match(/\/chat\/([0-9a-f-]{36})/i)?.[1];
+    if (!conv) return null;
+    const getJSON = async (url) => {
+      const r = await fetch(url, { credentials: 'include', headers: { accept: 'application/json' } });
+      if (!r.ok) throw new Error(`${r.status} ${url}`);
+      return r.json();
+    };
+    let org = decodeURIComponent(document.cookie.match(/(?:^|;\s*)lastActiveOrg=([^;]+)/)?.[1] || '');
+    if (!org) org = (await getJSON('/api/organizations'))?.[0]?.uuid;
+    if (!org) return null;
+    const data = await getJSON(`/api/organizations/${org}/chat_conversations/${conv}` +
+      '?tree=True&rendering_mode=messages&render_all_tools=true');
+    const all = data.chat_messages || [];
+    const byId = new Map(all.map((m) => [m.uuid, m]));
+    // Rama que se ve en pantalla: desde la hoja actual hacia arriba
+    let chain = [];
+    for (let m = byId.get(data.current_leaf_message_uuid); m && chain.length <= all.length; m = byId.get(m.parent_message_uuid)) chain.unshift(m);
+    if (!chain.length) chain = [...all].sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+
+    const files = new Map();
+    const perMessage = [];
+    for (const msg of chain) {
+      if (msg.sender !== 'assistant') continue;
+      const touched = [];
+      for (const block of msg.content || []) {
+        if (block?.type !== 'tool_use' || !block.input) continue;
+        const inp = block.input;
+        let key = null;
+        if (block.name === 'artifacts' && inp.id) {
+          key = `a:${inp.id}`;
+          const prev = files.get(key);
+          if (inp.command === 'update' && prev && typeof inp.old_str === 'string') {
+            prev.content = prev.content.replace(inp.old_str, () => inp.new_str ?? '');
+            if (inp.title) prev.title = inp.title;
+          } else if (typeof inp.content === 'string') {
+            const type = inp.type || prev?.type || '';
+            const title = inp.title || prev?.title || inp.id;
+            files.set(key, { title, type, ...artifactKind(type, inp.language || prev?.lang, title), content: inp.content });
+          } else key = null;
+        } else if (/^(create_file|str_replace)$/.test(block.name) && typeof inp.path === 'string' &&
+                   /\/outputs\//.test(inp.path) && TEXT_EXT.test(inp.path)) {
+          // Archivos que Claude entrega al usuario (/mnt/user-data/outputs/…)
+          key = `f:${inp.path}`;
+          const title = inp.path.split('/').pop();
+          const prev = files.get(key);
+          const text = inp.file_text ?? inp.content;
+          if (block.name === 'create_file' && typeof text === 'string') {
+            files.set(key, { title, type: '', ...artifactKind('', '', title), content: text });
+          } else if (block.name === 'str_replace' && prev && typeof inp.old_str === 'string') {
+            prev.content = prev.content.replace(inp.old_str, () => inp.new_str ?? '');
+          } else key = null;
+        }
+        if (key && !touched.includes(key)) touched.push(key);
+      }
+      perMessage.push(touched.map((k) => {
+        const f = files.get(k);
+        return { title: f.title, kind: f.kind, lang: f.lang || '', content: f.content };
+      }));
+    }
+    return perMessage;
+  }
+
+  // ---------------------------------------------------------------------------
   // Modo principal
   // ---------------------------------------------------------------------------
   const base = {
@@ -282,6 +370,25 @@
   if (adapter) {
     try {
       const messages = await collect();
+      if (messages.length && adapter.artifacts) {
+        try {
+          const arts = await adapter.artifacts();
+          if (arts && arts.some((a) => a.length)) {
+            const mine = messages.filter((m) => m.role === 'assistant');
+            if (mine.length === arts.length) {
+              // Cada artefacto, debajo de la respuesta que lo creó o cambió
+              mine.forEach((m, i) => { if (arts[i].length) m.artifacts = arts[i]; });
+            } else {
+              // No cuadra el recuento: la versión final de cada uno, al final
+              const last = new Map();
+              arts.flat().forEach((a) => { last.delete(a.title); last.set(a.title, a); });
+              messages.push({ role: 'assistant', html: '', artifacts: [...last.values()] });
+            }
+          }
+        } catch (err) {
+          console.warn('[IA → PDF] artefactos', err);
+        }
+      }
       if (messages.length) {
         const title = (adapter.title ? adapter.title(rawTitle) : rawTitle).trim() || rawTitle;
         return { ...base, mode: 'chat', title, messages };

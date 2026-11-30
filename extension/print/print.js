@@ -102,6 +102,42 @@ async function initOpts() {
 }
 
 // ---------------------------------------------------------------------------
+// Artefactos (Claude): documentos, código, SVG y HTML
+// ---------------------------------------------------------------------------
+function renderArtifact(a) {
+  const box = document.createElement('section');
+  box.className = 'artifact';
+  const head = document.createElement('div');
+  head.className = 'artifact-title';
+  head.textContent = a.title || '';
+  box.appendChild(head);
+  const content = String(a.content || '');
+  if (a.kind === 'markdown' && window.marked) {
+    const html = marked.parse(content, { gfm: true })
+      .replace(/<pre><code class="language-([\w+#-]+)">/g, '<pre data-lang="$1"><code>');
+    box.append(...sanitize(html).childNodes);
+  } else if (a.kind === 'html') {
+    // Sin scripts ni estilos: se conserva el contenido (texto, tablas, imágenes)
+    const doc = new DOMParser().parseFromString(content, 'text/html');
+    box.append(...sanitize(doc.body ? doc.body.innerHTML : content).childNodes);
+  } else if (a.kind === 'svg') {
+    // Como imagen: un SVG dentro de <img> no ejecuta nada
+    const img = document.createElement('img');
+    img.alt = a.title || '';
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(content)}`;
+    box.appendChild(img);
+  } else {
+    const pre = document.createElement('pre');
+    const code = document.createElement('code');
+    if (a.lang) pre.setAttribute('data-lang', a.lang);
+    code.textContent = content.replace(/\n$/, '');
+    pre.appendChild(code);
+    box.appendChild(pre);
+  }
+  return box;
+}
+
+// ---------------------------------------------------------------------------
 // Render
 // ---------------------------------------------------------------------------
 function render(data) {
@@ -139,7 +175,8 @@ function render(data) {
     }
     const body = document.createElement('div');
     body.className = 'body';
-    body.append(...sanitize(m.html).childNodes);
+    body.append(...sanitize(m.html || '').childNodes);
+    for (const a of m.artifacts || []) body.appendChild(renderArtifact(a));
     wrap.appendChild(body);
     box.appendChild(wrap);
   }
