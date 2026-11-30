@@ -89,8 +89,8 @@
     {
       name: 'Perplexity',
       match: /(^|\.)perplexity\.ai$/,
-      selector: '[class*="group/query"], h1[class*="query"], [id^="markdown-content"], .prose',
-      role: (el) => (el.matches('[class*="group/query"], h1') ? 'user' : 'assistant')
+      selector: '[data-message-bubble], [class*="group/query"], h1[class*="query"], [id^="markdown-content"], .prose',
+      role: (el) => (el.matches('[data-message-bubble], [class*="group/query"], h1') ? 'user' : 'assistant')
     },
     {
       name: 'DeepSeek',
@@ -134,6 +134,8 @@
     '.sr-only', '[data-markdown-copy="exclude"]', 'h3.sr-only', 'h4[data-conversation-role]',
     '[data-testid*="action"]', '[data-testid*="copy"]', '[data-testid*="feedback"]',
     '[class*="copy-button"]', '[aria-label*="Copy" i]', '[aria-label*="Copiar" i]',
+    // Copias de la cabecera de una tabla que se quedan fijas al hacer scroll (Perplexity)
+    '[aria-hidden="true"]:has(table)',
     'message-actions', 'mat-icon', '.cdk-visually-hidden', 'source-footnote', 'sources-carousel'
   ].join(',');
 
@@ -248,6 +250,21 @@
     return all.filter((el) => !all.some((o) => o !== el && o.contains(el)));
   }
 
+  // Texto del mensaje sin la interfaz que cleanNode va a quitar (botones que
+  // salen al pasar el ratón, la cabecera fija de una tabla que solo existe
+  // mientras la tabla está a la vista…). Si no, el mismo mensaje cambia de
+  // texto durante el scroll y sale repetido (Perplexity).
+  function keyText(src) {
+    const ui = new Set(src.querySelectorAll(REMOVE));
+    if (!ui.size) return (src.textContent || '').trim();
+    const walker = document.createTreeWalker(src, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (ui.has(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)
+    });
+    let text = '';
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) if (n.nodeType === 3) text += n.data;
+    return text.trim();
+  }
+
   function keyFor(el, role, text) {
     const turn = el.closest('[data-turn-key]')?.getAttribute('data-turn-key') ||
       el.closest('[data-message-id]')?.getAttribute('data-message-id') || '';
@@ -278,7 +295,7 @@
       for (const el of currentItems()) {
         const role = adapter.role(el);
         const src = adapter.content ? adapter.content(el) : el;
-        const text = (src.textContent || '').trim();
+        const text = keyText(src);
         if (!text && !src.querySelector('img')) continue;
         const own = adapter.key?.(el, role);
         const key = own || keyFor(el, role, text);
