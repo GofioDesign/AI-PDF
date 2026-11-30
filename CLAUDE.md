@@ -5,7 +5,7 @@ Extensión de Chrome (Manifest V3) de **Gofio Design** (Juan Alberto) para **imp
 - Nombre traducido según idioma: «IA → PDF», «AI → PDF», «KI → PDF», «YZ → PDF», «ИИ → PDF»…
 - Es la **2.0.0 del ítem existente** `debjfadjodahfmiabgdclllhgoggaiap` de la Chrome Web Store (antes «ChatGPT → Vista limpia + impresión», v1.5.1). Nunca crear un ítem nuevo: se pierden usuarios, valoraciones e ID, y los duplicados están prohibidos.
 - **Estado:** la 2.0.0 fue rechazada una vez por «keyword stuffing» (Yellow Argon), se corrigió y **Google la aprobó** (22-11-2026).
-- Repo: https://github.com/GofioDesign/AI-PDF (antes `ai-chat-print`). Zip en `releases/ai-pdf-2.0.0.zip`.
+- Repo: https://github.com/GofioDesign/AI-PDF (antes `ai-chat-print`). Zips en los *Releases* de GitHub (los crea el workflow, ver abajo).
 - El usuario habla en **español**; responde en español.
 
 ## Estructura
@@ -27,6 +27,8 @@ tools/
   store_descriptions.py / store_combined.py   generan las descripciones de la tienda por idioma y la combinada (<16 000)
 store/              capturas, mosaico, descripciones (descripciones/<idioma>.txt, descripcion-combinada.txt)
 build.sh            genera dist/ai-pdf-<versión>.zip (archivos en la raíz del zip)
+.github/workflows/release.yml   al llegar a main una versión nueva del manifest, crea el release v<versión> con el zip
+tools/release_notes.py         notas del release = fila de esa versión en el Historial de CHROMEWEBSTORE.md
 CHROMEWEBSTORE.md   campos de la ficha y de privacidad
 ```
 
@@ -74,7 +76,7 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 ## Entorno (sesiones en la nube de Claude)
 
-- `git push` funciona con las credenciales de `add_repo`. **`gh` no tiene token válido** y **subir etiquetas falla** por el proxy: los releases se crean desde el formulario web de GitHub, y el usuario adjunta el zip.
+- `git push` funciona con las credenciales de `add_repo`. **`gh` no tiene token válido** y **subir etiquetas falla** por el proxy. Los releases **no se crean a mano**: los publica el workflow Release al fusionar en main una versión nueva (o *Run workflow* en Actions).
 - Las herramientas del navegador no abren `chrome://` ni la Chrome Web Store.
 
 ## Extensión hermana
@@ -84,4 +86,3 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 ## Ideas pendientes
 
 - Probar a fondo los adaptadores de Copilot, Perplexity, DeepSeek, Grok y Le Chat.
-- Release v2.0.0 en GitHub, si aún no está creado (el formulario se preparó; falta que el usuario lo publique).
