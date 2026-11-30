@@ -37,8 +37,9 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 ## Cómo extrae (extract.js)
 
 - `ADAPTERS`: uno por sitio con `match` (regex de host o función), `selector` de los nodos de mensaje, `role(el)` → `user`/`assistant`, `content(el)` opcional y `title(t)` para limpiar el título de la pestaña.
-  - Probados a fondo: **ChatGPT, Claude (incluidas conversaciones largas) y Gemini**.
-  - Con adaptador pero sin probar a fondo: Copilot, Perplexity, DeepSeek, Grok, Le Chat.
+  - Probados a fondo: **ChatGPT, Claude (incluidas conversaciones largas), Gemini y Copilot**.
+  - Con adaptador pero sin probar a fondo: Perplexity, DeepSeek, Grok, Le Chat.
+  - **Copilot** (2.1.1): copilot.microsoft.com → copilot.com, que manda al chat de `copilot.cloud.microsoft` (o `m365.cloud.microsoft/chat`); exige sesión. Interfaz Fluent (`.fai-UserMessage__message`, `[data-testid="markdown-reply"]`) en una lista **virtual** que solo monta ~7 turnos y reutiliza nodos: el adaptador da `key` (por `data-virtualizer-key`, gana la última lectura), `order` (por `data-virtualizer-index`) y `step` (salta al final del último turno montado). Solo carga si la pestaña está visible.
   - Genérico: cualquier web con `[data-message-author-role]`.
 - **Sin adaptador** imprime el contenido principal (`main article, article, main, [role=main]` o `body`). **Con texto seleccionado** imprime solo la selección, en cualquier web.
 - Recorre la conversación entera haciendo scroll en su contenedor (`scrollParent`) para cargar los chats que llegan a trozos, deduplica mensajes y vuelve a la posición original.
@@ -72,6 +73,7 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 ## Cómo probar
 
 - Inyectar `extract.js` en una conversación real desde el Chrome del usuario y revisar el resultado.
+  - Desde el navegador integrado de la app de Claude: `fetch` del extract.js de una rama en raw.githubusercontent.com y cargarlo como `<script src=blob:…>` (`window.__r = <archivo>`); `eval` lo bloquea la CSP. El panel tiene que estar **visible** (oculto no hay `requestAnimationFrame` y las listas virtuales no cargan).
 - Vista de impresión y bienvenida: playwright con `/usr/bin/google-chrome` y un stub de `chrome.*` (i18n, storage, session).
 
 ## Entorno (sesiones en la nube de Claude)
@@ -85,4 +87,4 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 ## Ideas pendientes
 
-- Probar a fondo los adaptadores de Copilot, Perplexity, DeepSeek, Grok y Le Chat.
+- Probar a fondo los adaptadores de Perplexity, DeepSeek, Grok y Le Chat.

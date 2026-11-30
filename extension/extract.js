@@ -55,10 +55,36 @@
       title: (t) => t.replace(/\s*[-|–]\s*(Google\s+)?Gemini\s*$/i, '')
     },
     {
+      // copilot.microsoft.com redirige a copilot.com, que manda al chat de
+      // copilot.cloud.microsoft (o m365.cloud.microsoft/chat con cuenta de trabajo).
+      // Interfaz nueva: componentes «fai-» de Fluent; la lista es virtual.
       name: 'Copilot',
-      match: /(^|\.)copilot\.microsoft\.com$/,
-      selector: '[data-content="user-message"], [data-content="ai-message"]',
-      role: (el) => (el.dataset.content === 'user-message' ? 'user' : 'assistant')
+      match: /(^|\.)copilot\.(microsoft\.com|com|cloud\.microsoft)$|(^|\.)m365\.cloud\.microsoft$/,
+      selector: '.fai-UserMessage__message, [data-testid="markdown-reply"], ' +
+        '[data-content="user-message"], [data-content="ai-message"]',
+      role: (el) =>
+        el.matches('.fai-UserMessage__message, [data-content="user-message"]') ? 'user' : 'assistant',
+      // La lista reutiliza nodos al hacer scroll y a veces un mensaje enseña un
+      // instante el texto de otro: clave por elemento de la lista y gana la
+      // última lectura.
+      // Las conversaciones largas pasan de 70 000 px: en vez de bajar media
+      // pantalla cada vez, se salta hasta el final del último elemento montado
+      // (ya leído); así la lista monta los siguientes.
+      step: (scroller) => {
+        const last = [...document.querySelectorAll('[data-virtualizer-key]')].pop();
+        return last ? last.getBoundingClientRect().bottom - scroller.getBoundingClientRect().top - scroller.clientHeight : 0;
+      },
+      key: (el, role) => {
+        const item = el.closest('[data-virtualizer-key]')?.getAttribute('data-virtualizer-key');
+        return item && `${item}|${role}`;
+      },
+      // …y la respuesta puede pintarse después que la pregunta siguiente: se
+      // ordena por la posición en la lista
+      order: (el, role) => {
+        const i = el.closest('[data-virtualizer-index]')?.getAttribute('data-virtualizer-index');
+        return i == null ? null : Number(i) * 2 + (role === 'user' ? 0 : 1);
+      },
+      title: (t) => t.replace(/\s*[-|–]\s*(Microsoft\s+)?(365\s+)?Copilot(\s+Chat)?\s*$/i, '')
     },
     {
       name: 'Perplexity',
@@ -254,21 +280,24 @@
         const src = adapter.content ? adapter.content(el) : el;
         const text = (src.textContent || '').trim();
         if (!text && !src.querySelector('img')) continue;
-        const key = keyFor(el, role, text);
-        if (!seen.has(key)) seen.set(key, { role, html: cleanNode(src) });
+        const own = adapter.key?.(el, role);
+        const key = own || keyFor(el, role, text);
+        if (own || !seen.has(key)) seen.set(key, { role, html: cleanNode(src), pos: adapter.order?.(el, role) });
       }
     };
     const step = Math.max(300, scroller.clientHeight * 0.8);
     for (let i = 0; i < 400; i++) {
       grab();
       if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 5) break;
-      scroller.scrollTop += step;
+      scroller.scrollTop += Math.max(step, adapter.step?.(scroller) || 0);
       await sleep(250);
     }
     grab();
 
     scroller.scrollTop = startTop;
-    return [...seen.values()].filter((m) => m.html);
+    const out = [...seen.values()].filter((m) => m.html);
+    if (out.every((m) => Number.isFinite(m.pos))) out.sort((a, b) => a.pos - b.pos);
+    return out.map(({ role, html }) => ({ role, html }));
   }
 
   // ---------------------------------------------------------------------------
