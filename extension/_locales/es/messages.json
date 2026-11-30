@@ -159,5 +159,17 @@
   },
   "donateLater": {
     "message": "Ahora no"
+  },
+  "artifactAsk": {
+    "message": "Hay un artefacto de Claude abierto. Para incluirlo, permite que la extensión lea los artefactos de Claude (solo se pide una vez)."
+  },
+  "artifactButton": {
+    "message": "Incluir el artefacto"
+  },
+  "moreExtensions": {
+    "message": "Más extensiones"
+  },
+  "supportProject": {
+    "message": "Apoya el proyecto"
   }
 }

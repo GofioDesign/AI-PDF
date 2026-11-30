@@ -128,7 +128,10 @@ Used together with activeTab to run the extraction script in the current tab aft
 Stores locally the user's print-view preferences (font size, compact mode, footer credit, show/hide prompts and labels), the install date and a local usage counter (used only to occasionally show an optional rating invitation and, at most once a year, an optional donation invitation; never transmitted), and temporarily holds the extracted conversation in session storage while the print view tab opens. Session data is cleared automatically when the browser closes.
 ```
 
-**Host permissions:** ninguno (no aparece este campo).
+**Host permissions** (desde la 2.1.0, solo **opcional**: no se pide al instalar ni al actualizar, y no desactiva la extensión)
+```
+Optional permission for https://*.claudeusercontent.com/*, requested only when the user clicks "Include the artifact" in the print view. Claude shows its artifacts (documents, pages, code) inside frames served from that domain, which activeTab does not cover. With this permission the extension reads the artifact that is open in the current tab, only after the user clicks the icon, to include it in the print view. Nothing is sent anywhere; everything stays in the browser.
+```
 
 **Remote code:** No, I am not using remote code.
 
@@ -145,6 +148,7 @@ https://github.com/GofioDesign/AI-PDF/blob/main/PRIVACY.md
 
 | Versión | Fecha | Cambios | Estado |
 |---|---|---|---|
+| 2.1.0 | 2026-11-30 | Claude: imprime los artefactos (el abierto en el panel o en su propia página, con permiso opcional para *.claudeusercontent.com; y los del antiguo panel de artefactos, sin permisos nuevos). | Pendiente de enviar |
 | 2.0.0 | 2026-11-22 | Rechazada por «Yellow Argon» (lista de nombres de IAs en la descripción = keyword stuffing). Corregido: nombres solo en una frase (ChatGPT, Claude o Gemini) y sin lista de empresas. Reenviada. |
 | 2.0.0 (1.er envío) | 2026-11-22 | Nombre «IA → PDF»; 15 idiomas; crédito opcional al pie; invitaciones locales a valorar (cada 5 usos) y donar (1 vez al año). Pantalla de bienvenida (es/en) al instalar y al actualizar desde la 1.x; icono nuevo. Reescritura: soporte para varias IAs, cualquier web y selección; recorre chats largos; opciones de vista; sin permisos de host | Borrador |
 | 1.5.1 | 2025-09-29 | Versión anterior (solo ChatGPT) | Publicada |

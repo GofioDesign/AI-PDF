@@ -7,6 +7,21 @@
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const host = location.hostname.replace(/^www\./, '');
 
+  // Segunda pasada (frames.js marca el modo): solo los marcos donde Claude
+  // pinta sus artefactos (*.claudeusercontent.com); el resto no hace nada.
+  const framesOnly = !!globalThis.__aiPdfFramesOnly;
+  delete globalThis.__aiPdfFramesOnly;
+  const ARTIFACT_HOST = /(^|\.)claudeusercontent\.com$/;
+  // Los documentos about:srcdoc (las «mesas de trabajo» de un diseño) no tienen
+  // host propio: cuenta el origen que heredan.
+  const hostOf = (o) => { try { return new URL(o).hostname; } catch { return ''; } };
+  const inArtifact = (w) => ARTIFACT_HOST.test(w.location.hostname) || ARTIFACT_HOST.test(hostOf(w.origin));
+  if (framesOnly) {
+    if (!inArtifact(window)) return null;
+    // Si el marco padre es del mismo artefacto, ya lo lee él (ver artboards)
+    try { if (window.parent !== window && inArtifact(window.parent)) return null; } catch {}
+  }
+
   // ---------------------------------------------------------------------------
   // Adaptadores por sitio. `items` devuelve los nodos de mensaje en orden;
   // `role` dice si es del usuario o de la IA; `content` elige el nodo a copiar.
@@ -25,6 +40,7 @@
       match: /(^|\.)claude\.ai$/,
       selector: '[data-testid="user-message"], [data-testid="assistant-message"], .font-claude-message, .font-claude-response',
       role: (el) => (el.matches('[data-testid="user-message"]') ? 'user' : 'assistant'),
+      artifacts: () => claudeArtifacts(),
       title: (t) => t.replace(/\s*[-|–]\s*Claude\s*$/i, '')
     },
     {
@@ -256,6 +272,108 @@
   }
 
   // ---------------------------------------------------------------------------
+  // Artefactos de Claude. Se pintan en un panel aparte (a menudo en un iframe de
+  // otro dominio al que la extensión no puede entrar), así que se leen de los
+  // datos de la conversación que la propia web de claude.ai ya carga, con la
+  // sesión del usuario y sin salir de claude.ai. Devuelve, por cada respuesta
+  // de Claude en la rama visible, los artefactos que creó o cambió, en el
+  // estado que tenían tras esa respuesta.
+  // ---------------------------------------------------------------------------
+  const EXT_LANG = {
+    js: 'javascript', mjs: 'javascript', jsx: 'jsx', ts: 'typescript', tsx: 'tsx', py: 'python', rb: 'ruby',
+    sh: 'bash', ps1: 'powershell', yml: 'yaml', md: 'markdown', htm: 'html', rs: 'rust', kt: 'kotlin', cs: 'csharp'
+  };
+  const TEXT_EXT = /\.(md|markdown|txt|html?|svg|css|s?js|mjs|jsx|tsx?|json|ya?ml|xml|csv|tsv|py|rb|php|java|kt|go|rs|c|cc|cpp|h|hpp|cs|swift|sh|bash|ps1|sql|toml|ini|tex|r|lua|dart|vue|mermaid|mmd)$/i;
+
+  function artifactKind(type, lang, name) {
+    const ext = (name.match(/\.([\w]+)$/) || [])[1]?.toLowerCase() || '';
+    if (type === 'text/markdown' || /^(md|markdown|txt)$/.test(ext)) return { kind: 'markdown' };
+    if (type === 'image/svg+xml' || ext === 'svg') return { kind: 'svg' };
+    if (type === 'text/html' || /^html?$/.test(ext)) return { kind: 'html' };
+    if (type === 'application/vnd.ant.react') return { kind: 'code', lang: 'jsx' };
+    if (type === 'application/vnd.ant.mermaid' || /^(mermaid|mmd)$/.test(ext)) return { kind: 'code', lang: 'mermaid' };
+    return { kind: 'code', lang: lang || EXT_LANG[ext] || ext };
+  }
+
+  async function claudeArtifacts() {
+    const conv = location.pathname.match(/\/chat\/([0-9a-f-]{36})/i)?.[1];
+    if (!conv) return null;
+    const getJSON = async (url) => {
+      const r = await fetch(url, { credentials: 'include', headers: { accept: 'application/json' } });
+      if (!r.ok) throw new Error(`${r.status} ${url}`);
+      return r.json();
+    };
+    let org = decodeURIComponent(document.cookie.match(/(?:^|;\s*)lastActiveOrg=([^;]+)/)?.[1] || '');
+    if (!org) org = (await getJSON('/api/organizations'))?.[0]?.uuid;
+    if (!org) return null;
+    const data = await getJSON(`/api/organizations/${org}/chat_conversations/${conv}` +
+      '?tree=True&rendering_mode=messages&render_all_tools=true');
+    const all = data.chat_messages || [];
+    const byId = new Map(all.map((m) => [m.uuid, m]));
+    // Rama que se ve en pantalla: desde la hoja actual hacia arriba
+    let chain = [];
+    for (let m = byId.get(data.current_leaf_message_uuid); m && chain.length <= all.length; m = byId.get(m.parent_message_uuid)) chain.unshift(m);
+    if (!chain.length) chain = [...all].sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+
+    const files = new Map();
+    const perMessage = [];
+    for (const msg of chain) {
+      if (msg.sender !== 'assistant') continue;
+      const touched = [];
+      for (const block of msg.content || []) {
+        if (block?.type !== 'tool_use' || !block.input) continue;
+        const inp = block.input;
+        let key = null;
+        if (block.name === 'artifacts' && inp.id) {
+          key = `a:${inp.id}`;
+          const prev = files.get(key);
+          if (inp.command === 'update' && prev && typeof inp.old_str === 'string') {
+            prev.content = prev.content.replace(inp.old_str, () => inp.new_str ?? '');
+            if (inp.title) prev.title = inp.title;
+          } else if (typeof inp.content === 'string') {
+            const type = inp.type || prev?.type || '';
+            const title = inp.title || prev?.title || inp.id;
+            files.set(key, { title, type, ...artifactKind(type, inp.language || prev?.lang, title), content: inp.content });
+          } else key = null;
+        } else if (/^(create_file|str_replace)$/.test(block.name) && typeof inp.path === 'string' &&
+                   /\/outputs\//.test(inp.path) && TEXT_EXT.test(inp.path)) {
+          // Archivos que Claude entrega al usuario (/mnt/user-data/outputs/…)
+          key = `f:${inp.path}`;
+          const title = inp.path.split('/').pop();
+          const prev = files.get(key);
+          const text = inp.file_text ?? inp.content;
+          if (block.name === 'create_file' && typeof text === 'string') {
+            files.set(key, { title, type: '', ...artifactKind('', '', title), content: text });
+          } else if (block.name === 'str_replace' && prev && typeof inp.old_str === 'string') {
+            prev.content = prev.content.replace(inp.old_str, () => inp.new_str ?? '');
+          } else key = null;
+        }
+        if (key && !touched.includes(key)) touched.push(key);
+      }
+      perMessage.push(touched.map((k) => {
+        const f = files.get(k);
+        return { title: f.title, kind: f.kind, lang: f.lang || '', content: f.content };
+      }));
+    }
+    return perMessage;
+  }
+
+  // Marcos visibles con un artefacto de Claude (también dentro del panel, que es
+  // un iframe de claude.ai). Su contenido es de otro dominio: se lee aparte.
+  function artifactFrameCount(doc = document, depth = 0) {
+    let n = 0;
+    for (const f of doc.querySelectorAll('iframe')) {
+      const r = f.getBoundingClientRect();
+      if (r.width < 150 || r.height < 100) continue;
+      let h = '';
+      try { h = new URL(f.src, location.href).hostname; } catch {}
+      if (ARTIFACT_HOST.test(h)) n++;
+      else if (depth < 2) { try { if (f.contentDocument) n += artifactFrameCount(f.contentDocument, depth + 1); } catch {} }
+    }
+    return n;
+  }
+
+  // ---------------------------------------------------------------------------
   // Modo principal
   // ---------------------------------------------------------------------------
   const base = {
@@ -264,6 +382,10 @@
     date: new Date().toISOString(),
     lang: document.documentElement.lang || navigator.language
   };
+  if (adapter?.name === 'Claude' && !framesOnly) {
+    base.artifactFrames = artifactFrameCount();
+    base.artifactPage = /^\/(code\/)?artifact\//.test(location.pathname);
+  }
   const rawTitle = document.title || host;
 
   // a) Texto seleccionado
@@ -282,12 +404,83 @@
   if (adapter) {
     try {
       const messages = await collect();
+      if (messages.length && adapter.artifacts) {
+        try {
+          const arts = await adapter.artifacts();
+          if (arts && arts.some((a) => a.length)) {
+            const mine = messages.filter((m) => m.role === 'assistant');
+            if (mine.length === arts.length) {
+              // Cada artefacto, debajo de la respuesta que lo creó o cambió
+              mine.forEach((m, i) => { if (arts[i].length) m.artifacts = arts[i]; });
+            } else {
+              // No cuadra el recuento: la versión final de cada uno, al final
+              const last = new Map();
+              arts.flat().forEach((a) => { last.delete(a.title); last.set(a.title, a); });
+              messages.push({ role: 'assistant', html: '', artifacts: [...last.values()] });
+            }
+          }
+        } catch (err) {
+          console.warn('[IA → PDF] artefactos', err);
+        }
+      }
       if (messages.length) {
         const title = (adapter.title ? adapter.title(rawTitle) : rawTitle).trim() || rawTitle;
         return { ...base, mode: 'chat', title, messages };
       }
     } catch (err) {
       console.warn('[IA → PDF]', err);
+    }
+  }
+
+  // c') Marco de un artefacto de Claude. Los diseños pintan cada página
+  // («mesa de trabajo») en un iframe srcdoc del mismo origen: se copia el
+  // contenido de esos iframes y se deja fuera la interfaz del lienzo.
+  if (framesOnly) {
+    const boards = (doc, depth = 0) => {
+      const out = [];
+      for (const f of doc.querySelectorAll('iframe')) {
+        if (f.getAttribute('aria-hidden') === 'true') continue;
+        const r = f.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) continue;
+        let d = null;
+        try { d = f.contentDocument; } catch {}
+        if (!d?.body) continue;
+        const inner = depth < 3 ? boards(d, depth + 1) : [];
+        if (inner.length) out.push(...inner);
+        else if (d.body.innerText.trim()) out.push(d.body);
+      }
+      return out;
+    };
+    const found = boards(document);
+    if (found.length) {
+      // Cada página tal cual se ve (HTML ya pintado, con sus estilos y sin
+      // scripts), para que la vista de impresión la muestre con su diseño
+      const pages = found.map((b) => {
+        const d = b.ownerDocument;
+        const root = d.documentElement.cloneNode(true);
+        root.querySelectorAll('script, noscript, base').forEach((n) => n.remove());
+        const head = root.querySelector('head') || root.insertBefore(d.createElement('head'), root.firstChild);
+        const base = d.createElement('base');
+        base.href = d.baseURI;
+        head.prepend(base);
+        return {
+          html: '<!doctype html>' + root.outerHTML,
+          w: Math.max(d.documentElement.scrollWidth, 1),
+          h: Math.max(d.documentElement.scrollHeight, 1)
+        };
+      });
+      const wrap = document.createElement('div');
+      for (const b of found) {
+        const page = document.createElement('section');
+        page.append(...[...b.childNodes].map((n) => document.importNode(n, true)));
+        page.querySelectorAll('script, style, link, template, helmet').forEach((n) => n.remove());
+        wrap.appendChild(page);
+      }
+      document.body.appendChild(wrap);
+      wrap.style.cssText = 'position:fixed;left:-99999px;top:0;';
+      const html = cleanNode(wrap);
+      wrap.remove();
+      return { ...base, mode: 'page', title: rawTitle, messages: html ? [{ role: 'content', html, boards: pages }] : [] };
     }
   }
 

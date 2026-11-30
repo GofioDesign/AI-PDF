@@ -11,7 +11,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'step3Title', 'step3Text', 'tipsTitle', 'tipShortcut', 'tipSelection', 'tipOther', 'welcomePrivacy',
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
-        'donateTitle', 'donateText', 'donateButton', 'donateLater']
+        'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
 EXT_EN = 'https://gofiodesign.eu/extensions.html'
@@ -488,6 +488,32 @@ L['zh_TW'] = dict(
   donateText='這個擴充功能免費且沒有廣告。如果它對你有幫助，自願捐款可以支持維護並開發新工具。',
   donateButton='捐款支持', donateLater='稍後再說')
 
+# Artefactos de Claude: aviso y botón de la vista de impresión
+ARTIFACT = {
+  'es': ('Hay un artefacto de Claude abierto. Para incluirlo, permite que la extensión lea los artefactos de Claude (solo se pide una vez).', 'Incluir el artefacto'),
+  'en': ('A Claude artifact is open. To include it, allow the extension to read Claude artifacts (you only need to do this once).', 'Include the artifact'),
+  'fr': ('Un artefact de Claude est ouvert. Pour l’inclure, autorisez l’extension à lire les artefacts de Claude (une seule fois).', 'Inclure l’artefact'),
+  'de': ('Ein Claude-Artefakt ist geöffnet. Um es einzubeziehen, erlauben Sie der Erweiterung, Claude-Artefakte zu lesen (nur einmal nötig).', 'Artefakt einbeziehen'),
+  'it': ('C’è un artefatto di Claude aperto. Per includerlo, consenti all’estensione di leggere gli artefatti di Claude (basta una volta).', 'Includi l’artefatto'),
+  'pt_BR': ('Há um artefato do Claude aberto. Para incluí-lo, permita que a extensão leia os artefatos do Claude (só é pedido uma vez).', 'Incluir o artefato'),
+  'pt_PT': ('Há um artefacto do Claude aberto. Para o incluir, permita que a extensão leia os artefactos do Claude (só é pedido uma vez).', 'Incluir o artefacto'),
+  'nl': ('Er is een Claude-artefact geopend. Sta de extensie toe Claude-artefacten te lezen om het op te nemen (dit hoeft maar één keer).', 'Artefact opnemen'),
+  'pl': ('Otwarty jest artefakt Claude. Aby go dołączyć, zezwól rozszerzeniu na odczyt artefaktów Claude (wystarczy raz).', 'Dołącz artefakt'),
+  'tr': ('Açık bir Claude yapıtı var. Eklemek için uzantının Claude yapıtlarını okumasına izin verin (yalnızca bir kez istenir).', 'Yapıtı ekle'),
+  'ru': ('Открыт артефакт Claude. Чтобы добавить его, разрешите расширению читать артефакты Claude (это нужно сделать один раз).', 'Добавить артефакт'),
+  'ja': ('Claude のアーティファクトが開いています。含めるには、拡張機能に Claude のアーティファクトの読み取りを許可してください（初回のみ）。', 'アーティファクトを含める'),
+  'ko': ('Claude 아티팩트가 열려 있습니다. 포함하려면 확장 프로그램이 Claude 아티팩트를 읽도록 허용하세요(한 번만 필요).', '아티팩트 포함'),
+  'zh_CN': ('已打开一个 Claude 工件。如需包含它，请允许扩展程序读取 Claude 工件（只需一次）。', '包含工件'),
+  'zh_TW': ('已開啟一個 Claude 成品。如要包含它，請允許擴充功能讀取 Claude 成品（只需一次）。', '包含成品'),
+}
+for _lang, (_ask, _btn) in ARTIFACT.items():
+    L[_lang].update(artifactAsk=_ask, artifactButton=_btn)
+
+# Vista de impresión: «Más extensiones» en la línea de ayuda y «Apoya el
+# proyecto» bajo el botón de imprimir (las dos mitades de moreLink)
+for _d in L.values():
+    _more, _support = _d['moreLink'].split(' · ')
+    _d.update(moreExtensions=_more, supportProject=_support.replace('♥', '').strip())
 
 def build(root):
     errors = []

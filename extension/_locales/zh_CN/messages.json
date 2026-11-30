@@ -159,5 +159,17 @@
   },
   "donateLater": {
     "message": "以后再说"
+  },
+  "artifactAsk": {
+    "message": "已打开一个 Claude 工件。如需包含它，请允许扩展程序读取 Claude 工件（只需一次）。"
+  },
+  "artifactButton": {
+    "message": "包含工件"
+  },
+  "moreExtensions": {
+    "message": "更多扩展程序"
+  },
+  "supportProject": {
+    "message": "支持本项目"
   }
 }

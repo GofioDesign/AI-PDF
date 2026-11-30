@@ -35,6 +35,61 @@ async function flashError(tabId) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Artefactos de Claude: se pintan en marcos de *.claudeusercontent.com, a los
+// que activeTab no da acceso. Con el permiso opcional (lo pide la vista de
+// impresión, con un botón) se lee el contenido de esos marcos y se añade.
+// ---------------------------------------------------------------------------
+const ARTIFACT_ORIGINS = ['https://*.claudeusercontent.com/*'];
+
+async function addArtifacts(tabId, data) {
+  if (!data?.artifactFrames) return data;
+  if (!(await chrome.permissions.contains({ origins: ARTIFACT_ORIGINS }))) {
+    data.artifactsPending = true;
+    if (data.artifactPage) data.messages = [];   // fuera de su marco solo hay botones
+    return data;
+  }
+  const results = await chrome.scripting.executeScript({
+    target: { tabId, allFrames: true },
+    files: ['frames.js', 'extract.js']
+  });
+  // El marco con más contenido (puede haber un marco «envoltorio» casi vacío)
+  const found = results
+    .map((r) => r.result)
+    .filter((r) => r?.messages?.[0]?.html)
+    .map((r) => ({ title: r.title, html: r.messages[0].html, boards: r.messages[0].boards, len: r.messages[0].html.replace(/<[^>]+>/g, '').trim().length }))
+    .filter((r) => r.len > 0)
+    .sort((a, b) => b.len - a.len)[0];
+  delete data.artifactsPending;
+  data.artifactFrames = 0;
+  if (!found) return data;
+  if (data.artifactPage || !data.messages?.length) {
+    // Página propia del artefacto: el artefacto es todo el documento
+    data.mode = 'artifact';
+    if (found.title) data.title = found.title;
+    data.messages = [found.boards ? { role: 'content', html: '', boards: found.boards } : { role: 'content', html: found.html }];
+  } else if (found.boards) {
+    data.messages.push({ role: 'assistant', html: '', artifacts: [{ title: found.title, kind: 'boards', boards: found.boards }] });
+  } else {
+    data.messages.push({ role: 'assistant', html: '', artifacts: [{ title: found.title, kind: 'html', content: found.html }] });
+  }
+  return data;
+}
+
+// La vista de impresión pide incluir los artefactos tras conceder el permiso
+chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg?.type !== 'addArtifacts' || sender.id !== chrome.runtime.id) return;
+  (async () => {
+    const key = `doc_${msg.id}`;
+    const data = (await chrome.storage.session.get(key))[key];
+    if (!data?.tabId) return false;
+    await addArtifacts(data.tabId, data);
+    await chrome.storage.session.set({ [key]: data });
+    return !data.artifactsPending;
+  })().then(reply, (err) => { console.warn('[IA → PDF]', err); reply(false); });
+  return true;
+});
+
 chrome.action.onClicked.addListener(async (tab) => {
   if (!tab?.id) return;
   try {
@@ -46,9 +101,13 @@ chrome.action.onClicked.addListener(async (tab) => {
       files: ['extract.js']
     });
     const data = injection?.result;
+    if (data?.artifactFrames) {
+      data.tabId = tab.id;
+      try { await addArtifacts(tab.id, data); } catch (err) { console.warn('[IA → PDF] artefactos', err); }
+    }
     await chrome.action.setBadgeText({ text: '', tabId: tab.id });
 
-    if (!data || !data.messages?.length) {
+    if (!data || !(data.messages?.length || data.artifactsPending)) {
       await flashError(tab.id);
       return;
     }

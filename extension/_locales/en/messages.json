@@ -159,5 +159,17 @@
   },
   "donateLater": {
     "message": "Not now"
+  },
+  "artifactAsk": {
+    "message": "A Claude artifact is open. To include it, allow the extension to read Claude artifacts (you only need to do this once)."
+  },
+  "artifactButton": {
+    "message": "Include the artifact"
+  },
+  "moreExtensions": {
+    "message": "More extensions"
+  },
+  "supportProject": {
+    "message": "Support the project"
   }
 }

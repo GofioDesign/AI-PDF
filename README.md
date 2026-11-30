@@ -62,6 +62,7 @@ Las webs de IA cambian a menudo. Si en alguna sale vacío o mal, abre un [issue]
 ## Créditos
 
 Resaltado de código con [highlight.js](https://highlightjs.org/) (licencia BSD-3-Clause).
+Documentos Markdown de los artefactos con [marked](https://marked.js.org/) (licencia MIT).
 
 ## Licencia
 

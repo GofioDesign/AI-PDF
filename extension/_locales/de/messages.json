@@ -159,5 +159,17 @@
   },
   "donateLater": {
     "message": "Jetzt nicht"
+  },
+  "artifactAsk": {
+    "message": "Ein Claude-Artefakt ist geöffnet. Um es einzubeziehen, erlauben Sie der Erweiterung, Claude-Artefakte zu lesen (nur einmal nötig)."
+  },
+  "artifactButton": {
+    "message": "Artefakt einbeziehen"
+  },
+  "moreExtensions": {
+    "message": "Weitere Erweiterungen"
+  },
+  "supportProject": {
+    "message": "Projekt unterstützen"
   }
 }
