@@ -12,6 +12,7 @@ DAS BEKOMMEN SIE
 • Code mit Syntaxhervorhebung und Name der Sprache, egal ob die Website Prism, Highlight.js oder etwas anderes nutzt.
 • Tabellen, Listen, Links, Bilder und mathematische Formeln.
 • Vollständige Gespräche, auch lange, die die Website stückweise lädt.
+• Geöffnete Artefakte von Claude: Dokumente, Seiten und Designs.
 • Ein immer klares, gut lesbares PDF, auch wenn Sie das dunkle Design nutzen.
 
 EINSTELLUNGEN VOR DEM DRUCKEN

@@ -12,6 +12,7 @@ NE ELDE EDERSİNİZ
 • Site Prism, Highlight.js ya da başka bir sistem kullansın, sözdizimi vurgulu kod ve dilin adı.
 • Tablolar, listeler, bağlantılar, görseller ve matematik formülleri.
 • Sitenin parça parça yüklediği uzun sohbetler dâhil eksiksiz sohbetler.
+• Claude’da açık olan Artifact’ler: belgeler, sayfalar ve tasarımlar.
 • Koyu tema kullansanız bile her zaman açık ve okunaklı bir PDF.
 
 YAZDIRMADAN ÖNCE AYARLAR

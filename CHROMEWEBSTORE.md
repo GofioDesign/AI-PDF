@@ -1,9 +1,14 @@
 # Chrome Web Store — IA → PDF
 
-> Última actualización: 2026-11-22 · Versión 2.0.0
+> Última actualización: 2026-11-30 · Versión 2.1.2
 > Elemento existente: `debjfadjodahfmiabgdclllhgoggaiap` (antes «ChatGPT → Vista limpia + impresión», v1.5.1)
 
 **Cómo subirla:** en la consola de desarrollador abre el elemento existente → **Package → Upload new package** → el zip del [último release](https://github.com/GofioDesign/AI-PDF/releases/latest) (o `dist/ai-pdf-<versión>.zip` de `./build.sh`). No crees un elemento nuevo, para conservar usuarios, valoraciones e ID.
+
+**Al subir la 2.1.x, en la consola:**
+- *Store listing → Description*: volver a pegar cada idioma (`store/descripciones/<idioma>.txt` o `store/descripciones.html`); desde la 2.1.0 llevan una viñeta sobre los artefactos de Claude.
+- *Privacy practices → Host permissions*: pegar la justificación de abajo (permiso opcional `*.claudeusercontent.com`).
+- La descripción breve, el nombre, las capturas y el resto de campos no cambian.
 
 ---
 
@@ -151,6 +156,6 @@ https://github.com/GofioDesign/AI-PDF/blob/main/PRIVACY.md
 | 2.1.2 | 2026-11-30 | Perplexity: la respuesta ya no sale repetida (la cabecera fija de las tablas cambiaba el texto al hacer scroll) e incluye la pregunta del usuario en la nueva web. Sin permisos nuevos. | Pendiente de enviar |
 | 2.1.1 | 2026-11-30 | Copilot: funciona en la nueva web (copilot.com, copilot.cloud.microsoft y m365.cloud.microsoft/chat); recorre las conversaciones largas sin repetir ni desordenar mensajes. Sin permisos nuevos. | Pendiente de enviar |
 | 2.1.0 | 2026-11-30 | Claude: imprime los artefactos (el abierto en el panel o en su propia página, con permiso opcional para *.claudeusercontent.com; y los del antiguo panel de artefactos, sin permisos nuevos). | Pendiente de enviar |
-| 2.0.0 | 2026-11-22 | Rechazada por «Yellow Argon» (lista de nombres de IAs en la descripción = keyword stuffing). Corregido: nombres solo en una frase (ChatGPT, Claude o Gemini) y sin lista de empresas. Reenviada. |
+| 2.0.0 | 2026-11-22 | Rechazada por «Yellow Argon» (lista de nombres de IAs en la descripción = keyword stuffing). Corregido: nombres solo en una frase (ChatGPT, Claude o Gemini) y sin lista de empresas. Reenviada. | Aprobada (2026-11-22) |
 | 2.0.0 (1.er envío) | 2026-11-22 | Nombre «IA → PDF»; 15 idiomas; crédito opcional al pie; invitaciones locales a valorar (cada 5 usos) y donar (1 vez al año). Pantalla de bienvenida (es/en) al instalar y al actualizar desde la 1.x; icono nuevo. Reescritura: soporte para varias IAs, cualquier web y selección; recorre chats largos; opciones de vista; sin permisos de host | Borrador |
 | 1.5.1 | 2025-09-29 | Versión anterior (solo ChatGPT) | Publicada |

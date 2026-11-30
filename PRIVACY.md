@@ -1,6 +1,6 @@
 # Política de privacidad — IA → PDF
 
-_Última actualización: 22 de noviembre de 2026_
+_Última actualización: 30 de noviembre de 2026_
 
 **IA → PDF** no recoge, almacena en servidores, transmite, vende ni comparte ningún dato personal.
 
@@ -10,6 +10,11 @@ _Última actualización: 22 de noviembre de 2026_
 - Lee el texto de la conversación de esa pestaña para crear una vista de impresión limpia, que se abre en una pestaña nueva de tu navegador.
 - Esa copia se guarda temporalmente en la memoria de sesión de Chrome y se borra sola, como muy tarde al cerrar el navegador.
 - Todo ocurre en tu ordenador. Nada se envía a ningún servidor, ni de Gofio Design ni de terceros.
+
+## Artefactos de Claude
+
+- Para incluir un artefacto de Claude, la extensión puede pedirte un **permiso opcional** para `https://*.claudeusercontent.com/*`, el dominio donde Claude muestra sus artefactos. Solo se pide si pulsas «Incluir el artefacto» en la vista de impresión, y puedes retirarlo cuando quieras en la página de la extensión en Chrome.
+- Con ese permiso, y solo después de pulsar el icono, lee el artefacto abierto en esa pestaña. Para los artefactos antiguos, pide la conversación a la propia web de Claude con tu sesión, igual que hace la página al abrirla. En ningún caso se envía nada a Gofio Design ni a terceros.
 
 ## Qué guarda
 
@@ -35,4 +40,4 @@ https://github.com/GofioDesign/AI-PDF/issues
 
 # Privacy policy (English)
 
-**AI → PDF** does not collect, transmit, sell or share any personal data. It only reads the current tab when you click its icon (or press Alt+Shift+P), builds a clean print view locally in a new tab, and keeps that copy only temporarily in Chrome's session memory. It stores locally, and only in your browser, your print-view preferences plus the install date and a usage counter, used solely to occasionally invite you to rate the extension or make a voluntary donation (at most once a year). This data never leaves your browser. No analytics, no third-party services, no remote servers.
+**AI → PDF** does not collect, transmit, sell or share any personal data. It only reads the current tab when you click its icon (or press Alt+Shift+P), builds a clean print view locally in a new tab, and keeps that copy only temporarily in Chrome's session memory. It stores locally, and only in your browser, your print-view preferences plus the install date and a usage counter, used solely to occasionally invite you to rate the extension or make a voluntary donation (at most once a year). This data never leaves your browser. No analytics, no third-party services, no remote servers. To include a Claude artifact, it may ask for an optional permission for https://*.claudeusercontent.com/* (only when you click "Include the artifact"); it then reads the open artifact, or asks Claude's own site for the conversation with your session, and sends nothing to Gofio Design or third parties.

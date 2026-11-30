@@ -12,6 +12,7 @@ CO OTRZYMUJESZ
 • Kod z podświetlaniem składni i nazwą języka, niezależnie od tego, czy strona używa Prism, Highlight.js czy czegoś innego.
 • Tabele, listy, linki, obrazy i wzory matematyczne.
 • Pełne rozmowy, także długie, które strona wczytuje partiami.
+• Otwarte artefakty Claude’a: dokumenty, strony i projekty.
 • Zawsze jasny i czytelny PDF, nawet jeśli używasz ciemnego motywu.
 
 USTAWIENIA PRZED DRUKOWANIEM

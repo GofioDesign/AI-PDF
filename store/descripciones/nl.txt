@@ -12,6 +12,7 @@ WAT JE KRIJGT
 • Code met syntaxismarkering en de naam van de taal, of de site nu Prism, Highlight.js of iets anders gebruikt.
 • Tabellen, lijsten, links, afbeeldingen en wiskundige formules.
 • Volledige gesprekken, ook lange die de site in stukken laadt.
+• Geopende artefacten van Claude: documenten, pagina’s en ontwerpen.
 • Een pdf die altijd helder en leesbaar is, ook als je het donkere thema gebruikt.
 
 INSTELLINGEN VOOR HET AFDRUKKEN
