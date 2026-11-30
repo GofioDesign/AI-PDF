@@ -67,9 +67,12 @@
       // La lista reutiliza nodos al hacer scroll y a veces un mensaje enseña un
       // instante el texto de otro: clave por elemento de la lista y gana la
       // última lectura.
-      // Cada elemento de la lista monta varias respuestas alrededor de la vista:
-      // se puede bajar a tramos grandes (las conversaciones largas pasan de 70 000 px)
-      step: 2400,
+      // Las conversaciones largas pasan de 70 000 px: en vez de bajar media
+      // pantalla cada vez, se salta hasta el último elemento montado.
+      step: (scroller) => {
+        const last = [...document.querySelectorAll('[data-virtualizer-key]')].pop();
+        return last ? last.getBoundingClientRect().top - scroller.getBoundingClientRect().top : 0;
+      },
       key: (el, role) => {
         const item = el.closest('[data-virtualizer-key]')?.getAttribute('data-virtualizer-key');
         return item && `${item}|${role}`;
@@ -275,11 +278,11 @@
         if (own || !seen.has(key)) seen.set(key, { role, html: cleanNode(src) });
       }
     };
-    const step = Math.max(300, scroller.clientHeight * 0.8, adapter.step || 0);
+    const step = Math.max(300, scroller.clientHeight * 0.8);
     for (let i = 0; i < 400; i++) {
       grab();
       if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 5) break;
-      scroller.scrollTop += step;
+      scroller.scrollTop += Math.max(step, adapter.step?.(scroller) || 0);
       await sleep(250);
     }
     grab();
