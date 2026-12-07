@@ -4,6 +4,7 @@ It used to work only with ChatGPT; since version 2.0 it works with the main AI a
 
 WORKS WITH
 • The main AI assistants, such as ChatGPT, Claude or Gemini.
+• Full list of supported sites: https://github.com/GofioDesign/AI-PDF#funciona-con
 • Any other website: prints the main content of the page.
 • Selected text: select a part and only that part is printed.
 

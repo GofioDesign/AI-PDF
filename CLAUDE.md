@@ -67,7 +67,7 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 ## Chrome Web Store: normas que ya nos han tumbado algo
 
-- **Keyword stuffing («Yellow Argon»):** nada de listas de nombres de IAs ni de empresas. Como mucho una frase con ChatGPT, Claude o Gemini.
+- **Keyword stuffing («Yellow Argon»):** nada de listas de nombres de IAs ni de empresas. Como mucho una frase con ChatGPT, Claude o Gemini. Google (01-12-2026): **no más de 5 plataformas de IA** en la descripción; la lista completa, por enlace (README `#funciona-con`) o en una captura. Al reenviar, pegar la descripción en **todos** los idiomas: uno con el texto antiguo basta para otro rechazo.
 - Descripción breve ≤ 132 caracteres **en cada idioma**; un idioma con 133 bloqueó el envío. La descripción larga, ≤ 16 000 por idioma.
 - Datos procesados solo en el navegador no cuentan como «recogidos»: en privacidad no se marca ninguna categoría.
 
