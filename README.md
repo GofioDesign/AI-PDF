@@ -9,12 +9,9 @@ Extensión de Chrome para imprimir o guardar en PDF tus conversaciones con cualq
 | Sitio | Soporte |
 |---|---|
 | ChatGPT (chatgpt.com) | ✅ Probado |
-| Claude (claude.ai) | ✅ Probado, incluidas conversaciones largas y los artefactos |
+| Claude (claude.ai) | ✅ Probado, incluidas conversaciones largas |
 | Gemini (gemini.google.com) | ✅ Probado |
-| Copilot (copilot.com, copilot.cloud.microsoft, m365.cloud.microsoft) | ✅ Probado |
-| Perplexity (perplexity.ai) | ✅ Probado con un turno |
-| DeepSeek, Grok, Le Chat (Mistral) | 🟡 Adaptador incluido, pendiente de probar a fondo |
-| Cualquier web con `[data-message-author-role]` | Adaptador genérico |
+| Copilot, Perplexity, DeepSeek, Grok, Le Chat | 🟡 Adaptador incluido, pendiente de probar a fondo |
 | Cualquier otra web | Imprime el contenido principal de la página |
 
 Si tienes **texto seleccionado**, imprime solo la selección, en cualquier web.
