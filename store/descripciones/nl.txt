@@ -4,6 +4,7 @@ Eerst werkte ze alleen met ChatGPT; sinds versie 2.0 werkt ze met de belangrijks
 
 WERKT MET
 • De belangrijkste AI-assistenten, zoals ChatGPT, Claude of Gemini.
+• Volledige lijst met ondersteunde sites: https://github.com/GofioDesign/AI-PDF#funciona-con
 • Elke andere website: drukt de hoofdinhoud van de pagina af.
 • Geselecteerde tekst: selecteer een deel en alleen dat wordt afgedrukt.
 

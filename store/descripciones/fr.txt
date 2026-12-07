@@ -4,6 +4,7 @@ Auparavant elle ne fonctionnait qu’avec ChatGPT ; depuis la version 2.0, elle 
 
 FONCTIONNE AVEC
 • Les principaux assistants d’IA, comme ChatGPT, Claude ou Gemini.
+• Liste complète des sites compatibles : https://github.com/GofioDesign/AI-PDF#funciona-con
 • Tout autre site : imprime le contenu principal de la page.
 • Texte sélectionné : si vous sélectionnez un passage, seul ce passage est imprimé.
 

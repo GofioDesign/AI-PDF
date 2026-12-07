@@ -4,6 +4,7 @@ Früher funktionierte sie nur mit ChatGPT; seit Version 2.0 funktioniert sie mit
 
 FUNKTIONIERT MIT
 • Den wichtigsten KI-Assistenten, etwa ChatGPT, Claude oder Gemini.
+• Vollständige Liste der unterstützten Websites: https://github.com/GofioDesign/AI-PDF#funciona-con
 • Jeder anderen Website: druckt den Hauptinhalt der Seite.
 • Markiertem Text: Markieren Sie einen Teil, wird nur dieser gedruckt.
 

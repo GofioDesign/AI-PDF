@@ -4,6 +4,7 @@
 
 지원 서비스
 • ChatGPT, Claude, Gemini 같은 주요 AI 어시스턴트.
+• 지원 사이트 전체 목록: https://github.com/GofioDesign/AI-PDF#funciona-con
 • 그 밖의 모든 사이트: 페이지의 주요 내용을 인쇄합니다.
 • 선택한 텍스트: 일부를 선택하면 그 부분만 인쇄합니다.
 

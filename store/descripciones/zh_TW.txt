@@ -4,6 +4,7 @@
 
 支援
 • 主流 AI 助理，例如 ChatGPT、Claude 或 Gemini。
+• 完整的支援網站清單：https://github.com/GofioDesign/AI-PDF#funciona-con
 • 其他任何網站：列印頁面的主要內容。
 • 所選文字：選取一部分，就只列印這部分。
 

@@ -4,6 +4,7 @@ Herhangi bir yapay zekâyla yaptığınız sohbetleri temiz ve okunaklı bir gö
 
 ŞUNLARLA ÇALIŞIR
 • ChatGPT, Claude veya Gemini gibi başlıca yapay zekâ asistanları.
+• Desteklenen sitelerin tam listesi: https://github.com/GofioDesign/AI-PDF#funciona-con
 • Diğer tüm siteler: sayfanın ana içeriğini yazdırır.
 • Seçili metin: bir bölümü seçerseniz yalnızca o bölüm yazdırılır.
 
