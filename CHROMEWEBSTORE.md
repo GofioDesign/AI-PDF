@@ -1,6 +1,6 @@
 # Chrome Web Store — IA → PDF
 
-> Última actualización: 2026-11-30 · Versión 2.1.2
+> Última actualización: 2026-12-07 · Versión 2.1.2
 > Elemento existente: `debjfadjodahfmiabgdclllhgoggaiap` (antes «ChatGPT → Vista limpia + impresión», v1.5.1)
 
 **Cómo subirla:** en la consola de desarrollador abre el elemento existente → **Package → Upload new package** → el zip del [último release](https://github.com/GofioDesign/AI-PDF/releases/latest) (o `dist/ai-pdf-<versión>.zip` de `./build.sh`). No crees un elemento nuevo, para conservar usuarios, valoraciones e ID.
@@ -153,6 +153,7 @@ https://github.com/GofioDesign/AI-PDF/blob/main/PRIVACY.md
 
 | Versión | Fecha | Cambios | Estado |
 |---|---|---|---|
+| 2.1.2 (ficha) | 2026-12-07 | Rechazo «Keyword Stuffing» (01-12): «no más de 5 plataformas de IA en la descripción». La ficha del repo solo nombra ChatGPT, Claude y Gemini (más Copilot en la breve); se añade en todos los idiomas el enlace a la lista completa de webs (README). Hay que volver a pegar la descripción de **todos** los idiomas para que no quede ninguna con la lista antigua. | Pendiente de reenviar |
 | 2.1.2 | 2026-11-30 | Perplexity: la respuesta ya no sale repetida (la cabecera fija de las tablas cambiaba el texto al hacer scroll) e incluye la pregunta del usuario en la nueva web. Sin permisos nuevos. | Pendiente de enviar |
 | 2.1.1 | 2026-11-30 | Copilot: funciona en la nueva web (copilot.com, copilot.cloud.microsoft y m365.cloud.microsoft/chat); recorre las conversaciones largas sin repetir ni desordenar mensajes. Sin permisos nuevos. | Pendiente de enviar |
 | 2.1.0 | 2026-11-30 | Claude: imprime los artefactos (el abierto en el panel o en su propia página, con permiso opcional para *.claudeusercontent.com; y los del antiguo panel de artefactos, sin permisos nuevos). | Pendiente de enviar |

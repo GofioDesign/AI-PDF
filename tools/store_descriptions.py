@@ -751,6 +751,28 @@ WORKS = {
 for _k in D:
     D[_k] = D[_k].replace(SITES, WORKS[_k])
 
+# Rechazo «Keyword Stuffing» (2026-12-01): como mucho 5 IAs nombradas; la lista completa, por enlace.
+SITES_URL = REPO + '#funciona-con'
+SITES_LINK = {
+ 'es': f'• Lista completa de webs compatibles: {SITES_URL}',
+ 'en': f'• Full list of supported sites: {SITES_URL}',
+ 'fr': f'• Liste complète des sites compatibles : {SITES_URL}',
+ 'de': f'• Vollständige Liste der unterstützten Websites: {SITES_URL}',
+ 'it': f'• Elenco completo dei siti compatibili: {SITES_URL}',
+ 'pt_BR': f'• Lista completa de sites compatíveis: {SITES_URL}',
+ 'pt_PT': f'• Lista completa de sites compatíveis: {SITES_URL}',
+ 'nl': f'• Volledige lijst met ondersteunde sites: {SITES_URL}',
+ 'pl': f'• Pełna lista obsługiwanych stron: {SITES_URL}',
+ 'tr': f'• Desteklenen sitelerin tam listesi: {SITES_URL}',
+ 'ru': f'• Полный список поддерживаемых сайтов: {SITES_URL}',
+ 'ja': f'• 対応サイトの一覧: {SITES_URL}',
+ 'ko': f'• 지원 사이트 전체 목록: {SITES_URL}',
+ 'zh_CN': f'• 完整的支持网站列表：{SITES_URL}',
+ 'zh_TW': f'• 完整的支援網站清單：{SITES_URL}',
+}
+for _k in D:
+    D[_k] = D[_k].replace(WORKS[_k], WORKS[_k] + '\n' + SITES_LINK[_k])
+
 # 2.1.0: artefactos de Claude. Va en «Qué obtienes», antes de la última viñeta.
 ARTIFACTS = {
  'es': '• Los artefactos de Claude que tengas abiertos: documentos, páginas y diseños.',

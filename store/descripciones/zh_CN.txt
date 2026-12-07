@@ -4,6 +4,7 @@
 
 支持
 • 主流 AI 助手，例如 ChatGPT、Claude 或 Gemini。
+• 完整的支持网站列表：https://github.com/GofioDesign/AI-PDF#funciona-con
 • 其他任何网站：打印页面的主要内容。
 • 所选文本：选中一部分，就只打印这部分。
 

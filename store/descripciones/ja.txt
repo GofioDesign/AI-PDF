@@ -4,6 +4,7 @@
 
 対応サービス
 • ChatGPT、Claude、Gemini などの主要な AI アシスタント。
+• 対応サイトの一覧: https://github.com/GofioDesign/AI-PDF#funciona-con
 • そのほかのサイト: ページのメインコンテンツを印刷します。
 • 選択したテキスト: 一部を選択すると、その部分だけを印刷します。
 
