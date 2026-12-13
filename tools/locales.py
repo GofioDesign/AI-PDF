@@ -12,7 +12,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
-        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit',
+        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint',
         'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote', 'step3Send', 'stepAisPanel', 'openAisPanel', 'aisHere', 'panelDone', 'step2Typing']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
@@ -532,6 +532,27 @@ MARKDOWN = {
 }
 for _lang, _t in MARKDOWN.items():
     L[_lang].update(zip(['mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign'], _t))
+
+# .zip: el .md con las imágenes, los diseños y los artefactos como archivos (2.2.6)
+ZIP = {
+  'es': ('Descargar .zip', 'El .md con las imágenes, los diseños y los artefactos en archivos aparte'),
+  'en': ('Download .zip', 'The .md with images, designs and artifacts as separate files'),
+  'fr': ('Télécharger .zip', 'Le .md avec les images, maquettes et artefacts dans des fichiers séparés'),
+  'de': ('.zip herunterladen', 'Die .md mit Bildern, Designs und Artefakten als eigene Dateien'),
+  'it': ('Scarica .zip', 'Il .md con immagini, design e artefatti in file separati'),
+  'pt_BR': ('Baixar .zip', 'O .md com imagens, designs e artefatos em arquivos separados'),
+  'pt_PT': ('Transferir .zip', 'O .md com imagens, designs e artefactos em ficheiros separados'),
+  'nl': ('.zip downloaden', 'De .md met afbeeldingen, ontwerpen en artefacten als losse bestanden'),
+  'pl': ('Pobierz .zip', 'Plik .md z obrazami, projektami i artefaktami w osobnych plikach'),
+  'tr': ('.zip indir', 'Görseller, tasarımlar ve Artifact’ler ayrı dosyalarda, .md ile birlikte'),
+  'ru': ('Скачать .zip', 'Файл .md с изображениями, макетами и артефактами в отдельных файлах'),
+  'ja': ('.zip をダウンロード', '.md と、画像・デザイン・アーティファクトを別ファイルで'),
+  'ko': ('.zip 다운로드', '.md와 이미지, 디자인, 아티팩트를 별도 파일로'),
+  'zh_CN': ('下载 .zip', '.md 以及单独保存的图片、设计和 Artifacts'),
+  'zh_TW': ('下載 .zip', '.md 以及另存的圖片、設計和 Artifacts'),
+}
+for _lang, _t in ZIP.items():
+    L[_lang].update(zip(['zipDownload', 'zipHint'], _t))
 
 # Nota final del .md (con el crédito activado): {ai} = la IA o web de origen,
 # {name} = el nombre corto de la extensión (enlazado), para que cambie solo con él

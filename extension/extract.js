@@ -4,6 +4,90 @@
 (async () => {
   'use strict';
 
+  // ---------------------------------------------------------------------------
+  // Imágenes dentro del documento. Las de ChatGPT (y otras webs) solo se ven con
+  // la sesión de la página: la vista de impresión no las puede cargar. Se leen
+  // aquí, con la sesión, y viajan como data: (reducidas si son grandes), así
+  // salen en el PDF y van como archivos en el .zip. Si alguna no se puede leer,
+  // queda su dirección.
+  // ---------------------------------------------------------------------------
+  const IMG_BUDGET = 6 * 1024 * 1024;   // chrome.storage.session admite 10 MB en total
+  const IMG_MAX_SIDE = 2000;
+
+  async function fetchImage(src) {
+    const tryFetch = async (init) => {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 10000);
+      try {
+        const r = await fetch(src, { ...init, signal: ctl.signal });
+        if (!r.ok) return null;
+        const b = await r.blob();
+        return /^image\//.test(b.type) ? b : null;
+      } catch { return null; } finally { clearTimeout(timer); }
+    };
+    return (await tryFetch({ credentials: 'include' })) || (await tryFetch({ credentials: 'omit' }));
+  }
+
+  async function shrink(blob) {
+    if (blob.type === 'image/gif' || blob.type === 'image/svg+xml') return blob;
+    try {
+      const bmp = await createImageBitmap(blob);
+      const k = Math.min(1, IMG_MAX_SIDE / Math.max(bmp.width, bmp.height));
+      if (k === 1 && blob.size < 700 * 1024) { bmp.close(); return blob; }
+      const c = new OffscreenCanvas(Math.round(bmp.width * k), Math.round(bmp.height * k));
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      bmp.close();
+      const out = await c.convertToBlob({ type: 'image/webp', quality: 0.85 });
+      return out.size < blob.size ? out : blob;
+    } catch { return blob; }
+  }
+
+  const toDataURL = (blob) => new Promise((ok) => {
+    const fr = new FileReader();
+    fr.onload = () => ok(fr.result);
+    fr.onerror = () => ok(null);
+    fr.readAsDataURL(blob);
+  });
+
+  async function inlineImages(res) {
+    const msgs = (res?.messages || []).filter((m) => m.html && /<img/i.test(m.html));
+    if (!msgs.length) return res;
+    const tpls = msgs.map((m) => { const t = document.createElement('template'); t.innerHTML = m.html; return t; });
+    const srcs = [...new Set(tpls.flatMap((t) => [...t.content.querySelectorAll('img')].map((i) => i.getAttribute('src'))))]
+      .filter((s) => s && /^(https?|blob):/i.test(s));
+    if (!srcs.length) return res;
+    const map = new Map();
+    let used = 0;
+    const queue = [...srcs];
+    const worker = async () => {
+      while (queue.length) {
+        const src = queue.shift();
+        const blob = await fetchImage(src);
+        if (!blob) continue;
+        const data = await toDataURL(await shrink(blob));
+        if (!data || !/^data:image\/(png|jpe?g|gif|webp);/i.test(data) || used + data.length > IMG_BUDGET) continue;
+        used += data.length;
+        map.set(src, data);
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    if (!map.size) return res;
+    msgs.forEach((m, i) => {
+      let changed = false;
+      tpls[i].content.querySelectorAll('img').forEach((img) => {
+        const d = map.get(img.getAttribute('src'));
+        if (!d) return;
+        img.setAttribute('data-orig', img.getAttribute('src'));
+        img.setAttribute('src', d);
+        changed = true;
+      });
+      if (changed) m.html = tpls[i].innerHTML;
+    });
+    return res;
+  }
+
+  return inlineImages(await (async () => {
+
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const host = location.hostname.replace(/^www\./, '');
 
@@ -558,4 +642,5 @@
   const html = cleanNode(wrap);
   wrap.remove();
   return { ...base, mode: 'page', title: rawTitle, messages: html ? [{ role: 'content', html }] : [] };
+})());
 })();

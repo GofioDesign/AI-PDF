@@ -21,7 +21,7 @@ const ALLOWED_TAGS = new Set([
 ]);
 const ALLOWED_ATTRS = new Set([
   'href', 'src', 'alt', 'title', 'colspan', 'rowspan', 'start', 'reversed', 'type', 'open',
-  'data-lang', 'display', 'mathvariant', 'stretchy', 'fence', 'separator', 'lspace', 'rspace',
+  'data-lang', 'data-orig', 'display', 'mathvariant', 'stretchy', 'fence', 'separator', 'lspace', 'rspace',
   'accent', 'accentunder', 'encoding', 'columnalign', 'rowalign', 'width', 'height', 'depth',
   'linethickness', 'scriptlevel', 'displaystyle', 'movablelimits', 'notation', 'minsize', 'maxsize', 'largeop', 'symmetric'
 ]);
@@ -44,7 +44,7 @@ function sanitize(html) {
       for (const attr of [...child.attributes]) {
         const name = attr.name.toLowerCase();
         if (!ALLOWED_ATTRS.has(name)) { child.removeAttribute(attr.name); continue; }
-        if ((name === 'href' || name === 'src') && !/^(https?:|data:image\/(png|jpe?g|gif|webp);)/i.test(attr.value)) {
+        if ((name === 'href' || name === 'src' || name === 'data-orig') && !/^(https?:|data:image\/(png|jpe?g|gif|webp);)/i.test(attr.value)) {
           child.removeAttribute(attr.name);
         }
       }
@@ -142,6 +142,7 @@ window.addEventListener('resize', fitBoards);
 function renderArtifact(a) {
   const box = document.createElement('section');
   box.className = 'artifact';
+  box.artifact = a;   // para el .zip: el original, tal cual
   const head = document.createElement('div');
   head.className = 'artifact-title';
   head.textContent = a.title || '';
@@ -299,31 +300,124 @@ async function maybeAsk() {
 // ---------------------------------------------------------------------------
 // Markdown: descargar y copiar (lo mismo que se ve, con las opciones actuales)
 // ---------------------------------------------------------------------------
-function markdown() {
+function markdown(extra = {}) {
   const { prompts, labels, credit } = currentOpts;
   const name = `[${t('extShortName')}](${t('moreUrl')})`;
   const creditNote = t('mdCredit').replace('{ai}', currentSite || 'IA').replace('{name}', name);
   return toMarkdown(document.getElementById('doc'), {
     prompts: prompts || document.getElementById('optPrompts').closest('label').hidden,
-    labels, credit, creditNote, image: t('mdImage'), design: t('mdDesign')
+    labels, credit, creditNote, image: t('mdImage'), design: t('mdDesign'), ...extra
   });
 }
 
-function fileName() {
+function baseName() {
   const title = document.getElementById('docTitle').textContent.trim() || 'chat';
-  return `${title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) || 'chat'}.md`;
+  return title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) || 'chat';
+}
+const fileName = () => `${baseName()}.md`;
+
+function download(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+// ---------------------------------------------------------------------------
+// .zip: el .md con las imágenes, los diseños y los artefactos como archivos
+// ---------------------------------------------------------------------------
+const MIME_EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp', 'image/svg+xml': 'svg' };
+const LANG_EXT = { javascript: 'js', typescript: 'ts', python: 'py', jsx: 'jsx', tsx: 'tsx', html: 'html', css: 'css',
+  json: 'json', bash: 'sh', shell: 'sh', sql: 'sql', java: 'java', csharp: 'cs', cpp: 'cpp', c: 'c', go: 'go',
+  rust: 'rs', ruby: 'rb', php: 'php', swift: 'swift', kotlin: 'kt', yaml: 'yml', xml: 'xml', mermaid: 'mmd', markdown: 'md' };
+
+function dataBytes(src) {
+  const m = /^data:([^;,]+)((?:;[^,]*)*),(.*)$/s.exec(src);
+  if (!m) return null;
+  const mime = m[1].toLowerCase();
+  if (!MIME_EXT[mime]) return null;
+  if (/;base64/i.test(m[2])) {
+    const bin = atob(m[3]);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return { mime, bytes: out };
+  }
+  return { mime, bytes: new TextEncoder().encode(decodeURIComponent(m[3])) };
+}
+
+async function imageBytes(src) {
+  if (/^data:/i.test(src)) return dataBytes(src);
+  try {
+    const r = await fetch(src, { credentials: 'include' });
+    const b = r.ok && await r.blob();
+    if (!b || !MIME_EXT[b.type]) return null;
+    return { mime: b.type, bytes: new Uint8Array(await b.arrayBuffer()) };
+  } catch { return null; }
+}
+
+const safeName = (s, fallback) => (s || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) || fallback;
+
+async function zipFiles() {
+  const doc = document.getElementById('doc');
+  const files = [];
+  const paths = new Map();   // elemento → ruta dentro del zip
+  const bySrc = new Map();   // la misma imagen, un solo archivo
+  let nImg = 0, nDesign = 0;
+  for (const img of doc.querySelectorAll('img')) {
+    const src = img.getAttribute('src') || '';
+    if (!bySrc.has(src)) {
+      const got = await imageBytes(src);
+      let path = null;
+      if (got) {
+        path = `images/image-${String(++nImg).padStart(2, '0')}.${MIME_EXT[got.mime]}`;
+        files.push({ name: path, data: got.bytes });
+      }
+      bySrc.set(src, path);
+    }
+  }
+  for (const board of doc.querySelectorAll('.board')) {
+    const html = board.querySelector('iframe')?.srcdoc;
+    if (!html) continue;
+    const path = `designs/design-${++nDesign}.html`;
+    files.push({ name: path, data: html });
+    paths.set(board, path);
+  }
+  const used = new Set();
+  for (const box of doc.querySelectorAll('section.artifact')) {
+    const a = box.artifact;
+    if (!a || a.kind === 'boards' || !a.content) continue;
+    const ext = { markdown: 'md', html: 'html', svg: 'svg' }[a.kind] || LANG_EXT[(a.lang || '').toLowerCase()] || (/^\w{1,5}$/.test(a.lang || '') ? a.lang : 'txt');
+    let name = safeName(a.title, 'artifact').replace(/\.\w{1,5}$/, '');
+    for (let k = 2; used.has(`${name}.${ext}`); k++) name = `${safeName(a.title, 'artifact').replace(/\.\w{1,5}$/, '')} (${k})`;
+    used.add(`${name}.${ext}`);
+    files.push({ name: `artifacts/${name}.${ext}`, data: String(a.content) });
+  }
+  // Markdown copia los nodos en línea: las imágenes se buscan por su src
+  const asset = (el) => paths.get(el) || (el.localName === 'img' && bySrc.get(el.getAttribute('src') || '')) || null;
+  files.unshift({ name: fileName(), data: markdown({ asset }) });
+  const root = baseName();
+  return files.map((f) => ({ ...f, name: `${root}/${f.name}` }));
 }
 
 function initMarkdown() {
   document.getElementById('mdDownload').addEventListener('click', () => {
-    const url = URL.createObjectURL(new Blob([markdown()], { type: 'text/markdown;charset=utf-8' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = fileName();
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    download(new Blob([markdown()], { type: 'text/markdown;charset=utf-8' }), fileName());
+  });
+  const zip = document.getElementById('zipDownload');
+  zip.addEventListener('click', async () => {
+    if (zip.disabled) return;
+    zip.disabled = true;
+    try {
+      download(makeZip(await zipFiles()), `${baseName()}.zip`);
+    } catch (err) {
+      console.warn('[IA → PDF] zip', err);
+    } finally {
+      zip.disabled = false;
+    }
   });
   const copy = document.getElementById('mdCopy');
   copy.addEventListener('click', async () => {
@@ -419,6 +513,7 @@ function notFound() {
 
 (async () => {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.title = t(el.dataset.i18nTitle); });
   document.title = t('printTitle');
   document.getElementById('moreLink').href = t('moreUrl');
   document.getElementById('supportLink').href = 'https://paypal.me/gofiodesign';

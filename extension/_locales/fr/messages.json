@@ -190,6 +190,12 @@
   "mdCredit": {
     "message": "Conversion depuis {ai} réalisée avec {name} de Gofio Design"
   },
+  "zipDownload": {
+    "message": "Télécharger .zip"
+  },
+  "zipHint": {
+    "message": "Le .md avec les images, maquettes et artefacts dans des fichiers séparés"
+  },
   "sendTo": {
     "message": "Envoyer à :"
   },
@@ -341,7 +347,10 @@
     "message": "Toutes les modifications sur GitHub"
   },
   "newsVersions": {
-    "message": "2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_6": {
+    "message": "Les <strong>images de ChatGPT</strong> (et d’autres sites qui ne les affichent qu’avec votre session) apparaissent maintenant dans le PDF. Nouveau bouton <strong>« Télécharger .zip »</strong> : le .md avec les images, les maquettes et les artefacts de Claude dans des fichiers séparés."
   },
   "news_2_2_5": {
     "message": "Nouveau nom : <strong>IA → PDF · MD · IA</strong>, car elle enregistre en PDF et en Markdown et passe le chat à une autre IA. Cliquer sur l’icône sur une page que Chrome ne laisse pas lire ouvre un panneau latéral avec « Mes IA »."
