@@ -86,7 +86,7 @@
     "message": "Instalação concluída"
   },
   "welcomeLead": {
-    "message": "Salve em PDF ou imprima suas conversas com qualquer IA em uma visão limpa, sem menus nem botões. Veja como, em três passos:"
+    "message": "Salve em PDF ou em Markdown suas conversas com qualquer IA, em uma visualização limpa sem menus nem botões, ou passe-as para outra IA para continuar lá. Veja como, em quatro passos:"
   },
   "artExtensions": {
     "message": "Extensões"
@@ -104,10 +104,10 @@
     "message": "Abra no site da IA a conversa que deseja salvar e clique no ícone da extensão. Ela percorre o chat inteiro, mesmo os longos."
   },
   "step3Title": {
-    "message": "Salve o PDF"
+    "message": "Salve o PDF ou o Markdown"
   },
   "step3Text": {
-    "message": "Abre-se uma aba com a visão limpa. Ajuste o que quiser (título, tamanho, mostrar ou ocultar suas mensagens) e clique em <strong>Imprimir / Salvar PDF</strong>. No destino, escolha “Salvar como PDF”."
+    "message": "Abre-se uma aba com a visualização limpa. Ajuste o que quiser (título, tamanho, mostrar ou ocultar suas mensagens) e clique em <strong>Imprimir / Salvar PDF</strong> (no destino, escolha “Salvar como PDF”) ou em <strong>Baixar .md</strong>."
   },
   "tipsTitle": {
     "message": "Dicas"
@@ -122,7 +122,7 @@
     "message": "Em sites que não são chats de IA, imprime o conteúdo principal da página."
   },
   "welcomePrivacy": {
-    "message": "A extensão só lê a aba quando você clica no ícone. Tudo é processado no seu navegador e nada é enviado a nenhum servidor."
+    "message": "A extensão só lê a aba quando você clica no ícone. Tudo é processado no seu navegador e nada é enviado a nenhum servidor; o chat só chega a outra IA se você clicar no botão dela."
   },
   "welcomeRepo": {
     "message": "Código aberto no GitHub"
@@ -189,6 +189,93 @@
   },
   "mdCredit": {
     "message": "Conversão de {ai} feita com {name}, da Gofio Design"
+  },
+  "sendTo": {
+    "message": "Enviar para:"
+  },
+  "myAis": {
+    "message": "Minhas IAs"
+  },
+  "myAisHint": {
+    "message": "Marque as IAs que você usa e elas aparecerão como botões. O Chrome pedirá permissão para cada site: com ela, a extensão encontra a aba e coloca um botão “Colar o chat aqui” na caixa de texto."
+  },
+  "otherMode": {
+    "message": "Outro modo"
+  },
+  "reuseTab": {
+    "message": "Usar a aba dela se já estiver aberta"
+  },
+  "addHandoff": {
+    "message": "Adicionar uma instrução para a IA"
+  },
+  "noTargets": {
+    "message": "Escolha suas IAs"
+  },
+  "handoffPrompt": {
+    "message": "Esta é uma conversa que tive com {ai}, em Markdown. Leia tudo, resuma em poucas linhas onde paramos e aguarde minha próxima instrução. Não responda às mensagens antigas."
+  },
+  "handoffCode": {
+    "message": "Esta é uma conversa que tive com {ai}, em Markdown. Use-a como contexto e especificação da tarefa: antes de mudar qualquer coisa, resuma o que foi combinado e proponha os passos."
+  },
+  "pasteHere": {
+    "message": "Colar o chat aqui"
+  },
+  "pasteClose": {
+    "message": "Fechar"
+  },
+  "sentButton": {
+    "message": "Copiado. No {ai}, clique em “Colar o chat aqui” (ou Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "Copiado. No {ai}, cole com Ctrl+V."
+  },
+  "optionsTitle": {
+    "message": "Opções"
+  },
+  "step4Title": {
+    "message": "Escolha suas IAs"
+  },
+  "step4Text": {
+    "message": "Marque as IAs que você usa. Na visualização limpa haverá um botão para cada uma: ele copia o chat, abre essa IA e coloca lá um botão <strong>Colar o chat aqui</strong>, que o anexa como arquivo .md com uma instrução. Nada é enviado sozinho: você revisa e envia. O Chrome pedirá permissão para cada site."
+  },
+  "tipOptions": {
+    "message": "Para mudar suas IAs depois: clique com o botão direito no ícone da extensão → <strong>Opções</strong>."
+  },
+  "roadmapTitle": {
+    "message": "Em breve"
+  },
+  "roadmap1": {
+    "message": "Escolher qual parte do chat passar (por exemplo, só as últimas mensagens)."
+  },
+  "roadmap2": {
+    "message": "Passar um resumo curto em vez do chat inteiro, para conversas muito longas."
+  },
+  "roadmap3": {
+    "message": "Devolver a resposta à IA de origem com um clique."
+  },
+  "roadmapIdeas": {
+    "message": "Tem uma ideia? Conte para nós no GitHub"
+  },
+  "historyTitle": {
+    "message": "Histórico de versões"
+  },
+  "history220": {
+    "message": "Passe o chat para outra IA ou outro modo (Codex, Claude Code) como arquivo .md; escolha suas IAs nas opções."
+  },
+  "history213": {
+    "message": "Exporta para Markdown. ChatGPT completo também nos modos Work e Codex."
+  },
+  "history212": {
+    "message": "Perplexity sem respostas repetidas."
+  },
+  "history211": {
+    "message": "Copilot no novo site, também com chats longos."
+  },
+  "history210": {
+    "message": "Inclui os artefatos do Claude."
+  },
+  "history200": {
+    "message": "Funciona com qualquer IA e qualquer site, em 15 idiomas."
   },
   "newsKicker": {
     "message": "Atualizada para a versão {v}"

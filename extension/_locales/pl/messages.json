@@ -86,7 +86,7 @@
     "message": "Zainstalowano"
   },
   "welcomeLead": {
-    "message": "Zapisuj do PDF lub drukuj rozmowy z dowolną AI w przejrzystym widoku, bez menu i przycisków. Oto jak, w trzech krokach:"
+    "message": "Zapisuj rozmowy z dowolną AI jako PDF lub Markdown, w czystym widoku bez menu i przycisków, albo przekaż je innej AI, by tam kontynuować. Oto jak, w czterech krokach:"
   },
   "artExtensions": {
     "message": "Rozszerzenia"
@@ -104,10 +104,10 @@
     "message": "Otwórz na stronie AI rozmowę, którą chcesz zapisać, i kliknij ikonę rozszerzenia. Przejdzie przez cały czat, także długi."
   },
   "step3Title": {
-    "message": "Zapisz PDF"
+    "message": "Zapisz PDF lub Markdown"
   },
   "step3Text": {
-    "message": "Otworzy się karta z przejrzystym widokiem. Dostosuj, co chcesz (tytuł, rozmiar, pokaż lub ukryj swoje wiadomości), i kliknij <strong>Drukuj / Zapisz PDF</strong>. Jako miejsce docelowe wybierz „Zapisz jako PDF”."
+    "message": "Otworzy się karta z czystym widokiem. Dostosuj, co chcesz (tytuł, rozmiar, pokazywanie lub ukrywanie swoich wiadomości), i kliknij <strong>Drukuj / Zapisz PDF</strong> (jako miejsce docelowe wybierz „Zapisz jako PDF”) lub <strong>Pobierz .md</strong>."
   },
   "tipsTitle": {
     "message": "Wskazówki"
@@ -122,7 +122,7 @@
     "message": "Na stronach, które nie są czatami AI, drukuje główną treść strony."
   },
   "welcomePrivacy": {
-    "message": "Rozszerzenie odczytuje kartę tylko po kliknięciu ikony. Wszystko jest przetwarzane w przeglądarce i nic nie jest wysyłane na serwer."
+    "message": "Rozszerzenie odczytuje kartę tylko po kliknięciu ikony. Wszystko jest przetwarzane w przeglądarce i nic nie trafia na żaden serwer; czat trafia do innej AI tylko wtedy, gdy klikniesz jej przycisk."
   },
   "welcomeRepo": {
     "message": "Otwarty kod na GitHubie"
@@ -189,6 +189,93 @@
   },
   "mdCredit": {
     "message": "Konwersja z {ai} za pomocą {name} od Gofio Design"
+  },
+  "sendTo": {
+    "message": "Wyślij do:"
+  },
+  "myAis": {
+    "message": "Moje AI"
+  },
+  "myAisHint": {
+    "message": "Zaznacz AI, z których korzystasz, a pojawią się jako przyciski. Chrome poprosi o zgodę dla każdej strony: dzięki niej rozszerzenie znajdzie kartę i doda w polu tekstowym przycisk „Wklej tutaj czat”."
+  },
+  "otherMode": {
+    "message": "Inny tryb"
+  },
+  "reuseTab": {
+    "message": "Użyj otwartej karty, jeśli jest"
+  },
+  "addHandoff": {
+    "message": "Dodaj instrukcję dla AI"
+  },
+  "noTargets": {
+    "message": "Wybierz swoje AI"
+  },
+  "handoffPrompt": {
+    "message": "Oto rozmowa, którą prowadziłem z {ai}, w Markdown. Przeczytaj ją całą, podsumuj w kilku zdaniach, na czym skończyliśmy, i poczekaj na moje następne polecenie. Nie odpowiadaj na stare wiadomości."
+  },
+  "handoffCode": {
+    "message": "Oto rozmowa, którą prowadziłem z {ai}, w Markdown. Użyj jej jako kontekstu i specyfikacji zadania: zanim cokolwiek zmienisz, podsumuj ustalenia i zaproponuj kroki."
+  },
+  "pasteHere": {
+    "message": "Wklej tutaj czat"
+  },
+  "pasteClose": {
+    "message": "Zamknij"
+  },
+  "sentButton": {
+    "message": "Skopiowano. W {ai} kliknij „Wklej tutaj czat” (lub Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "Skopiowano. W {ai} wklej przez Ctrl+V."
+  },
+  "optionsTitle": {
+    "message": "Opcje"
+  },
+  "step4Title": {
+    "message": "Wybierz swoje AI"
+  },
+  "step4Text": {
+    "message": "Zaznacz AI, z których korzystasz. W czystym widoku pojawi się przycisk dla każdej z nich: kopiuje czat, otwiera tę AI i dodaje tam przycisk <strong>Wklej tutaj czat</strong>, który dołącza go jako plik .md z instrukcją. Nic nie wysyła się samo: sprawdzasz i wysyłasz sam. Chrome poprosi o zgodę dla każdej strony."
+  },
+  "tipOptions": {
+    "message": "Aby później zmienić swoje AI: kliknij prawym przyciskiem ikonę rozszerzenia → <strong>Opcje</strong>."
+  },
+  "roadmapTitle": {
+    "message": "Wkrótce"
+  },
+  "roadmap1": {
+    "message": "Wybór, którą część czatu przekazać (na przykład tylko ostatnie wiadomości)."
+  },
+  "roadmap2": {
+    "message": "Przy bardzo długich rozmowach krótkie podsumowanie zamiast całego czatu."
+  },
+  "roadmap3": {
+    "message": "Odesłanie odpowiedzi do pierwotnej AI jednym kliknięciem."
+  },
+  "roadmapIdeas": {
+    "message": "Masz pomysł? Napisz do nas na GitHubie"
+  },
+  "historyTitle": {
+    "message": "Historia wersji"
+  },
+  "history220": {
+    "message": "Przekazywanie czatu innej AI lub w inny tryb (Codex, Claude Code) jako plik .md; wybór AI w opcjach."
+  },
+  "history213": {
+    "message": "Eksport do Markdown. ChatGPT w całości, także w trybach Work i Codex."
+  },
+  "history212": {
+    "message": "Perplexity bez powtórzonych odpowiedzi."
+  },
+  "history211": {
+    "message": "Copilot na nowej stronie, także przy długich czatach."
+  },
+  "history210": {
+    "message": "Artefakty Claude w wydruku."
+  },
+  "history200": {
+    "message": "Działa z każdą AI i każdą stroną, w 15 językach."
   },
   "newsKicker": {
     "message": "Zaktualizowano do wersji {v}"

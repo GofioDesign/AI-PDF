@@ -86,7 +86,7 @@
     "message": "C’est installé"
   },
   "welcomeLead": {
-    "message": "Enregistrez en PDF ou imprimez vos conversations avec n’importe quelle IA dans une vue épurée, sans menus ni boutons. Voici comment, en trois étapes :"
+    "message": "Enregistrez en PDF ou en Markdown vos conversations avec n’importe quelle IA, dans une vue épurée sans menus ni boutons, ou passez-les à une autre IA pour continuer là-bas. Voici comment, en quatre étapes :"
   },
   "artExtensions": {
     "message": "Extensions"
@@ -104,10 +104,10 @@
     "message": "Affichez sur le site de l’IA la conversation à enregistrer et cliquez sur l’icône de l’extension. Elle parcourt tout le chat, même long."
   },
   "step3Title": {
-    "message": "Enregistrez le PDF"
+    "message": "Enregistrez le PDF ou le Markdown"
   },
   "step3Text": {
-    "message": "Un onglet s’ouvre avec la vue épurée. Ajustez ce que vous voulez (titre, taille, afficher ou masquer vos messages) et cliquez sur <strong>Imprimer / Enregistrer en PDF</strong>. Comme destination, choisissez « Enregistrer au format PDF »."
+    "message": "Un onglet s’ouvre avec la vue épurée. Réglez ce que vous voulez (titre, taille, afficher ou masquer vos messages) et cliquez sur <strong>Imprimer / Enregistrer en PDF</strong> (choisissez « Enregistrer au format PDF » comme destination) ou <strong>Télécharger .md</strong>."
   },
   "tipsTitle": {
     "message": "Astuces"
@@ -122,7 +122,7 @@
     "message": "Sur les sites qui ne sont pas des chats d’IA, elle imprime le contenu principal de la page."
   },
   "welcomePrivacy": {
-    "message": "L’extension ne lit l’onglet que lorsque vous cliquez sur l’icône. Tout est traité dans votre navigateur et rien n’est envoyé à un serveur."
+    "message": "L’extension ne lit l’onglet que lorsque vous cliquez sur l’icône. Tout est traité dans votre navigateur et rien n’est envoyé à un serveur ; le chat n’arrive à une autre IA que si vous cliquez sur son bouton."
   },
   "welcomeRepo": {
     "message": "Code source sur GitHub"
@@ -189,6 +189,93 @@
   },
   "mdCredit": {
     "message": "Conversion depuis {ai} réalisée avec {name} de Gofio Design"
+  },
+  "sendTo": {
+    "message": "Envoyer à :"
+  },
+  "myAis": {
+    "message": "Mes IA"
+  },
+  "myAisHint": {
+    "message": "Cochez les IA que vous utilisez : elles apparaîtront comme boutons. Chrome demandera l’autorisation pour chaque site ; avec elle, l’extension trouve son onglet et ajoute un bouton « Coller le chat ici » dans la zone de texte."
+  },
+  "otherMode": {
+    "message": "Autre mode"
+  },
+  "reuseTab": {
+    "message": "Utiliser son onglet s’il est déjà ouvert"
+  },
+  "addHandoff": {
+    "message": "Ajouter une consigne pour l’IA"
+  },
+  "noTargets": {
+    "message": "Choisissez vos IA"
+  },
+  "handoffPrompt": {
+    "message": "Voici une conversation que j’ai eue avec {ai}, en Markdown. Lis-la en entier, résume en quelques lignes où nous en étions et attends ma prochaine consigne. Ne réponds pas aux anciens messages."
+  },
+  "handoffCode": {
+    "message": "Voici une conversation que j’ai eue avec {ai}, en Markdown. Utilise-la comme contexte et cahier des charges de la tâche : avant de modifier quoi que ce soit, résume ce qui a été convenu et propose les étapes."
+  },
+  "pasteHere": {
+    "message": "Coller le chat ici"
+  },
+  "pasteClose": {
+    "message": "Fermer"
+  },
+  "sentButton": {
+    "message": "Copié. Dans {ai}, cliquez sur « Coller le chat ici » (ou Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "Copié. Dans {ai}, collez avec Ctrl+V."
+  },
+  "optionsTitle": {
+    "message": "Options"
+  },
+  "step4Title": {
+    "message": "Choisissez vos IA"
+  },
+  "step4Text": {
+    "message": "Cochez les IA que vous utilisez. La vue épurée aura un bouton pour chacune : il copie le chat, ouvre cette IA et y ajoute un bouton <strong>Coller le chat ici</strong>, qui le joint en fichier .md avec une consigne. Rien n’est jamais envoyé tout seul : vous vérifiez et vous envoyez. Chrome demandera l’autorisation pour chaque site."
+  },
+  "tipOptions": {
+    "message": "Pour changer vos IA plus tard : clic droit sur l’icône de l’extension → <strong>Options</strong>."
+  },
+  "roadmapTitle": {
+    "message": "Prochainement"
+  },
+  "roadmap1": {
+    "message": "Choisir quelle partie du chat transmettre (par exemple, seulement les derniers messages)."
+  },
+  "roadmap2": {
+    "message": "Transmettre un court résumé au lieu du chat entier, pour les très longues conversations."
+  },
+  "roadmap3": {
+    "message": "Renvoyer la réponse à l’IA d’origine en un clic."
+  },
+  "roadmapIdeas": {
+    "message": "Une idée ? Dites-le-nous sur GitHub"
+  },
+  "historyTitle": {
+    "message": "Historique des versions"
+  },
+  "history220": {
+    "message": "Passez le chat à une autre IA ou à un autre mode (Codex, Claude Code) en fichier .md ; choisissez vos IA dans les options."
+  },
+  "history213": {
+    "message": "Export en Markdown. ChatGPT complet, y compris dans les modes Work et Codex."
+  },
+  "history212": {
+    "message": "Perplexity, sans réponses en double."
+  },
+  "history211": {
+    "message": "Copilot sur son nouveau site, même avec de longs chats."
+  },
+  "history210": {
+    "message": "Inclut les artefacts de Claude."
+  },
+  "history200": {
+    "message": "Fonctionne avec toute IA et tout site, en 15 langues."
   },
   "newsKicker": {
     "message": "Mise à jour vers la version {v}"

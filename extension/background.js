@@ -1,4 +1,5 @@
 // Chats de IA → Vista limpia + PDF — service worker
+importScripts('targets.js');
 
 // Pantalla de bienvenida: al instalar, y al actualizar desde la 1.x
 // (los usuarios de la versión anterior descubren que ahora vale para cualquier IA).
@@ -155,4 +156,162 @@ chrome.action.onClicked.addListener(async (tab) => {
     console.warn('[IA → PDF]', err);
     await flashError(tab.id);
   }
+});
+
+// ---------------------------------------------------------------------------
+// Pasar el chat a otra IA: la vista de impresión ya copió el Markdown al
+// portapapeles; aquí se abre la IA (o se usa su pestaña abierta) y, con el
+// permiso de esa web, se pone en su campo de texto un botón «Pegar aquí».
+// Nada se envía solo: el usuario pulsa el botón y después envía él.
+// ---------------------------------------------------------------------------
+
+// Se ejecuta en la página de la IA (aislado de sus scripts)
+function pasteButton(md, prompt, o) {
+  const ID = 'ai-pdf-paste';
+  document.getElementById(ID)?.remove();
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 60 && r.height > 12 && getComputedStyle(el).visibility !== 'hidden';
+  };
+  const find = () => {
+    for (const s of o.selectors) {
+      let els = [];
+      try { els = [...document.querySelectorAll(s)].filter(visible); } catch {}
+      if (els.length) return els[els.length - 1];
+    }
+    return null;
+  };
+  const host = document.createElement('div');
+  host.id = ID;
+  host.style.cssText = 'position:fixed;z-index:2147483647;left:0;top:0;display:none';
+  const root = host.attachShadow({ mode: 'closed' });
+  root.innerHTML = `<style>
+    .pill{display:flex;align-items:center;gap:2px;font:600 13px/1.2 system-ui,sans-serif;background:#1a73e8;color:#fff;
+      border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:2px}
+    button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:999px;padding:7px 12px}
+    button:hover{background:rgba(255,255,255,.18)}
+    .x{padding:7px 9px;opacity:.85}
+  </style><div class="pill"><button class="go"></button><button class="x">✕</button></div>`;
+  const go = root.querySelector('.go');
+  go.append(o.label);
+  root.querySelector('.x').title = o.close;
+  root.querySelector('.x').setAttribute('aria-label', o.close);
+  document.documentElement.appendChild(host);
+
+  let input = null;
+  const start = Date.now();
+  const stop = () => { clearInterval(timer); host.remove(); };
+  const place = () => {
+    if (!input?.isConnected || !visible(input)) input = find();
+    if (!input) {
+      host.style.display = 'none';
+      if (Date.now() - start > 90000) stop();
+      return;
+    }
+    const r = input.getBoundingClientRect();
+    host.style.display = '';
+    const h = host.offsetHeight || 36;
+    host.style.left = `${Math.max(8, r.left)}px`;
+    host.style.top = `${r.top - h - 10 > 8 ? r.top - h - 10 : r.bottom + 10}px`;
+  };
+  const timer = setInterval(place, 400);
+  place();
+
+  root.querySelector('.x').addEventListener('click', stop);
+  // Escribe texto en el cuadro, sea textarea o editor enriquecido
+  const insertText = async (str) => {
+    if (input instanceof HTMLTextAreaElement || input instanceof HTMLInputElement) {
+      const proto = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, 'value').set.call(input, (input.value ? `${input.value}\n\n` : '') + str);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
+    const dt = new DataTransfer();
+    dt.setData('text/plain', str);
+    const before = input.textContent.length;
+    input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+    // Editores que no atienden un pegado sintético (algunos, como el de
+    // Gemini, lo procesan un instante después: se espera antes de insertar)
+    await new Promise((r) => setTimeout(r, 300));
+    if (input.isConnected && input.textContent.length === before) {
+      input.focus();
+      document.execCommand('insertText', false, str);
+    }
+  };
+  go.addEventListener('click', async () => {
+    input = find() || input;
+    if (!input) return;
+    input.focus();
+    // El chat va limpio como adjunto .md y la instrucción, escrita en el cuadro.
+    // Si la web no recoge el archivo (nadie cancela el pegado), va como texto.
+    const dt = new DataTransfer();
+    dt.items.add(new File([md], o.fileName, { type: 'text/markdown' }));
+    const taken = !input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+    if (taken) {
+      if (prompt) {
+        await new Promise((r) => setTimeout(r, 300));
+        input = find() || input;
+        input.focus();
+        await insertText(prompt);
+      }
+    } else {
+      await insertText(prompt ? `${prompt}\n\n${md}` : md);
+    }
+    stop();
+  });
+}
+
+function targetTabMatches(tg, url) {
+  return !tg.exclude || !new RegExp(tg.exclude).test(url || '');
+}
+
+async function waitLoaded(tabId) {
+  for (let i = 0; i < 60; i++) {
+    const tab = await chrome.tabs.get(tabId);
+    if (tab.status === 'complete' && /^https:/.test(tab.url || tab.pendingUrl || '')) return tab;
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  return chrome.tabs.get(tabId);
+}
+
+async function transfer(msg, sender) {
+  const tg = AI_TARGETS.find((x) => x.id === msg.target);
+  if (!tg) return 'error';
+  const granted = await chrome.permissions.contains({ origins: tg.origins });
+  let tab = null;
+  if (msg.reuse && granted) {
+    const tabs = (await chrome.tabs.query({ url: tg.tabs || tg.origins })).filter((x) => targetTabMatches(tg, x.url));
+    tab = tabs.sort((a, b) => (b.lastAccessed || 0) - (a.lastAccessed || 0))[0] || null;
+  }
+  if (tab) {
+    await chrome.tabs.update(tab.id, { active: true });
+    await chrome.windows.update(tab.windowId, { focused: true });
+  } else {
+    const from = sender.tab;
+    tab = await chrome.tabs.create({ url: tg.url, ...(from ? { index: from.index + 1, windowId: from.windowId } : {}) });
+  }
+  if (!granted) return 'clipboard';
+  try {
+    await waitLoaded(tab.id);
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: pasteButton,
+      args: [msg.md, msg.prompt || '', {
+        selectors: [...(tg.input || []), ...AI_INPUT_FALLBACK],
+        label: chrome.i18n.getMessage('pasteHere'),
+        close: chrome.i18n.getMessage('pasteClose'),
+        fileName: msg.fileName || 'chat.md'
+      }]
+    });
+    return 'button';
+  } catch (err) {
+    console.warn('[IA → PDF] pegar', err);
+    return 'clipboard';
+  }
+}
+
+chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg?.type !== 'transfer' || sender.id !== chrome.runtime.id) return;
+  transfer(msg, sender).then(reply, (err) => { console.warn('[IA → PDF]', err); reply('error'); });
+  return true;
 });

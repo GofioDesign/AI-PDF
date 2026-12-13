@@ -86,7 +86,7 @@
     "message": "설치 완료"
   },
   "welcomeLead": {
-    "message": "어떤 AI와의 대화든 메뉴나 버튼 없이 깔끔한 화면으로 PDF로 저장하거나 인쇄하세요. 사용법은 세 단계입니다:"
+    "message": "어떤 AI와의 대화든 메뉴나 버튼 없는 깔끔한 화면에서 PDF나 Markdown으로 저장하거나, 다른 AI로 넘겨 거기서 이어 갈 수 있습니다. 사용법은 네 단계입니다:"
   },
   "artExtensions": {
     "message": "확장 프로그램"
@@ -104,10 +104,10 @@
     "message": "저장하려는 대화를 AI 사이트에서 열고 확장 프로그램 아이콘을 클릭하세요. 긴 대화도 전체를 불러옵니다."
   },
   "step3Title": {
-    "message": "PDF 저장"
+    "message": "PDF 또는 Markdown으로 저장"
   },
   "step3Text": {
-    "message": "깔끔한 화면의 탭이 열립니다. 제목, 크기, 내 메시지 표시 여부 등을 조정하고 <strong>인쇄 / PDF 저장</strong>을 클릭하세요. 대상에서 ‘PDF로 저장’을 선택합니다."
+    "message": "깔끔한 화면의 탭이 열립니다. 제목, 크기, 내 메시지 표시 여부 등을 원하는 대로 조정하고 <strong>인쇄 / PDF로 저장</strong>(대상에서 “PDF로 저장” 선택) 또는 <strong>.md 다운로드</strong>를 누르세요."
   },
   "tipsTitle": {
     "message": "팁"
@@ -122,7 +122,7 @@
     "message": "AI 채팅이 아닌 사이트에서는 페이지의 주요 내용을 인쇄합니다."
   },
   "welcomePrivacy": {
-    "message": "확장 프로그램은 아이콘을 클릭할 때만 탭을 읽습니다. 모든 처리는 브라우저에서 이루어지며 어떤 서버로도 전송되지 않습니다."
+    "message": "확장 프로그램은 아이콘을 누를 때만 탭을 읽습니다. 모든 처리는 브라우저에서 이루어지며 어떤 서버에도 전송되지 않습니다. 채팅은 사용자가 해당 버튼을 누를 때만 다른 AI로 전달됩니다."
   },
   "welcomeRepo": {
     "message": "GitHub 오픈 소스"
@@ -189,6 +189,93 @@
   },
   "mdCredit": {
     "message": "Gofio Design의 {name}(으)로 {ai}에서 변환"
+  },
+  "sendTo": {
+    "message": "보내기:"
+  },
+  "myAis": {
+    "message": "내 AI"
+  },
+  "myAisHint": {
+    "message": "사용하는 AI를 선택하면 버튼으로 표시됩니다. 사이트마다 Chrome이 권한을 요청합니다. 허용하면 확장 프로그램이 해당 탭을 찾아 입력란에 “여기에 채팅 붙여넣기” 버튼을 추가합니다."
+  },
+  "otherMode": {
+    "message": "다른 모드"
+  },
+  "reuseTab": {
+    "message": "열린 탭이 있으면 사용"
+  },
+  "addHandoff": {
+    "message": "AI용 안내 추가"
+  },
+  "noTargets": {
+    "message": "AI 선택"
+  },
+  "handoffPrompt": {
+    "message": "{ai}와(과) 나눈 대화를 Markdown으로 전달합니다. 전부 읽고 어디까지 진행했는지 몇 줄로 요약한 뒤 다음 지시를 기다려 주세요. 이전 메시지에는 답하지 마세요."
+  },
+  "handoffCode": {
+    "message": "{ai}와(과) 나눈 대화를 Markdown으로 전달합니다. 작업의 맥락과 명세로 사용하세요. 무엇이든 바꾸기 전에 합의한 내용을 요약하고 단계를 제안해 주세요."
+  },
+  "pasteHere": {
+    "message": "여기에 채팅 붙여넣기"
+  },
+  "pasteClose": {
+    "message": "닫기"
+  },
+  "sentButton": {
+    "message": "복사됨. {ai}에서 “여기에 채팅 붙여넣기”를 누르세요(또는 Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "복사됨. {ai}에서 Ctrl+V로 붙여넣으세요."
+  },
+  "optionsTitle": {
+    "message": "옵션"
+  },
+  "step4Title": {
+    "message": "AI 선택"
+  },
+  "step4Text": {
+    "message": "사용하는 AI를 선택하세요. 깔끔한 화면에 AI마다 버튼이 생깁니다. 버튼은 채팅을 복사하고 해당 AI를 연 뒤 <strong>여기에 채팅 붙여넣기</strong> 버튼을 표시하며, 이 버튼은 채팅을 안내문과 함께 .md 파일로 첨부합니다. 저절로 전송되지 않습니다. 직접 확인하고 보내세요. 사이트마다 Chrome이 권한을 요청합니다."
+  },
+  "tipOptions": {
+    "message": "나중에 AI를 바꾸려면: 확장 프로그램 아이콘을 마우스 오른쪽 버튼으로 클릭 → <strong>옵션</strong>."
+  },
+  "roadmapTitle": {
+    "message": "다음 계획"
+  },
+  "roadmap1": {
+    "message": "채팅의 어느 부분을 넘길지 선택(예: 최근 메시지만)."
+  },
+  "roadmap2": {
+    "message": "매우 긴 대화는 채팅 전체 대신 짧은 요약을 넘기기."
+  },
+  "roadmap3": {
+    "message": "클릭 한 번으로 답변을 원래 AI로 돌려보내기."
+  },
+  "roadmapIdeas": {
+    "message": "아이디어가 있나요? GitHub에서 알려 주세요"
+  },
+  "historyTitle": {
+    "message": "버전 기록"
+  },
+  "history220": {
+    "message": "채팅을 .md 파일로 다른 AI나 다른 모드(Codex, Claude Code)에 넘기기. AI는 옵션에서 선택."
+  },
+  "history213": {
+    "message": "Markdown 내보내기. ChatGPT는 Work·Codex 모드에서도 전체 대화."
+  },
+  "history212": {
+    "message": "Perplexity 답변 중복 해결."
+  },
+  "history211": {
+    "message": "Copilot 새 사이트와 긴 채팅 지원."
+  },
+  "history210": {
+    "message": "Claude 아티팩트 포함."
+  },
+  "history200": {
+    "message": "모든 AI와 웹사이트 지원, 15개 언어."
   },
   "newsKicker": {
     "message": "버전 {v}(으)로 업데이트됨"

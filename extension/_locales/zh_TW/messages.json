@@ -86,7 +86,7 @@
     "message": "安裝完成"
   },
   "welcomeLead": {
-    "message": "將你與任何 AI 的對話以簡潔檢視儲存為 PDF 或列印，沒有選單和按鈕。只要三個步驟："
+    "message": "將你與任何 AI 的對話以簡潔檢視（沒有選單和按鈕）儲存為 PDF 或 Markdown，或交給另一個 AI 繼續。只要四個步驟："
   },
   "artExtensions": {
     "message": "擴充功能"
@@ -104,10 +104,10 @@
     "message": "在 AI 網站上開啟要儲存的對話，然後點選擴充功能圖示。即使對話很長，也會完整讀取。"
   },
   "step3Title": {
-    "message": "儲存 PDF"
+    "message": "儲存 PDF 或 Markdown"
   },
   "step3Text": {
-    "message": "會開啟一個顯示簡潔檢視的分頁。依需要調整（標題、字級、顯示或隱藏你的訊息），然後點選<strong>列印 / 儲存 PDF</strong>。目的地選擇「另存為 PDF」。"
+    "message": "會開啟一個簡潔檢視的分頁。依需要調整（標題、字級、顯示或隱藏你的訊息），然後點選<strong>列印 / 儲存為 PDF</strong>（目的地選擇「儲存為 PDF」）或<strong>下載 .md</strong>。"
   },
   "tipsTitle": {
     "message": "小技巧"
@@ -122,7 +122,7 @@
     "message": "在非 AI 聊天的網站上，會列印頁面的主要內容。"
   },
   "welcomePrivacy": {
-    "message": "只有在你點選圖示時，擴充功能才會讀取分頁。所有處理都在瀏覽器中完成，不會傳送任何資料到伺服器。"
+    "message": "擴充功能只在你點選圖示時讀取分頁。所有處理都在你的瀏覽器中完成，不會傳送到任何伺服器；只有你點選某個 AI 的按鈕時，聊天才會交給它。"
   },
   "welcomeRepo": {
     "message": "GitHub 開放原始碼"
@@ -189,6 +189,93 @@
   },
   "mdCredit": {
     "message": "由 Gofio Design 的 {name} 從 {ai} 轉換"
+  },
+  "sendTo": {
+    "message": "傳送到："
+  },
+  "myAis": {
+    "message": "我的 AI"
+  },
+  "myAisHint": {
+    "message": "勾選你使用的 AI，它們會顯示為按鈕。Chrome 會為每個網站要求權限：取得權限後，擴充功能會找到其分頁，並在輸入框中加入「在此貼上聊天」按鈕。"
+  },
+  "otherMode": {
+    "message": "其他模式"
+  },
+  "reuseTab": {
+    "message": "如已開啟則使用其分頁"
+  },
+  "addHandoff": {
+    "message": "為 AI 加入說明"
+  },
+  "noTargets": {
+    "message": "選擇你的 AI"
+  },
+  "handoffPrompt": {
+    "message": "這是我與 {ai} 的一段對話，格式為 Markdown。請完整閱讀，用幾行概括我們進行到哪裡，然後等待我的下一個指示。不要回覆舊訊息。"
+  },
+  "handoffCode": {
+    "message": "這是我與 {ai} 的一段對話，格式為 Markdown。請把它當作任務的背景與規格：在做任何修改之前，先概括已達成的共識並提出步驟。"
+  },
+  "pasteHere": {
+    "message": "在此貼上聊天"
+  },
+  "pasteClose": {
+    "message": "關閉"
+  },
+  "sentButton": {
+    "message": "已複製。在 {ai} 中點選「在此貼上聊天」（或按 Ctrl+V）。"
+  },
+  "sentClipboard": {
+    "message": "已複製。在 {ai} 中按 Ctrl+V 貼上。"
+  },
+  "optionsTitle": {
+    "message": "選項"
+  },
+  "step4Title": {
+    "message": "選擇你的 AI"
+  },
+  "step4Text": {
+    "message": "勾選你使用的 AI。簡潔檢視中會為每個 AI 顯示一個按鈕：它會複製聊天、開啟該 AI，並在那裡顯示<strong>在此貼上聊天</strong>按鈕，把聊天作為附帶說明的 .md 檔案附上。絕不會自動傳送：由你檢查後傳送。Chrome 會為每個網站要求權限。"
+  },
+  "tipOptions": {
+    "message": "之後要變更你的 AI：在擴充功能圖示上按右鍵 → <strong>選項</strong>。"
+  },
+  "roadmapTitle": {
+    "message": "即將推出"
+  },
+  "roadmap1": {
+    "message": "選擇要傳遞聊天的哪一部分（例如只傳最近的訊息）。"
+  },
+  "roadmap2": {
+    "message": "對於很長的對話，傳遞簡短摘要而不是整個聊天。"
+  },
+  "roadmap3": {
+    "message": "一鍵把回答送回原本的 AI。"
+  },
+  "roadmapIdeas": {
+    "message": "有想法嗎？在 GitHub 上告訴我們"
+  },
+  "historyTitle": {
+    "message": "版本歷史"
+  },
+  "history220": {
+    "message": "以 .md 檔案把聊天交給另一個 AI 或其他模式（Codex、Claude Code）；在選項中選擇你的 AI。"
+  },
+  "history213": {
+    "message": "匯出為 Markdown。ChatGPT 在 Work 和 Codex 模式下也能完整匯出。"
+  },
+  "history212": {
+    "message": "Perplexity 不再重複回答。"
+  },
+  "history211": {
+    "message": "支援 Copilot 新網站和長對話。"
+  },
+  "history210": {
+    "message": "包含 Claude 的成品。"
+  },
+  "history200": {
+    "message": "適用於任何 AI 和任何網站，支援 15 種語言。"
   },
   "newsKicker": {
     "message": "已更新至 {v} 版"

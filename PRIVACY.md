@@ -1,6 +1,6 @@
 # Política de privacidad — IA → PDF
 
-_Última actualización: 30 de noviembre de 2026_
+_Última actualización: 13 de diciembre de 2026_
 
 **IA → PDF** no recoge, almacena en servidores, transmite, vende ni comparte ningún dato personal.
 
@@ -16,11 +16,17 @@ _Última actualización: 30 de noviembre de 2026_
 - Para incluir un artefacto de Claude, la extensión puede pedirte un **permiso opcional** para `https://*.claudeusercontent.com/*`, el dominio donde Claude muestra sus artefactos. Solo se pide si pulsas «Incluir el artefacto» en la vista de impresión, y puedes retirarlo cuando quieras en la página de la extensión en Chrome.
 - Con ese permiso, y solo después de pulsar el icono, lee el artefacto abierto en esa pestaña. Para los artefactos antiguos, pide la conversación a la propia web de Claude con tu sesión, igual que hace la página al abrirla. En ningún caso se envía nada a Gofio Design ni a terceros.
 
+## Pasar el chat a otra IA
+
+- En «Mis IAs» (opciones de la extensión o bienvenida) eliges a qué IAs quieres poder pasar un chat. Al marcar una, la extensión te pide un **permiso opcional** solo para la web de esa IA (por ejemplo, `https://chatgpt.com/*`). Puedes retirarlo desmarcándola o en la página de la extensión en Chrome.
+- Con ese permiso, y solo cuando pulsas el botón de esa IA en la vista de impresión, la extensión abre su web (o usa su pestaña abierta) y pone un botón «Pegar aquí el chat» junto a su cuadro de texto. El chat se adjunta **solo si pulsas ese botón**, y **nunca se envía solo**: lo revisas y lo envías tú.
+- La extensión no lee nada de esas webs. El chat llega a esa IA únicamente porque tú lo pegas y lo envías allí; desde ese momento se aplica la política de privacidad de esa IA.
+
 ## Qué guarda
 
 En el almacenamiento local de Chrome, y solo en tu navegador:
 
-- Tus **preferencias de la vista de impresión** (por ejemplo, tamaño de letra, si mostrar tus mensajes o el crédito al pie).
+- Tus **preferencias de la vista de impresión** (por ejemplo, tamaño de letra, si mostrar tus mensajes o el crédito al pie) y la lista de **«Mis IAs»**.
 - La **fecha de instalación** y **cuántas veces has usado la extensión**, únicamente para mostrar de vez en cuando una invitación a valorarla (cada 5 usos, hasta que la valores o elijas no volver a verla) y, como mucho una vez al año, una invitación a hacer una donación voluntaria.
 
 Estos datos nunca salen de tu navegador: no se envían a Gofio Design ni a nadie. Se borran al desinstalar la extensión.
@@ -30,7 +36,7 @@ Estos datos nunca salen de tu navegador: no se envían a Gofio Design ni a nadie
 - No lee ninguna pestaña si no pulsas el icono.
 - No accede a tu historial de navegación.
 - No usa analítica, cookies de seguimiento ni servicios de terceros.
-- No envía el contenido de tus conversaciones a ningún sitio.
+- No envía el contenido de tus conversaciones a ningún sitio por su cuenta: solo llega a otra IA si tú lo pegas allí y lo envías.
 
 ## Contacto
 

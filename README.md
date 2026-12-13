@@ -1,6 +1,6 @@
 # IA → PDF
 
-Extensión de Chrome para **imprimir o guardar en PDF tus conversaciones con una IA** en una vista limpia: sin menús, botones ni barras laterales, con el código resaltado, tablas, fórmulas, imágenes y enlaces.
+Extensión de Chrome para **imprimir o guardar en PDF o Markdown tus conversaciones con una IA**, o **pasarlas a otra IA**, en una vista limpia: sin menús, botones ni barras laterales, con el código resaltado, tablas, fórmulas, imágenes y enlaces.
 
 [**Instalar desde la Chrome Web Store**](https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap) · [Descargar el zip](https://github.com/GofioDesign/AI-PDF/releases/latest) · [Política de privacidad](PRIVACY.md)
 
@@ -46,13 +46,43 @@ La extensión recorre la conversación entera antes de imprimir, así que tambi�
 
 Las opciones se recuerdan para la próxima vez.
 
+## Pasar el chat a otra IA o a otro modo
+
+1. Elige **«Mis IAs»** en la bienvenida o en las opciones de la extensión (clic derecho en el icono → *Opciones*). Al marcar una, Chrome pide permiso solo para su web.
+2. En la vista limpia aparece **«Pasar a:»** con un botón por cada IA marcada. Codex y Claude Code están en «Otro modo».
+3. Al pulsarlo se copia el chat, se abre esa IA (en pestaña nueva o en la que ya tengas abierta) y aparece el botón **«Pegar aquí el chat»** sobre su cuadro de texto.
+4. Ese botón adjunta el chat como **archivo .md limpio** y escribe una instrucción en el cuadro («Te paso una conversación que tuve con…»). **No envía nada**: lo revisas y lo envías tú. Si la web no acepta archivos, va como texto; y si no diste permiso, pega con Ctrl+V.
+
+## Roadmap
+
+- Elegir qué parte del chat pasar (por ejemplo, solo los últimos mensajes).
+- Pasar un resumen corto en vez del chat entero, para conversaciones muy largas.
+- Devolver la respuesta a la IA de origen con un clic.
+- Probar a fondo DeepSeek, Grok y Le Chat, y Perplexity con conversaciones largas.
+
+¿Tienes una idea? [Abre un issue](https://github.com/GofioDesign/AI-PDF/issues).
+
+## Historial de versiones
+
+| Versión | Mejoras |
+|---|---|
+| 2.2.0 | Pasar el chat a otra IA o a otro modo (Codex, Claude Code) como archivo .md, con «Mis IAs» en las opciones y en la bienvenida. Bienvenida nueva. |
+| 2.1.3 | Exportar a Markdown (descargar o copiar). ChatGPT: conversación completa también en los modos Work y Codex. |
+| 2.1.2 | Perplexity: sin respuestas repetidas e incluye tu pregunta. |
+| 2.1.1 | Copilot en su nueva web, también con conversaciones largas. |
+| 2.1.0 | Claude: incluye los artefactos. |
+| 2.0.0 | Nuevo nombre «IA → PDF»: cualquier IA y cualquier web, 15 idiomas, opciones de vista. |
+| 1.5.1 | Versión anterior, solo para ChatGPT. |
+
+El detalle de cada versión está en el [historial de CHROMEWEBSTORE.md](CHROMEWEBSTORE.md#historial) y en los [releases](https://github.com/GofioDesign/AI-PDF/releases).
+
 ## Idiomas
 
 15 idiomas: español, inglés, francés, alemán, italiano, portugués (Brasil y Portugal), neerlandés, polaco, turco, ruso, japonés, coreano y chino (simplificado y tradicional). Chrome elige el tuyo automáticamente.
 
 ## Privacidad
 
-No recoge, envía ni guarda ningún dato fuera de tu navegador. Solo lee la pestaña en el momento en que pulsas el icono (permiso `activeTab`), sin permisos sobre otras webs. Consulta la [política de privacidad](PRIVACY.md).
+No recoge, envía ni guarda ningún dato fuera de tu navegador. Solo lee la pestaña en el momento en que pulsas el icono (permiso `activeTab`). Los permisos sobre otras webs son opcionales y solo se piden si los usas: los artefactos de Claude y las IAs que marques en «Mis IAs», donde el chat solo llega si tú lo pegas y lo envías. Consulta la [política de privacidad](PRIVACY.md).
 
 ## Instalación
 

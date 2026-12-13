@@ -20,7 +20,7 @@ extension/
   print/            vista de impresión: print.html|css|js (saneado propio del HTML, opciones, avisos)
                     y markdown.js: toMarkdown(main#doc, opts) → .md de lo que se ve (botones «Descargar .md» y «Copiar Markdown»)
   lib/              highlight.js (+ licencia) y su tema github
-  welcome/          bienvenida: cómo fijar el icono y usarlo
+  welcome/          bienvenida: 4 pasos (el 4.º, «Mis IAs»), trucos, «Lo próximo» (roadmap: ROADMAP en locales.py), historial plegable (HISTORY en locales.py; añade cada versión nueva) y botón grande de donar. Roadmap e historial también en el README
   whatsnew/         novedades al actualizar (?from=<versión anterior>): notas de las versiones posteriores
   _locales/         15 idiomas, GENERADOS por tools/locales.py
   icons/            «opción C» elegida por el usuario
@@ -51,6 +51,13 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 - `cleanNode` quita la interfaz (`REMOVE`: botones, copiar, feedback, iconos…) y conserva texto, código (también CodeMirror `.cm-line`), fórmulas, tablas, imágenes y enlaces.
 - En print.js todo el HTML pasa por `sanitize()` con listas blancas de etiquetas y atributos.
 - **Artefactos de Claude** (2.1.0): Claude los pinta en marcos de `<uuid>.frame.claudeusercontent.com` (el panel del chat es un iframe de `claude.ai/code/artifact/…` que anida ese marco; la página propia es `claude.ai/artifact/<id>`). `activeTab` no llega ahí: el permiso **opcional** `https://*.claudeusercontent.com/*` lo pide la vista de impresión con el botón «Incluir el artefacto»; luego background.js inyecta `frames.js` + `extract.js` en todos los marcos y se queda con el de más texto. Los **diseños** (tipo «Design», vista de lienzo) pintan cada página en un iframe `srcdoc` del mismo origen (sin host propio: por eso el filtro mira `window.origin`); extract.js copia el HTML ya pintado de cada página y print.js lo muestra en un iframe `sandbox` escalado a una hoja por página (`.board`). Solo se lee el artefacto **abierto**; las tarjetas cerradas (`[data-opens-artifact]`) no tienen contenido. Los artefactos antiguos (herramienta `artifacts` / `create_file` en outputs) se leen de `/api/organizations/<org>/chat_conversations/<id>` y se muestran con `marked` (lib/).
+
+## Pasar el chat a otra IA (2.2.0)
+
+- `extension/targets.js` (`AI_TARGETS`): IAs destino con `url`, `origins` (permiso **opcional** que se pide al marcarla en «Mis IAs»), `tabs`/`exclude` (qué pestañas son suyas; Codex y Claude Code son «otro modo» en el mismo dominio) e `input` (selectores de su cuadro de texto).
+- «Mis IAs» se eligen en la **página de opciones** (`options/`, `options_ui`) y en el **paso 4 de la bienvenida**; las dos usan `aimenu.js` (`renderAiMenu`). En la vista solo están los botones «Pasar a:» y «⚙ Mis IAs», que abre las opciones (`storage.onChanged` refresca los botones).
+- La vista copia `markdown()` (con la instrucción `handoffPrompt`/`handoffCode`) al portapapeles y manda `transfer` a background.js, que abre la IA o reutiliza su pestaña (`tabs.query` por URL solo funciona con el permiso) e inyecta `pasteButton`: un botón «Pegar aquí el chat» sobre el cuadro. Al pulsarlo pega el chat como **adjunto .md limpio** (`paste` sintético con un `File`) y escribe la instrucción en el cuadro; si la web no cancela ese pegado (no recoge archivos), va todo como texto y, si el editor no lo recoge en 300 ms, `execCommand('insertText')`. **Nunca envía.** Sin permiso queda el Ctrl+V.
+- Probado en la web: ChatGPT sin sesión (textarea) y Gemini (Quill procesa el pegado con retraso: por eso la espera; sin ella el texto salía dos veces). Claude (ProseMirror) y el adjunto .md, pendientes de probar con la extensión instalada.
 
 ## Vista de impresión
 

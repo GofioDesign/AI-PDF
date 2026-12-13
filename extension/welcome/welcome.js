@@ -21,3 +21,16 @@ document.documentElement.lang = (chrome.i18n.getUILanguage() || 'es').split('-')
 document.title = t('extName');
 document.querySelectorAll('[data-i18n]').forEach((el) => fill(el, t(el.dataset.i18n)));
 document.getElementById('moreLink').href = t('moreUrl');
+document.getElementById('donateLink').href = `${t('moreUrl')}#donar`;
+renderAiMenu(document.getElementById('aiMenu'));
+// El corazón de «Apoya el proyecto ♥», en rojo
+{
+  const more = document.getElementById('moreLink');
+  const [before, ...after] = more.textContent.split('♥');
+  if (after.length) {
+    const heart = document.createElement('span');
+    heart.className = 'heart-red';
+    heart.textContent = '♥';
+    more.replaceChildren(before, heart, after.join('♥'));
+  }
+}

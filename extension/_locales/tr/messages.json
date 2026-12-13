@@ -86,7 +86,7 @@
     "message": "Kurulum tamamlandı"
   },
   "welcomeLead": {
-    "message": "Herhangi bir yapay zekâyla yaptığınız sohbetleri menü ve düğme olmadan, temiz bir görünümde PDF olarak kaydedin veya yazdırın. Üç adımda şöyle:"
+    "message": "Herhangi bir yapay zekâyla sohbetlerini menü ve düğme olmadan temiz bir görünümde PDF veya Markdown olarak kaydet ya da orada devam etmek için başka bir yapay zekâya aktar. Dört adımda şöyle kullanılır:"
   },
   "artExtensions": {
     "message": "Uzantılar"
@@ -104,10 +104,10 @@
     "message": "Kaydetmek istediğiniz sohbeti yapay zekânın sitesinde açın ve uzantı simgesine tıklayın. Uzun olsa bile tüm sohbeti dolaşır."
   },
   "step3Title": {
-    "message": "PDF’yi kaydedin"
+    "message": "PDF veya Markdown olarak kaydet"
   },
   "step3Text": {
-    "message": "Temiz görünümle yeni bir sekme açılır. İstediğinizi ayarlayın (başlık, boyut, mesajlarınızı gösterme veya gizleme) ve <strong>Yazdır / PDF kaydet</strong>’e tıklayın. Hedef olarak “PDF olarak kaydet”i seçin."
+    "message": "Temiz görünümle bir sekme açılır. İstediğini ayarla (başlık, boyut, kendi mesajlarını göster veya gizle) ve <strong>Yazdır / PDF olarak kaydet</strong>e (hedef olarak “PDF olarak kaydet”i seç) ya da <strong>.md indir</strong>e tıkla."
   },
   "tipsTitle": {
     "message": "İpuçları"
@@ -122,7 +122,7 @@
     "message": "Yapay zekâ sohbeti olmayan sitelerde sayfanın ana içeriğini yazdırır."
   },
   "welcomePrivacy": {
-    "message": "Uzantı sekmeyi yalnızca simgeye tıkladığınızda okur. Her şey tarayıcınızda işlenir, hiçbir şey sunucuya gönderilmez."
+    "message": "Uzantı sekmeyi yalnızca simgeye tıkladığında okur. Her şey tarayıcında işlenir ve hiçbir sunucuya gönderilmez; sohbet başka bir yapay zekâya yalnızca onun düğmesine tıklarsan ulaşır."
   },
   "welcomeRepo": {
     "message": "GitHub’da açık kaynak"
@@ -189,6 +189,93 @@
   },
   "mdCredit": {
     "message": "{ai} kaynağından Gofio Design’ın {name} uzantısıyla dönüştürüldü"
+  },
+  "sendTo": {
+    "message": "Gönder:"
+  },
+  "myAis": {
+    "message": "Yapay zekâlarım"
+  },
+  "myAisHint": {
+    "message": "Kullandığın yapay zekâları işaretle; düğme olarak görünürler. Chrome her site için izin ister: bu izinle uzantı sekmesini bulur ve metin kutusuna “Sohbeti buraya yapıştır” düğmesi ekler."
+  },
+  "otherMode": {
+    "message": "Diğer mod"
+  },
+  "reuseTab": {
+    "message": "Açıksa onun sekmesini kullan"
+  },
+  "addHandoff": {
+    "message": "Yapay zekâ için talimat ekle"
+  },
+  "noTargets": {
+    "message": "Yapay zekâlarını seç"
+  },
+  "handoffPrompt": {
+    "message": "{ai} ile yaptığım bir sohbeti Markdown olarak gönderiyorum. Tamamını oku, kaldığımız yeri birkaç satırda özetle ve bir sonraki talimatımı bekle. Eski mesajlara yanıt verme."
+  },
+  "handoffCode": {
+    "message": "{ai} ile yaptığım bir sohbeti Markdown olarak gönderiyorum. Bunu görevin bağlamı ve tanımı olarak kullan: bir şey değiştirmeden önce kararlaştırılanları özetle ve adımları öner."
+  },
+  "pasteHere": {
+    "message": "Sohbeti buraya yapıştır"
+  },
+  "pasteClose": {
+    "message": "Kapat"
+  },
+  "sentButton": {
+    "message": "Kopyalandı. {ai} içinde “Sohbeti buraya yapıştır”a tıkla (veya Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "Kopyalandı. {ai} içinde Ctrl+V ile yapıştır."
+  },
+  "optionsTitle": {
+    "message": "Seçenekler"
+  },
+  "step4Title": {
+    "message": "Yapay zekâlarını seç"
+  },
+  "step4Text": {
+    "message": "Kullandığın yapay zekâları işaretle. Temiz görünümde her biri için bir düğme olur: sohbeti kopyalar, o yapay zekâyı açar ve oraya bir <strong>Sohbeti buraya yapıştır</strong> düğmesi ekler; bu düğme sohbeti bir talimatla birlikte .md dosyası olarak ekler. Hiçbir şey kendiliğinden gönderilmez: sen kontrol edip gönderirsin. Chrome her site için izin ister."
+  },
+  "tipOptions": {
+    "message": "Yapay zekâlarını daha sonra değiştirmek için: uzantı simgesine sağ tıkla → <strong>Seçenekler</strong>."
+  },
+  "roadmapTitle": {
+    "message": "Sırada ne var"
+  },
+  "roadmap1": {
+    "message": "Sohbetin hangi kısmının aktarılacağını seçmek (örneğin yalnızca son mesajlar)."
+  },
+  "roadmap2": {
+    "message": "Çok uzun sohbetlerde tüm sohbet yerine kısa bir özet aktarmak."
+  },
+  "roadmap3": {
+    "message": "Yanıtı tek tıkla ilk yapay zekâya geri göndermek."
+  },
+  "roadmapIdeas": {
+    "message": "Bir fikrin mi var? GitHub’da bize yaz"
+  },
+  "historyTitle": {
+    "message": "Sürüm geçmişi"
+  },
+  "history220": {
+    "message": "Sohbeti .md dosyası olarak başka bir yapay zekâya veya moda (Codex, Claude Code) aktar; yapay zekâlarını seçeneklerden seç."
+  },
+  "history213": {
+    "message": "Markdown’a aktarma. ChatGPT, Work ve Codex modlarında da eksiksiz."
+  },
+  "history212": {
+    "message": "Perplexity, tekrarlanan yanıtlar olmadan."
+  },
+  "history211": {
+    "message": "Copilot yeni sitesinde, uzun sohbetlerde de."
+  },
+  "history210": {
+    "message": "Claude yapıtlarını da içerir."
+  },
+  "history200": {
+    "message": "Her yapay zekâ ve her sitede, 15 dilde çalışır."
   },
   "newsKicker": {
     "message": "{v} sürümüne güncellendi"

@@ -86,7 +86,7 @@
     "message": "Klaar voor gebruik"
   },
   "welcomeLead": {
-    "message": "Sla je gesprekken met elke AI op als pdf of druk ze af, in een strak overzicht zonder menu’s of knoppen. Zo werkt het, in drie stappen:"
+    "message": "Bewaar je gesprekken met elke AI als PDF of Markdown, in een overzichtelijke weergave zonder menu’s of knoppen, of geef ze door aan een andere AI om daar verder te gaan. Zo werkt het, in vier stappen:"
   },
   "artExtensions": {
     "message": "Extensies"
@@ -104,10 +104,10 @@
     "message": "Open op de website van de AI het gesprek dat je wilt bewaren en klik op het pictogram. De hele chat wordt doorlopen, ook lange."
   },
   "step3Title": {
-    "message": "Sla de pdf op"
+    "message": "Bewaar de PDF of de Markdown"
   },
   "step3Text": {
-    "message": "Er opent een tabblad met het strakke overzicht. Pas aan wat je wilt (titel, grootte, je berichten tonen of verbergen) en klik op <strong>Afdrukken / Pdf opslaan</strong>. Kies als bestemming ‘Opslaan als pdf’."
+    "message": "Er opent een tabblad met de overzichtelijke weergave. Pas aan wat je wilt (titel, grootte, je eigen berichten tonen of verbergen) en klik op <strong>Afdrukken / PDF opslaan</strong> (kies ‘Opslaan als PDF’ als bestemming) of op <strong>.md downloaden</strong>."
   },
   "tipsTitle": {
     "message": "Tips"
@@ -122,7 +122,7 @@
     "message": "Op websites die geen AI-chats zijn, wordt de hoofdinhoud van de pagina afgedrukt."
   },
   "welcomePrivacy": {
-    "message": "De extensie leest het tabblad alleen als je op het pictogram klikt. Alles wordt in je browser verwerkt en er wordt niets naar een server gestuurd."
+    "message": "De extensie leest het tabblad alleen als je op het pictogram klikt. Alles wordt in je browser verwerkt en niets wordt naar een server gestuurd; de chat komt alleen bij een andere AI als jij op de knop ervan klikt."
   },
   "welcomeRepo": {
     "message": "Open source op GitHub"
@@ -189,6 +189,93 @@
   },
   "mdCredit": {
     "message": "Omgezet vanuit {ai} met {name} van Gofio Design"
+  },
+  "sendTo": {
+    "message": "Sturen naar:"
+  },
+  "myAis": {
+    "message": "Mijn AI’s"
+  },
+  "myAisHint": {
+    "message": "Vink de AI’s aan die je gebruikt; ze verschijnen als knoppen. Chrome vraagt per website om toestemming: daarmee vindt de extensie het tabblad en zet een knop ‘Chat hier plakken’ in het tekstvak."
+  },
+  "otherMode": {
+    "message": "Andere modus"
+  },
+  "reuseTab": {
+    "message": "Open tabblad gebruiken als dat er is"
+  },
+  "addHandoff": {
+    "message": "Instructie voor de AI toevoegen"
+  },
+  "noTargets": {
+    "message": "Kies je AI’s"
+  },
+  "handoffPrompt": {
+    "message": "Hier is een gesprek dat ik met {ai} had, in Markdown. Lees het helemaal, vat in een paar regels samen waar we gebleven waren en wacht op mijn volgende instructie. Reageer niet op de oude berichten."
+  },
+  "handoffCode": {
+    "message": "Hier is een gesprek dat ik met {ai} had, in Markdown. Gebruik het als context en specificatie van de taak: vat vóór je iets wijzigt samen wat is afgesproken en stel de stappen voor."
+  },
+  "pasteHere": {
+    "message": "Chat hier plakken"
+  },
+  "pasteClose": {
+    "message": "Sluiten"
+  },
+  "sentButton": {
+    "message": "Gekopieerd. Klik in {ai} op ‘Chat hier plakken’ (of Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "Gekopieerd. Plak in {ai} met Ctrl+V."
+  },
+  "optionsTitle": {
+    "message": "Opties"
+  },
+  "step4Title": {
+    "message": "Kies je AI’s"
+  },
+  "step4Text": {
+    "message": "Vink de AI’s aan die je gebruikt. In de overzichtelijke weergave krijg je voor elk een knop: die kopieert de chat, opent die AI en zet daar een knop <strong>Chat hier plakken</strong>, die hem als .md-bestand met een instructie bijvoegt. Er wordt nooit iets vanzelf verstuurd: jij controleert en verstuurt. Chrome vraagt per website om toestemming."
+  },
+  "tipOptions": {
+    "message": "Je AI’s later wijzigen: klik met rechts op het extensiepictogram → <strong>Opties</strong>."
+  },
+  "roadmapTitle": {
+    "message": "Binnenkort"
+  },
+  "roadmap1": {
+    "message": "Kiezen welk deel van de chat je doorgeeft (bijvoorbeeld alleen de laatste berichten)."
+  },
+  "roadmap2": {
+    "message": "Bij heel lange gesprekken een korte samenvatting doorgeven in plaats van de hele chat."
+  },
+  "roadmap3": {
+    "message": "Het antwoord met één klik terugsturen naar de oorspronkelijke AI."
+  },
+  "roadmapIdeas": {
+    "message": "Een idee? Vertel het ons op GitHub"
+  },
+  "historyTitle": {
+    "message": "Versiegeschiedenis"
+  },
+  "history220": {
+    "message": "Geef de chat als .md-bestand door aan een andere AI of modus (Codex, Claude Code); kies je AI’s in de opties."
+  },
+  "history213": {
+    "message": "Exporteren naar Markdown. ChatGPT volledig, ook in de modi Work en Codex."
+  },
+  "history212": {
+    "message": "Perplexity zonder dubbele antwoorden."
+  },
+  "history211": {
+    "message": "Copilot op de nieuwe website, ook met lange chats."
+  },
+  "history210": {
+    "message": "Neemt de artefacten van Claude mee."
+  },
+  "history200": {
+    "message": "Werkt met elke AI en elke website, in 15 talen."
   },
   "newsKicker": {
     "message": "Bijgewerkt naar versie {v}"
