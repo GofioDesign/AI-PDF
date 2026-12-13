@@ -210,11 +210,12 @@ function pasteButton(md, prompt, o) {
     input = find() || input;
     if (!input) return;
     input.focus();
-    if (md.length > o.fileOver) {
-      // Chat largo: el .md va limpio como adjunto y la instrucción, en el cuadro
-      const dt = new DataTransfer();
-      dt.items.add(new File([md], o.fileName, { type: 'text/markdown' }));
-      input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+    // El chat va limpio como adjunto .md y la instrucción, escrita en el cuadro.
+    // Si la web no recoge el archivo (nadie cancela el pegado), va como texto.
+    const dt = new DataTransfer();
+    dt.items.add(new File([md], o.fileName, { type: 'text/markdown' }));
+    const taken = !input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+    if (taken) {
       if (prompt) {
         await new Promise((r) => setTimeout(r, 300));
         input = find() || input;
@@ -267,7 +268,6 @@ async function transfer(msg, sender) {
         selectors: [...(tg.input || []), ...AI_INPUT_FALLBACK],
         label: chrome.i18n.getMessage('pasteHere'),
         close: chrome.i18n.getMessage('pasteClose'),
-        fileOver: 60000,
         fileName: msg.fileName || 'chat.md'
       }]
     });
