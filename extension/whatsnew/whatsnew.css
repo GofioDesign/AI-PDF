@@ -9,3 +9,5 @@
 .release.current { border-color: var(--blue); box-shadow: 0 6px 20px rgba(26,115,232,.10); }
 .off { cursor: pointer; }
 .off input { vertical-align: -2px; margin-right: 4px; }
+.pick-ais p { margin: 0 0 6px; color: var(--muted); }
+.pick-ais strong { color: var(--text); }

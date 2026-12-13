@@ -75,6 +75,7 @@ renderAiMenu(document.getElementById('aiMenu'));
     next.hidden = cur === screens.length - 1;
     dots.hidden = cur === screens.length - 1;
     if (focus) window.scrollTo({ top: 0, behavior: 'smooth' });
+    updatePin();
   }
 
   back.addEventListener('click', () => show(cur - 1));
@@ -87,3 +88,29 @@ renderAiMenu(document.getElementById('aiMenu'));
   document.body.classList.add('wizard');
   show(0, false);
 }
+
+// ---------------------------------------------------------------------------
+// Paso 1: ¿está ya fijada? Chrome lo dice (action.getUserSettings). Mientras no
+// lo esté, una señal animada apunta arriba a la derecha, donde está la pieza de
+// puzle; al fijarla, la señal se va y aparece «¡Hecho!».
+// ---------------------------------------------------------------------------
+var pinned = false;   // var: show() la consulta antes de llegar aquí
+function updatePin() {
+  const onStep1 = document.body.dataset.step === '0';
+  document.getElementById('pinHint').hidden = pinned || !onStep1;
+  document.getElementById('pinOk').hidden = !pinned;
+}
+async function checkPinned() {
+  try {
+    const was = pinned;
+    pinned = !!(await chrome.action.getUserSettings()).isOnToolbar;
+    updatePin();
+    return !was && pinned;
+  } catch {
+    return false;   // Chrome sin esta API: queda la señal
+  }
+}
+checkPinned();
+chrome.action?.onUserSettingsChanged?.addListener((s) => { pinned = !!s.isOnToolbar; updatePin(); });
+// Respaldo para versiones de Chrome sin el evento
+setInterval(() => { if (document.body.dataset.step === '0' && !pinned) checkPinned(); }, 1500);

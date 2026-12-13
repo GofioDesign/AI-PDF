@@ -292,6 +292,21 @@
   "doneLead": {
     "message": "Vous pouvez maintenant enregistrer n’importe quel chat en PDF ou en Markdown, ou le passer à une autre IA."
   },
+  "pinHint": {
+    "message": "Ici, en haut : la pièce de puzzle"
+  },
+  "pinDone": {
+    "message": "C’est fait ! L’extension est épinglée à la barre."
+  },
+  "panelNote": {
+    "message": "Chrome ne laisse pas les extensions lire cette page (ses propres pages, celles des extensions et la boutique). Ouvrez une conversation avec une IA et cliquez de nouveau sur l’icône. En attendant, vous pouvez choisir vos IA ici."
+  },
+  "privacyTitle": {
+    "message": "Votre vie privée"
+  },
+  "permNote": {
+    "message": "Quand vous cochez une IA, Chrome demande si l’extension peut « lire et modifier vos données » sur ce site. Cliquez sur « Autoriser » : Chrome met « Refuser » en avant, mais sans l’autorisation le bouton « Coller le chat ici » n’apparaît pas (il reste Ctrl+V). L’extension n’utilise le site que lorsque vous cliquez sur « Envoyer à »."
+  },
   "newsKicker": {
     "message": "Mise à jour vers la version {v}"
   },

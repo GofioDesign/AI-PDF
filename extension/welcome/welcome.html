@@ -7,6 +7,11 @@
   <link rel="stylesheet" href="welcome.css">
 </head>
 <body>
+  <!-- Señal fija arriba a la derecha, hacia la pieza de puzle de Chrome (paso 1) -->
+  <div class="pin-hint" id="pinHint" hidden>
+    <svg class="pin-arrow" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 52 L48 16 M24 14 H50 V40" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span data-i18n="pinHint"></span>
+  </div>
   <main>
     <header>
       <img src="../icons/icon-128.png" alt="" width="72" height="72">
@@ -23,6 +28,7 @@
         <div class="text">
           <h2 data-i18n="step1Title"></h2>
           <p data-i18n="step1Text"></p>
+          <p class="pin-ok" id="pinOk" hidden><span aria-hidden="true">✓</span> <span data-i18n="pinDone"></span></p>
         </div>
         <!-- Ilustración: barra de Chrome con el menú de extensiones -->
         <div class="art art-pin" aria-hidden="true">
@@ -146,6 +152,16 @@
       </div>
     </section>
 
+    <section class="privacy" aria-labelledby="privacyTitle">
+      <div class="shield" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.25 3.4 10.15 8 11 4.6-.85 8-5.75 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>
+      </div>
+      <div>
+        <h3 id="privacyTitle" data-i18n="privacyTitle"></h3>
+        <p data-i18n="welcomePrivacy"></p>
+      </div>
+    </section>
+
     <nav class="wiz-nav" id="wizNav">
       <button type="button" class="wiz-btn ghost" id="wizBack" data-i18n="navBack"></button>
       <div class="dots" id="wizDots"></div>
@@ -153,7 +169,6 @@
     </nav>
 
     <footer>
-      <p data-i18n="welcomePrivacy"></p>
       <p><a href="https://github.com/GofioDesign/AI-PDF" target="_blank" rel="noopener" data-i18n="welcomeRepo"></a> · <a id="moreLink" target="_blank" rel="noopener" data-i18n="moreLink"></a></p>
     </footer>
   </main>

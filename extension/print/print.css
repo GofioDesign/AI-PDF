@@ -79,7 +79,19 @@ body {
 .send-empty { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 .ai-edit { font: inherit; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
 .ai-edit::before { content: '⚙ '; }
-.ai-edit:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.ai-edit.open, .ai-edit:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.ai-inline {
+  max-width: 820px; margin: 0 auto 10px; padding: 12px 16px; font-size: 13px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+}
+.ai-inline[hidden] { display: none; }
+.ai-inline .ai-hint { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+.ai-inline .ai-menu { display: grid; gap: 6px; }
+.ai-inline .ai-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 4px 12px; }
+.ai-inline .ai-check { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text); }
+.ai-inline .ai-check input { accent-color: var(--accent); }
+.ai-inline .ai-group { margin: 4px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+.ai-inline hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; width: 100%; }
 .send-status { color: var(--muted); font-size: 12px; }
 .hint .more { margin-left: 10px; color: var(--accent); text-decoration: none; font-weight: 600; }
 .hint .more:hover { text-decoration: underline; }
@@ -244,3 +256,7 @@ dialog.donate p { margin: 0 0 20px; color: var(--muted); line-height: 1.55; }
   .body a[href^="http"]::after { content: ""; }
   .doc-head h1:focus { box-shadow: none; }
 }
+
+.ai-perm { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff8e1; border: 1px solid #f2d27a; color: #5c4400; font-size: 13px; line-height: 1.45; }
+.ai-perm.flash { border-color: #e0a800; box-shadow: 0 0 0 3px rgba(224, 168, 0, .35); }
+body.dark .ai-perm { background: #3a3110; border-color: #7a6420; color: #f3e3b0; }

@@ -292,6 +292,21 @@
   "doneLead": {
     "message": "Agora você pode salvar qualquer chat em PDF ou Markdown, ou passá-lo para outra IA."
   },
+  "pinHint": {
+    "message": "Aqui em cima: a peça de quebra-cabeça"
+  },
+  "pinDone": {
+    "message": "Pronto! A extensão está fixada na barra."
+  },
+  "panelNote": {
+    "message": "O Chrome não deixa as extensões lerem esta página (as páginas dele, as de extensões e a loja). Abra uma conversa com uma IA e clique de novo no ícone. Enquanto isso, aqui você pode escolher suas IAs."
+  },
+  "privacyTitle": {
+    "message": "Sua privacidade"
+  },
+  "permNote": {
+    "message": "Ao marcar uma IA, o Chrome vai perguntar se a extensão pode “ler e alterar seus dados” nesse site. Clique em “Permitir”: o Chrome deixa “Negar” em destaque, mas sem a permissão o botão “Colar o chat aqui” não aparece (fica só o Ctrl+V). A extensão só usa o site quando você clica em “Enviar para”."
+  },
   "newsKicker": {
     "message": "Atualizada para a versão {v}"
   },

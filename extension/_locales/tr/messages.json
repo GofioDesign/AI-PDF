@@ -292,6 +292,21 @@
   "doneLead": {
     "message": "Artık her sohbeti PDF veya Markdown olarak kaydedebilir ya da başka bir yapay zekâya aktarabilirsin."
   },
+  "pinHint": {
+    "message": "Burada, yukarıda: yapboz parçası"
+  },
+  "pinDone": {
+    "message": "Tamam! Uzantı araç çubuğuna sabitlendi."
+  },
+  "panelNote": {
+    "message": "Chrome bu sayfayı uzantıların okumasına izin vermez (kendi sayfaları, uzantı sayfaları ve mağaza). Bir yapay zekâ sohbeti aç ve simgeye yeniden tıkla. Bu arada yapay zekâlarını burada seçebilirsin."
+  },
+  "privacyTitle": {
+    "message": "Gizliliğin"
+  },
+  "permNote": {
+    "message": "Bir yapay zekâyı işaretlediğinde Chrome, uzantının o sitede “verilerini okuyup değiştirebilmesine” izin verip vermediğini sorar. “İzin ver”e tıkla: Chrome “Reddet”i öne çıkarır, ama izin olmadan “Sohbeti buraya yapıştır” düğmesi görünmez (yalnızca Ctrl+V kalır). Uzantı siteyi yalnızca “Şuraya gönder” düğmesine bastığında kullanır."
+  },
   "newsKicker": {
     "message": "{v} sürümüne güncellendi"
   },

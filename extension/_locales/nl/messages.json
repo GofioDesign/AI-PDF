@@ -292,6 +292,21 @@
   "doneLead": {
     "message": "Je kunt nu elke chat als PDF of Markdown bewaren, of doorgeven aan een andere AI."
   },
+  "pinHint": {
+    "message": "Hierboven: het puzzelstukje"
+  },
+  "pinDone": {
+    "message": "Klaar! De extensie is vastgezet in de werkbalk."
+  },
+  "panelNote": {
+    "message": "Chrome laat extensies deze pagina niet lezen (eigen pagina’s, extensiepagina’s en de winkel). Open een gesprek met een AI en klik opnieuw op het pictogram. Intussen kun je hier je AI’s kiezen."
+  },
+  "privacyTitle": {
+    "message": "Je privacy"
+  },
+  "permNote": {
+    "message": "Als je een AI aanvinkt, vraagt Chrome of de extensie ‘je gegevens op die site mag lezen en wijzigen’. Klik op ‘Toestaan’: Chrome markeert ‘Weigeren’, maar zonder toestemming verschijnt de knop ‘Chat hier plakken’ niet (alleen Ctrl+V blijft). De extensie gebruikt de site alleen als je op ‘Sturen naar’ klikt."
+  },
   "newsKicker": {
     "message": "Bijgewerkt naar versie {v}"
   },

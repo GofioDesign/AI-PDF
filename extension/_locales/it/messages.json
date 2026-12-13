@@ -292,6 +292,21 @@
   "doneLead": {
     "message": "Ora puoi salvare qualsiasi chat in PDF o Markdown, o passarla a un’altra IA."
   },
+  "pinHint": {
+    "message": "Qui in alto: il pezzo di puzzle"
+  },
+  "pinDone": {
+    "message": "Fatto! L’estensione è fissata nella barra."
+  },
+  "panelNote": {
+    "message": "Chrome non permette alle estensioni di leggere questa pagina (le sue pagine, quelle delle estensioni e lo store). Apri una conversazione con un’IA e premi di nuovo l’icona. Intanto qui puoi scegliere le tue IA."
+  },
+  "privacyTitle": {
+    "message": "La tua privacy"
+  },
+  "permNote": {
+    "message": "Quando selezioni un’IA, Chrome chiede se l’estensione può «leggere e modificare i tuoi dati» su quel sito. Premi «Consenti»: Chrome evidenzia «Nega», ma senza il permesso il pulsante «Incolla qui la chat» non compare (resta Ctrl+V). L’estensione usa il sito solo quando premi un pulsante «Invia a»."
+  },
   "newsKicker": {
     "message": "Aggiornata alla versione {v}"
   },

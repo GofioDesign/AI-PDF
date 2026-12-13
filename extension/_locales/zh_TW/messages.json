@@ -292,6 +292,21 @@
   "doneLead": {
     "message": "現在你可以把任何聊天儲存為 PDF 或 Markdown，或交給另一個 AI。"
   },
+  "pinHint": {
+    "message": "就在這上方：拼圖圖示"
+  },
+  "pinDone": {
+    "message": "完成！擴充功能已固定到工具列。"
+  },
+  "panelNote": {
+    "message": "Chrome 不允許擴充功能讀取此頁面（Chrome 自身的頁面、擴充功能頁面和商店）。請開啟與 AI 的對話，再點選圖示。在此期間，你可以在這裡選擇你的 AI。"
+  },
+  "privacyTitle": {
+    "message": "你的隱私"
+  },
+  "permNote": {
+    "message": "勾選某個 AI 時，Chrome 會詢問是否允許擴充功能「讀取及變更你在該網站上的資料」。請點選「允許」：Chrome 會突顯「拒絕」，但沒有這項權限，「在此貼上聊天」按鈕就不會出現（只能用 Ctrl+V）。擴充功能只在你點選「傳送至」按鈕時使用該網站。"
+  },
   "newsKicker": {
     "message": "已更新至 {v} 版"
   },

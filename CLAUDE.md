@@ -12,7 +12,7 @@ Extensión de Chrome (Manifest V3) de **Gofio Design** (Juan Alberto) para **imp
 
 ```
 extension/
-  manifest.json     permisos: activeTab + scripting + storage (sin permisos de host). Atajo Alt+Shift+P
+  manifest.json     permisos: activeTab + scripting + storage + sidePanel (2.2.3; sin aviso). Host solo opcionales. Atajo Alt+Shift+P
   background.js     al pulsar el icono inyecta extract.js en la pestaña, guarda el resultado en
                     chrome.storage.session (doc_<id>) y abre print/print.html?id=<id> al lado.
                     Si no encuentra mensajes: insignia «!» roja 4 s. Bienvenida al instalar o al actualizar desde 1.x.
@@ -55,7 +55,9 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 ## Pasar el chat a otra IA (2.2.0)
 
 - `extension/targets.js` (`AI_TARGETS`): IAs destino con `url`, `origins` (permiso **opcional** que se pide al marcarla en «Mis IAs»), `tabs`/`exclude` (qué pestañas son suyas; Codex y Claude Code son «otro modo» en el mismo dominio) e `input` (selectores de su cuadro de texto).
-- «Mis IAs» se eligen en la **página de opciones** (`options/`, `options_ui`) y en el **paso 4 de la bienvenida**; las dos usan `aimenu.js` (`renderAiMenu`). En la vista solo están los botones «Pasar a:» y «⚙ Mis IAs», que abre las opciones (`storage.onChanged` refresca los botones).
+- «Mis IAs» (`aimenu.js`, `renderAiMenu`) está en: la **página de opciones** (`options/`), el **paso 4 de la bienvenida**, la **página de novedades** si la actualización cruza la 2.2.0, el **panel lateral** (`options/panel.html`) y desplegado **dentro de la vista** con «⚙ Mis IAs» (`storage.onChanged` refresca los botones).
+- **Panel lateral** (2.2.3): al pulsar el icono en una página que Chrome no deja leer (`isRestricted`: chrome://, chrome-extension://, la tienda…) o si la inyección falla, background.js abre `sidePanel` (sin `await` antes: necesita el clic) con `panelNote` y «Mis IAs»; si no puede, el «!» de siempre.
+- **Bienvenida, paso 1**: `chrome.action.getUserSettings().isOnToolbar` (y `onUserSettingsChanged`) decide si se ve la señal animada hacia la pieza de puzle o «¡Hecho!». Instalación nueva → bienvenida; actualización → novedades (`whatsnew/`).
 - La vista copia `markdown()` (con la instrucción `handoffPrompt`/`handoffCode`) al portapapeles y manda `transfer` a background.js, que abre la IA o reutiliza su pestaña (`tabs.query` por URL solo funciona con el permiso) e inyecta `pasteButton`: un botón «Pegar aquí el chat» sobre el cuadro. Al pulsarlo pega el chat como **adjunto .md limpio** (`paste` sintético con un `File`) y escribe la instrucción en el cuadro; si la web no cancela ese pegado (no recoge archivos), va todo como texto y, si el editor no lo recoge en 300 ms, `execCommand('insertText')`. **Nunca envía.** Sin permiso queda el Ctrl+V.
 - Probado en la web: ChatGPT sin sesión (textarea) y Gemini (Quill procesa el pegado con retraso: por eso la espera; sin ella el texto salía dos veces). Claude (ProseMirror) y el adjunto .md, pendientes de probar con la extensión instalada.
 

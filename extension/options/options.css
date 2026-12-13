@@ -20,3 +20,16 @@ h1 { margin: 0; font-size: 24px; }
 .ai-check input { accent-color: var(--blue); width: 16px; height: 16px; }
 .ai-group { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--muted); }
 .ai-menu hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; width: 100%; }
+/* Panel lateral (al pulsar el icono donde no se puede imprimir) */
+body.panel main { padding: 18px 14px 32px; }
+body.panel h1 { font-size: 20px; }
+body.panel .card { padding: 16px; }
+body.panel .ai-grid { grid-template-columns: 1fr 1fr; }
+.panel-note {
+  margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; font-size: 14px;
+  background: color-mix(in srgb, var(--blue) 10%, var(--paper)); border: 1px solid color-mix(in srgb, var(--blue) 30%, transparent);
+}
+
+.ai-perm { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff8e1; border: 1px solid #f2d27a; color: #5c4400; font-size: 13px; line-height: 1.45; }
+.ai-perm.flash { border-color: #e0a800; box-shadow: 0 0 0 3px rgba(224, 168, 0, .35); }
+@media (prefers-color-scheme: dark) { .ai-perm { background: #3a3110; border-color: #7a6420; color: #f3e3b0; } }

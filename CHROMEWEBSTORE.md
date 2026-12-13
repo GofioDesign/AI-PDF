@@ -128,6 +128,11 @@ Gives temporary access to the current tab only when the user clicks the extensio
 Used together with activeTab to run the extraction script in the current tab after the user clicks the icon. The script collects the conversation's text, code blocks, tables and images, removes buttons and menus, and returns it to open the clean print view. All code is packaged in the extension; no remote code is executed.
 ```
 
+**sidePanel justification**
+```
+When the user clicks the extension icon on a page that Chrome does not let extensions read (chrome:// pages, extension pages, the Chrome Web Store), the extension opens its side panel with a short explanation of where it works and the "My AIs" settings, instead of failing silently. The side panel only shows the extension's own page; it reads nothing from any website.
+```
+
 **storage justification**
 ```
 Stores locally the user's print-view preferences (font size, compact mode, footer credit, show/hide prompts and labels), the install date and a local usage counter (used only to occasionally show an optional rating invitation and, at most once a year, an optional donation invitation; never transmitted), and temporarily holds the extracted conversation in session storage while the print view tab opens. Session data is cleared automatically when the browser closes.
@@ -155,6 +160,7 @@ https://github.com/GofioDesign/AI-PDF/blob/main/PRIVACY.md
 
 | Versión | Fecha | Cambios | Estado |
 |---|---|---|---|
+| 2.2.3 | 2026-12-13 | Bienvenida: señal animada hacia la pieza de puzle mientras la extensión no está fijada y «¡Hecho!» al fijarla; privacidad en un bloque bien visible. Al pulsar el icono donde Chrome no deja leer (sus páginas, extensiones, la tienda) se abre un panel lateral que lo explica y deja elegir «Mis IAs». «⚙ Mis IAs» se despliega dentro de la vista de impresión. Novedades de la 2.2.0: se eligen «Mis IAs» ahí mismo. Permiso nuevo `sidePanel` (sin aviso al usuario). | Pendiente de enviar |
 | 2.2.2 | 2026-12-13 | Bienvenida en pantallas: un paso por pantalla con Atrás / Siguiente (y flechas del teclado) y, al finalizar, «¡Todo listo!» con la donación en grande; trucos, lo próximo e historial, plegables debajo. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.1 | 2026-12-13 | Los botones de donar (bienvenida, «Apoya el proyecto» y aviso anual) llevan directos a PayPal. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.0 | 2026-12-13 | Nuevo: pasar el chat a otra IA o a otro modo. En «Mis IAs» (opciones de la extensión y paso 4 de la bienvenida) se marcan las IAs que usa cada uno (permiso opcional por web); sus botones copian el chat en Markdown, con una instrucción para la IA, y abren esa IA en una pestaña nueva o en la que ya está abierta, donde aparece un botón «Pegar aquí el chat» (no envía nada). Codex y Claude Code como «otro modo». Página de opciones; bienvenida nueva (cuatro pasos, «Lo próximo» e historial de versiones). Página de novedades al actualizar, en el idioma del usuario (solo en versiones con notas). Permisos opcionales nuevos (no desactivan la extensión al actualizar). | Pendiente de enviar |

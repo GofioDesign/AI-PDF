@@ -292,6 +292,21 @@
   "doneLead": {
     "message": "Du kannst jetzt jeden Chat als PDF oder Markdown speichern oder an eine andere KI weitergeben."
   },
+  "pinHint": {
+    "message": "Hier oben: das Puzzleteil"
+  },
+  "pinDone": {
+    "message": "Erledigt! Die Erweiterung ist an die Leiste angepinnt."
+  },
+  "panelNote": {
+    "message": "Chrome lässt Erweiterungen diese Seite nicht lesen (eigene Seiten, Erweiterungsseiten und der Store). Öffne ein Gespräch mit einer KI und klicke erneut auf das Symbol. Hier kannst du inzwischen deine KIs wählen."
+  },
+  "privacyTitle": {
+    "message": "Deine Privatsphäre"
+  },
+  "permNote": {
+    "message": "Wenn du eine KI anhakst, fragt Chrome, ob die Erweiterung „deine Daten auf dieser Website lesen und ändern“ darf. Klicke auf „Zulassen“: Chrome hebt „Ablehnen“ hervor, aber ohne die Berechtigung erscheint die Schaltfläche „Chat hier einfügen“ nicht (es bleibt Strg+V). Die Erweiterung nutzt die Website nur, wenn du auf „Senden an“ klickst."
+  },
   "newsKicker": {
     "message": "Auf Version {v} aktualisiert"
   },
