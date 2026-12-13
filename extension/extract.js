@@ -13,6 +13,17 @@
   // ---------------------------------------------------------------------------
   const IMG_BUDGET = 6 * 1024 * 1024;   // chrome.storage.session admite 10 MB en total
   const IMG_MAX_SIDE = 2000;
+  let imgUsed = 0;
+
+  // Una imagen como data: (para las ramas, que llegan como texto de la API)
+  async function imageData(src) {
+    const blob = src && await fetchImage(src);
+    if (!blob) return null;
+    const data = await toDataURL(await shrink(blob));
+    if (!data || !/^data:image\/(png|jpe?g|gif|webp);/i.test(data) || imgUsed + data.length > IMG_BUDGET) return null;
+    imgUsed += data.length;
+    return data;
+  }
 
   async function fetchImage(src) {
     const tryFetch = async (init) => {
@@ -57,7 +68,6 @@
       .filter((s) => s && /^(https?|blob):/i.test(s));
     if (!srcs.length) return res;
     const map = new Map();
-    let used = 0;
     const queue = [...srcs];
     const worker = async () => {
       while (queue.length) {
@@ -65,8 +75,8 @@
         const blob = await fetchImage(src);
         if (!blob) continue;
         const data = await toDataURL(await shrink(blob));
-        if (!data || !/^data:image\/(png|jpe?g|gif|webp);/i.test(data) || used + data.length > IMG_BUDGET) continue;
-        used += data.length;
+        if (!data || !/^data:image\/(png|jpe?g|gif|webp);/i.test(data) || imgUsed + data.length > IMG_BUDGET) continue;
+        imgUsed += data.length;
         map.set(src, data);
       }
     };
@@ -119,6 +129,7 @@
         el.matches('[data-user-message-bubble], [data-message-author-role="user"]') ? 'user' : 'assistant',
       // Los turnos antiguos llegan con retraso al subir (modo Work, conversaciones largas)
       settle: 4000,
+      branches: () => chatgptBranches(),
       title: (t) => t.replace(/\s*[-|–]\s*ChatGPT\s*$/i, '').replace(/^ChatGPT\s*[-|–]\s*/i, '')
     },
     {
@@ -127,6 +138,7 @@
       selector: '[data-testid="user-message"], [data-testid="assistant-message"], .font-claude-message, .font-claude-response',
       role: (el) => (el.matches('[data-testid="user-message"]') ? 'user' : 'assistant'),
       artifacts: () => claudeArtifacts(),
+      branches: () => claudeBranches(),
       title: (t) => t.replace(/\s*[-|–]\s*Claude\s*$/i, '')
     },
     {
@@ -444,19 +456,183 @@
     return { kind: 'code', lang: lang || EXT_LANG[ext] || ext };
   }
 
-  async function claudeArtifacts() {
-    const conv = location.pathname.match(/\/chat\/([0-9a-f-]{36})/i)?.[1];
+  // ---------------------------------------------------------------------------
+  // Ramas («hilos»): al editar un mensaje o regenerar una respuesta, la web solo
+  // pinta la rama elegida; las demás se leen del árbol de la conversación en su
+  // API, con la sesión. Cada rama va desde donde se separa hasta su final.
+  // nodes: Map id → { id, parent, role: 'user'|'assistant'|null, md, images }
+  // ---------------------------------------------------------------------------
+  const MAX_BRANCHES = 20;
+
+  function branchesOf(nodes, leafId) {
+    const kids = new Map();
+    for (const n of nodes.values()) {
+      if (!kids.has(n.parent)) kids.set(n.parent, []);
+      kids.get(n.parent).push(n.id);
+    }
+    const pathTo = (id) => {
+      const out = [];
+      for (let n = nodes.get(id); n && out.length <= nodes.size; n = nodes.get(n.parent)) out.unshift(n);
+      return out;
+    };
+    const shown = (n) => n.role && (n.md.trim() || n.images.length);
+    const main = pathTo(leafId);
+    const onMain = new Set(main.map((n) => n.id));
+    const leaves = [...nodes.values()].filter((n) => !kids.has(n.id) && !onMain.has(n.id));
+    const out = [];
+    for (const leaf of leaves) {
+      const path = pathTo(leaf.id);
+      const fork = path.findIndex((n) => !onMain.has(n.id));
+      if (fork < 0) continue;
+      const messages = path.slice(fork).filter(shown).map((n) => ({ role: n.role, md: n.md, images: n.images }));
+      if (!messages.length) continue;
+      out.push({ from: main.slice(0, fork).filter(shown).length + 1, messages });
+    }
+    out.sort((a, b) => a.from - b.from);
+    return out.slice(0, MAX_BRANCHES);
+  }
+
+  // Imágenes de las ramas: en data:, dentro del Markdown
+  async function withImages(branches, resolve) {
+    for (const b of branches) {
+      for (const m of b.messages) {
+        const imgs = [];
+        for (const ref of m.images) { const d = await imageData(await resolve(ref)); if (d) imgs.push(d); }
+        delete m.images;
+        if (imgs.length) m.md = `${imgs.map((d) => `![](${d})`).join('\n\n')}\n\n${m.md}`.trim();
+      }
+    }
+    return branches;
+  }
+
+  let claudeData = null;
+  function claudeConversation() {
+    if (claudeData) return claudeData;
+    claudeData = (async () => {
+      const conv = location.pathname.match(/\/chat\/([0-9a-f-]{36})/i)?.[1];
+      if (!conv) return null;
+      const getJSON = async (url) => {
+        const r = await fetch(url, { credentials: 'include', headers: { accept: 'application/json' } });
+        if (!r.ok) throw new Error(`${r.status} ${url}`);
+        return r.json();
+      };
+      let org = decodeURIComponent(document.cookie.match(/(?:^|;\s*)lastActiveOrg=([^;]+)/)?.[1] || '');
+      if (!org) org = (await getJSON('/api/organizations'))?.[0]?.uuid;
+      if (!org) return null;
+      return getJSON(`/api/organizations/${org}/chat_conversations/${conv}` +
+        '?tree=True&rendering_mode=messages&render_all_tools=true');
+    })();
+    return claudeData;
+  }
+
+  async function claudeBranches() {
+    const data = await claudeConversation();
+    const all = data?.chat_messages || [];
+    if (!all.length) return null;
+    const nodes = new Map(all.map((m) => [m.uuid, {
+      id: m.uuid,
+      parent: m.parent_message_uuid,
+      role: m.sender === 'human' ? 'user' : m.sender === 'assistant' ? 'assistant' : null,
+      md: (m.content || []).filter((b) => b?.type === 'text' && b.text).map((b) => b.text).join('\n\n') || m.text || '',
+      images: (m.files_v2 || m.files || []).filter((f) => f?.file_kind === 'image' || /^image\//.test(f?.file_type || ''))
+        .map((f) => f.preview_url || f.thumbnail_url).filter(Boolean)
+    }]));
+    return withImages(branchesOf(nodes, data.current_leaf_message_uuid), (u) => u);
+  }
+
+  async function chatgptBranches() {
+    const conv = location.pathname.match(/\/c\/([0-9a-f-]{36})/i)?.[1];
     if (!conv) return null;
-    const getJSON = async (url) => {
-      const r = await fetch(url, { credentials: 'include', headers: { accept: 'application/json' } });
+    const session = await (await fetch('/api/auth/session', { credentials: 'include' })).json();
+    const token = session?.accessToken;
+    if (!token) return null;
+    const api = async (url) => {
+      const r = await fetch(url, { credentials: 'include', headers: { authorization: `Bearer ${token}`, accept: 'application/json' } });
       if (!r.ok) throw new Error(`${r.status} ${url}`);
       return r.json();
     };
-    let org = decodeURIComponent(document.cookie.match(/(?:^|;\s*)lastActiveOrg=([^;]+)/)?.[1] || '');
-    if (!org) org = (await getJSON('/api/organizations'))?.[0]?.uuid;
-    if (!org) return null;
-    const data = await getJSON(`/api/organizations/${org}/chat_conversations/${conv}` +
-      '?tree=True&rendering_mode=messages&render_all_tools=true');
+    const data = await api(`/backend-api/conversation/${conv}`);
+    const nodes = new Map();
+    for (const [id, n] of Object.entries(data.mapping || {})) {
+      const msg = n.message;
+      const role = msg?.author?.role;
+      const ct = msg?.content?.content_type;
+      const visible = (role === 'user' || role === 'assistant') && (msg.recipient || 'all') === 'all' &&
+        !msg.metadata?.is_visually_hidden_from_conversation && (ct === 'text' || ct === 'multimodal_text');
+      const parts = visible ? msg.content.parts || [] : [];
+      nodes.set(id, {
+        id,
+        parent: n.parent,
+        role: visible ? role : null,
+        // Las citas de ChatGPT van entre caracteres privados (\ue200…\ue201)
+        md: parts.filter((p) => typeof p === 'string').join('\n\n').replace(/\ue200[^\ue201]*\ue201/g, '').trim(),
+        images: parts.filter((p) => p?.content_type === 'image_asset_pointer' && p.asset_pointer).map((p) => p.asset_pointer)
+      });
+    }
+    const resolve = async (pointer) => {
+      const id = pointer.replace(/^[a-z-]+:\/\//, '');
+      for (const url of [`/backend-api/files/download/${id}?conversation_id=${conv}&inline=false`, `/backend-api/files/${id}/download`]) {
+        try { const j = await api(url); if (j?.download_url) return j.download_url; } catch {}
+      }
+      return null;
+    };
+    return withImages(branchesOf(nodes, data.current_node), resolve);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Proyectos de Claude Code (claude.ai/code/project/chan_…): el chat del
+  // proyecto y sus hilos. La página solo monta unas filas a la vez y los hilos
+  // se abren de uno en uno: se leen de la API de la propia web, con la sesión.
+  // timeline = chat del proyecto (lo más nuevo primero, por páginas);
+  // threads/<id> = un hilo entero, del más antiguo al más nuevo. Texto en Markdown.
+  // ---------------------------------------------------------------------------
+  async function claudeCodeProject() {
+    const chan = location.pathname.match(/\/code\/project\/(chan_[A-Za-z0-9]+)/)?.[1];
+    if (!chan) return null;
+    const base = `/v1/code/channels/${encodeURIComponent(chan)}`;
+    const api = async (p) => {
+      const r = await fetch(base + p, { credentials: 'include', headers: { 'anthropic-version': '2023-06-01', accept: 'application/json' } });
+      if (!r.ok) throw new Error(`${r.status} ${p}`);
+      return r.json();
+    };
+    const toMsg = (x) => {
+      let md = (x.body || '').trim();
+      for (const a of x.attachments || []) md += `\n\n*[${a.filename || 'archivo'}]*`;
+      for (const o of x.attached_outputs || []) {
+        md += /^https:/.test(o.href || '') ? `\n\n[${o.filename || o.path || 'archivo'}](${o.href})` : `\n\n*[${o.filename || o.path || 'archivo'}]*`;
+      }
+      md = md.trim();
+      return md && { role: x.author_account_id ? 'user' : 'assistant', md };
+    };
+    const info = await api('').catch(() => null);
+    const items = [];
+    let cursor = '';
+    for (let i = 0; i < 50; i++) {
+      const page = await api(`/timeline?limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
+      items.push(...(page.data || []));
+      cursor = page.next_cursor;
+      if (!cursor || !page.data?.length) break;
+    }
+    items.sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+    const messages = items.map(toMsg).filter(Boolean);
+    const threads = [];
+    for (const root of items.filter((x) => x.has_thread)) {
+      try {
+        const th = await api(`/threads/${encodeURIComponent(root.id)}`);
+        const msgs = (th.data || []).map(toMsg).filter(Boolean);
+        if (msgs.length < 2) continue;   // solo la pregunta: no hay hilo que contar
+        const first = (root.body || '').replace(/\s+/g, ' ').trim();
+        threads.push({ title: first.length > 90 ? `${first.slice(0, 88)}…` : first || '—', messages: msgs });
+      } catch (err) {
+        console.warn('[IA → PDF] hilo', err);
+      }
+    }
+    return { title: info?.channel?.name || document.title.replace(/\s*[-|–]\s*Claude Code\s*$/i, ''), messages, threads };
+  }
+
+  async function claudeArtifacts() {
+    const data = await claudeConversation();
+    if (!data) return null;
     const all = data.chat_messages || [];
     const byId = new Map(all.map((m) => [m.uuid, m]));
     // Rama que se ve en pantalla: desde la hoja actual hacia arriba
@@ -549,6 +725,19 @@
     return { ...base, mode: 'selection', title: rawTitle, messages: [{ role: 'content', html }] };
   }
 
+  // b') Proyecto de Claude Code: el chat del proyecto y sus hilos
+  if (adapter?.name === 'Claude' && /^\/code\/project\/chan_/.test(location.pathname)) {
+    try {
+      const p = await claudeCodeProject();
+      if (p?.messages.length) {
+        return { ...base, site: 'Claude Code', mode: 'chat', title: p.title, messages: p.messages,
+          ...(p.threads.length ? { threads: p.threads } : {}) };
+      }
+    } catch (err) {
+      console.warn('[IA → PDF] Claude Code', err);
+    }
+  }
+
   // b) Chat de IA reconocido
   if (adapter) {
     try {
@@ -574,7 +763,11 @@
       }
       if (messages.length) {
         const title = (adapter.title ? adapter.title(rawTitle) : rawTitle).trim() || rawTitle;
-        return { ...base, mode: 'chat', title, messages };
+        let branches;
+        if (adapter.branches) {
+          try { branches = await adapter.branches(); } catch (err) { console.warn('[IA → PDF] ramas', err); }
+        }
+        return { ...base, mode: 'chat', title, messages, ...(branches?.length ? { branches } : {}) };
       }
     } catch (err) {
       console.warn('[IA → PDF]', err);

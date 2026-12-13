@@ -196,6 +196,27 @@
   "zipHint": {
     "message": "The .md with images, designs and artifacts as separate files"
   },
+  "optBranches": {
+    "message": "Other branches"
+  },
+  "branchesTitle": {
+    "message": "Other branches of the chat"
+  },
+  "branchHead": {
+    "message": "Branch {n} (from message {from})"
+  },
+  "optThreads": {
+    "message": "Threads"
+  },
+  "threadsTitle": {
+    "message": "Project threads"
+  },
+  "pickAll": {
+    "message": "All"
+  },
+  "pickNone": {
+    "message": "None"
+  },
   "sendTo": {
     "message": "Send to:"
   },
@@ -347,7 +368,10 @@
     "message": "All changes on GitHub"
   },
   "newsVersions": {
-    "message": "2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_7": {
+    "message": "In a <strong>Claude Code project</strong>, the PDF, .md and .zip include the project chat and all its <strong>threads</strong>.\n<strong>Chat branches</strong> in ChatGPT and Claude: the other versions created when you edit a message or regenerate a reply (the “2/3”) go at the end of the PDF, .md and .zip. Hide them with “Other branches”."
   },
   "news_2_2_6": {
     "message": "<strong>ChatGPT images</strong> (and those of other sites that only show them with your session) now appear in the PDF. New <strong>“Download .zip”</strong> button: the .md with images, designs and Claude artifacts as separate files."

@@ -176,6 +176,53 @@ function renderArtifact(a) {
 }
 
 // ---------------------------------------------------------------------------
+// Desplegable de hilos o ramas: «Todos», «Ninguno» y una casilla por cada uno.
+// Lo que se desmarca se oculta en la vista, el PDF, el .md y el .zip.
+// ---------------------------------------------------------------------------
+function picker(label, names, items, section) {
+  const det = document.createElement('details');
+  det.className = 'pick';
+  const sum = document.createElement('summary');
+  det.appendChild(sum);
+  const menu = document.createElement('div');
+  menu.className = 'pick-menu';
+  const row = document.createElement('div');
+  row.className = 'pick-all';
+  const boxes = [];
+  const update = () => {
+    const on = boxes.filter((b) => b.checked).length;
+    boxes.forEach((b, i) => { items[i].hidden = !b.checked; });
+    section.hidden = !on;
+    sum.textContent = `${label} (${on}/${boxes.length})`;
+  };
+  for (const [key, val] of [['pickAll', true], ['pickNone', false]]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = t(key);
+    b.addEventListener('click', () => { boxes.forEach((x) => { x.checked = val; }); update(); });
+    row.appendChild(b);
+  }
+  menu.appendChild(row);
+  names.forEach((name) => {
+    const l = document.createElement('label');
+    const c = document.createElement('input');
+    c.type = 'checkbox';
+    c.checked = true;
+    c.addEventListener('change', update);
+    boxes.push(c);
+    const span = document.createElement('span');
+    span.textContent = name;
+    l.append(c, span);
+    menu.appendChild(l);
+  });
+  det.appendChild(menu);
+  // Cerrar al pulsar fuera
+  document.addEventListener('click', (e) => { if (det.open && !det.contains(e.target)) det.open = false; });
+  document.getElementById('pickers').appendChild(det);
+  update();
+}
+
+// ---------------------------------------------------------------------------
 // Render
 // ---------------------------------------------------------------------------
 function render(data) {
@@ -203,7 +250,8 @@ function render(data) {
 
   const box = document.getElementById('messages');
   const roleName = { user: t('roleUser'), assistant: data.site && data.mode === 'chat' ? data.site : t('roleAssistant'), content: t('roleContent') };
-  for (const m of data.messages) {
+  // Un mensaje: HTML ya limpio de la página, o Markdown (API: ramas, Claude Code)
+  const messageBox = (m, md2html) => {
     const wrap = document.createElement('section');
     wrap.className = `msg ${m.role}`;
     if (m.role !== 'content') {
@@ -214,11 +262,45 @@ function render(data) {
     }
     const body = document.createElement('div');
     body.className = 'body';
-    body.append(...sanitize(m.html || '').childNodes);
+    body.append(...sanitize(m.html ?? md2html(m.md)).childNodes);
     for (const b of m.boards || []) body.appendChild(renderBoard(b));
     for (const a of m.artifacts || []) body.appendChild(renderArtifact(a));
     wrap.appendChild(body);
-    box.appendChild(wrap);
+    return wrap;
+  };
+  const mdHtml = (md) => (window.marked ? marked.parse(md || '', { gfm: true })
+    .replace(/<pre><code class="language-([\w+#-]+)">/g, '<pre data-lang="$1"><code>') : '');
+  for (const m of data.messages) box.appendChild(messageBox(m, mdHtml));
+  // Hilos (proyectos de Claude Code) y ramas (al editar o regenerar), al final,
+  // con un desplegable para elegir cuáles: todos, ninguno o uno a uno
+  const extra = (kind, title, label, groups) => {
+    const sec = document.createElement('section');
+    sec.className = `extra ${kind}`;
+    const h = document.createElement('h2');
+    h.className = 'extra-title';
+    h.textContent = title;
+    sec.appendChild(h);
+    const items = groups.map((g) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'extra-group';
+      const head = document.createElement('h3');
+      head.className = 'extra-head';
+      head.textContent = g.head;
+      wrap.appendChild(head);
+      for (const m of g.messages) wrap.appendChild(messageBox(m, mdHtml));
+      sec.appendChild(wrap);
+      return wrap;
+    });
+    box.appendChild(sec);
+    picker(label, groups.map((g) => g.head), items, sec);
+  };
+  if (data.threads?.length) {
+    extra('threads', t('threadsTitle'), t('optThreads'), data.threads.map((th) => ({ head: th.title, messages: th.messages })));
+  }
+  if (data.branches?.length) {
+    extra('branches', t('branchesTitle'), t('optBranches'), data.branches.map((b, i) => ({
+      head: t('branchHead').replace('{n}', String(i + 2)).replace('{from}', String(b.from)), messages: b.messages
+    })));
   }
   if (data.mode !== 'chat') document.getElementById('optPrompts').closest('label').hidden = true;
   // Página propia de un diseño: en papel, solo sus páginas (sin cabecera)

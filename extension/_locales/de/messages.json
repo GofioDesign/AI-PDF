@@ -196,6 +196,27 @@
   "zipHint": {
     "message": "Die .md mit Bildern, Designs und Artefakten als eigene Dateien"
   },
+  "optBranches": {
+    "message": "Andere Zweige"
+  },
+  "branchesTitle": {
+    "message": "Andere Zweige des Chats"
+  },
+  "branchHead": {
+    "message": "Zweig {n} (ab Nachricht {from})"
+  },
+  "optThreads": {
+    "message": "Threads"
+  },
+  "threadsTitle": {
+    "message": "Threads des Projekts"
+  },
+  "pickAll": {
+    "message": "Alle"
+  },
+  "pickNone": {
+    "message": "Keine"
+  },
   "sendTo": {
     "message": "Senden an:"
   },
@@ -347,7 +368,10 @@
     "message": "Alle Änderungen auf GitHub"
   },
   "newsVersions": {
-    "message": "2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_7": {
+    "message": "In einem <strong>Claude-Code-Projekt</strong> enthalten PDF, .md und .zip den Projekt-Chat und alle seine <strong>Threads</strong>.\n<strong>Chat-Zweige</strong> in ChatGPT und Claude: die anderen Versionen, die beim Bearbeiten einer Nachricht oder Neugenerieren entstehen („2/3“), stehen am Ende von PDF, .md und .zip. Mit „Andere Zweige“ ausblendbar."
   },
   "news_2_2_6": {
     "message": "<strong>Bilder aus ChatGPT</strong> (und anderen Websites, die sie nur mit Ihrer Sitzung zeigen) erscheinen jetzt im PDF. Neue Schaltfläche <strong>„.zip herunterladen“</strong>: die .md mit Bildern, Designs und Claude-Artefakten als eigene Dateien."
