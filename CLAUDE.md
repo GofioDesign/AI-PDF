@@ -23,7 +23,7 @@ extension/
   welcome/          bienvenida en pantallas (asistente en welcome.js: Atrás/Siguiente, puntos, flechas; al final «¡Todo listo!» con la donación en grande): 4 pasos (1 fijar, 2 «Mis IAs»: botón que abre el panel lateral, cuyo «Confirmar» manda `aisConfirmed` y pasa de pantalla; 3 «Abre tu chat en {ai}» con el nombre escribiéndose; 4 guardar o «Pasar a»), trucos, «Lo próximo» (roadmap: ROADMAP en locales.py), historial plegable (HISTORY en locales.py; añade cada versión nueva) y botón grande de donar. Roadmap e historial también en el README
   whatsnew/         novedades al actualizar (?from=<versión anterior>): notas de las versiones posteriores
   _locales/         15 idiomas, GENERADOS por tools/locales.py
-  icons/            «opción C» con flecha azul saliendo de la hoja (2.2.5, store/icon-options/arrow.py)
+  icons/            hoja con estrellas, bandas PDF (rojo) y MD (verde) del mismo ancho y flecha azul saliendo (2.2.5; `cd store/icon-options && python3 icon.py`)
 tools/
   locales.py        FUENTE ÚNICA de los textos de los 15 idiomas → `python3 tools/locales.py` regenera _locales
   news.py           notas de novedades por versión (15 idiomas); locales.py las incluye
