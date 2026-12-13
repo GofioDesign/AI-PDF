@@ -13,3 +13,17 @@ Todas en PNG de 24 bits sin canal alfa, como pide la tienda. Las hizo el usuario
 | `fuentes/` | — | Capturas de partida (p. ej. el chat del modo oscuro). |
 
 La tienda admite hasta 5 capturas por idioma. Las del idioma predeterminado (español) se usan en los idiomas que no tengan las suyas.
+
+## Qué subir (5 capturas por idioma + promo y marquesina)
+
+Propuesta (mezcla de ilustración localizada e interfaz real). En español, la interfaz de `interfaz/es/`; en los otros 14 idiomas, la de `interfaz/en/`:
+
+| Orden | Archivo |
+|---|---|
+| 1 | `capturas/<idioma>/01.png` — continúa el chat en otra IA |
+| 2 | `interfaz/es/01-Tenerife.png` · `interfaz/en/01.png` — vista limpia |
+| 3 | `interfaz/es/02-Mis-IAs.png` · `interfaz/en/02.png` — «Mis IAs» |
+| 4 | `interfaz/es/05-Pegar.png` · `interfaz/en/05.png` — «Pegar aquí el chat» |
+| 5 | `capturas/<idioma>/02.png` — guarda en PDF |
+
+Más `promo-440x280.png` (obligatoria) y `marquesina-1400x560.png` (opcional), iguales en todos los idiomas.
