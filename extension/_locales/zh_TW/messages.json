@@ -196,6 +196,15 @@
   "zipHint": {
     "message": ".md 以及另存的圖片、設計和 Artifacts"
   },
+  "optBranches": {
+    "message": "其他分支"
+  },
+  "branchesTitle": {
+    "message": "聊天的其他分支"
+  },
+  "branchHead": {
+    "message": "分支 {n}（從第 {from} 則訊息開始）"
+  },
   "sendTo": {
     "message": "傳送到："
   },
@@ -347,7 +356,10 @@
     "message": "在 GitHub 上查看所有變更"
   },
   "newsVersions": {
-    "message": "2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_7": {
+    "message": "ChatGPT 和 Claude 的<strong>聊天分支</strong>：編輯訊息或重新產生回答產生的其他版本（「2/3」）會放在 PDF、.md 和 .zip 的末尾。可用「其他分支」隱藏。"
   },
   "news_2_2_6": {
     "message": "<strong>ChatGPT 的圖片</strong>（以及其他只在登入後顯示圖片的網站）現在會出現在 PDF 中。新增<strong>「下載 .zip」</strong>按鈕：.md 以及另存的圖片、設計和 Claude Artifacts。"

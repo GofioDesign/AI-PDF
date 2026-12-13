@@ -155,7 +155,13 @@
     if (title) out.push(`# ${esc(title)}`);
     const meta = doc.querySelector('.doc-head .meta');
     if (meta) out.push(`*${inline(meta).trim()}*`);
-    for (const msg of doc.querySelectorAll('section.msg')) {
+    for (const msg of doc.querySelectorAll('section.msg, .branches-title, .branch-head')) {
+      // Ramas ocultas con la opción: fuera
+      if (msg.closest('.branches') && getComputedStyle(msg.closest('.branches')).display === 'none') continue;
+      if (!msg.matches('section.msg')) {
+        out.push(`${msg.matches('.branches-title') ? '##' : '###'} ${esc(msg.textContent.trim())}`);
+        continue;
+      }
       if (!prompts && msg.classList.contains('user')) continue;
       const body = msg.querySelector('.body');
       const text = body ? blocks(body).trim() : '';

@@ -47,6 +47,23 @@ PAGE = {
 # Notas por versión, de la más nueva a la más antigua. Cada elemento de la
 # lista es un punto; puede llevar <strong>.
 NOTES = {
+  '2.2.7': {
+    'es': ['<strong>Ramas del chat</strong> en ChatGPT y Claude: las otras versiones que salen al editar un mensaje o regenerar una respuesta (las «2/3») van al final del PDF, del .md y del .zip. Se pueden ocultar con «Otras ramas».'],
+    'en': ['<strong>Chat branches</strong> in ChatGPT and Claude: the other versions created when you edit a message or regenerate a reply (the “2/3”) go at the end of the PDF, .md and .zip. Hide them with “Other branches”.'],
+    'fr': ['<strong>Branches du chat</strong> dans ChatGPT et Claude : les autres versions créées en modifiant un message ou en régénérant une réponse (les « 2/3 ») vont à la fin du PDF, du .md et du .zip. Masquez-les avec « Autres branches ».'],
+    'de': ['<strong>Chat-Zweige</strong> in ChatGPT und Claude: die anderen Versionen, die beim Bearbeiten einer Nachricht oder Neugenerieren entstehen („2/3“), stehen am Ende von PDF, .md und .zip. Mit „Andere Zweige“ ausblendbar.'],
+    'it': ['<strong>Rami della chat</strong> in ChatGPT e Claude: le altre versioni create modificando un messaggio o rigenerando una risposta (i «2/3») vanno in fondo al PDF, al .md e allo .zip. Si nascondono con «Altri rami».'],
+    'pt_BR': ['<strong>Ramos do chat</strong> no ChatGPT e no Claude: as outras versões criadas ao editar uma mensagem ou regenerar uma resposta (os “2/3”) vão no final do PDF, do .md e do .zip. Oculte-as com “Outros ramos”.'],
+    'pt_PT': ['<strong>Ramos do chat</strong> no ChatGPT e no Claude: as outras versões criadas ao editar uma mensagem ou regenerar uma resposta (os «2/3») vão no fim do PDF, do .md e do .zip. Oculte-as com «Outros ramos».'],
+    'nl': ['<strong>Chatvertakkingen</strong> in ChatGPT en Claude: de andere versies die ontstaan als je een bericht bewerkt of een antwoord opnieuw genereert (de ‘2/3’) staan aan het eind van de PDF, .md en .zip. Verberg ze met ‘Andere vertakkingen’.'],
+    'pl': ['<strong>Gałęzie czatu</strong> w ChatGPT i Claude: inne wersje powstałe po edycji wiadomości lub ponownym wygenerowaniu odpowiedzi („2/3”) trafiają na koniec PDF, .md i .zip. Ukryjesz je opcją „Inne gałęzie”.'],
+    'tr': ['ChatGPT ve Claude’da <strong>sohbet dalları</strong>: bir mesajı düzenleyince veya yanıtı yeniden oluşturunca çıkan diğer sürümler (“2/3”) PDF, .md ve .zip’in sonuna eklenir. “Diğer dallar” ile gizlenebilir.'],
+    'ru': ['<strong>Ветки чата</strong> в ChatGPT и Claude: другие версии, появляющиеся при правке сообщения или повторной генерации ответа («2/3»), идут в конце PDF, .md и .zip. Скрыть их можно опцией «Другие ветки».'],
+    'ja': ['ChatGPT と Claude の<strong>チャットの分岐</strong>：メッセージを編集したり回答を再生成したりしてできる別のバージョン（「2/3」）が、PDF・.md・.zip の最後に入ります。「ほかの分岐」で非表示にできます。'],
+    'ko': ['ChatGPT와 Claude의 <strong>채팅 분기</strong>: 메시지를 수정하거나 답변을 다시 생성해 생긴 다른 버전("2/3")이 PDF, .md, .zip의 끝에 들어갑니다. "다른 분기"로 숨길 수 있습니다.'],
+    'zh_CN': ['ChatGPT 和 Claude 的<strong>聊天分支</strong>：编辑消息或重新生成回答产生的其他版本（“2/3”）会放在 PDF、.md 和 .zip 的末尾。可用“其他分支”隐藏。'],
+    'zh_TW': ['ChatGPT 和 Claude 的<strong>聊天分支</strong>：編輯訊息或重新產生回答產生的其他版本（「2/3」）會放在 PDF、.md 和 .zip 的末尾。可用「其他分支」隱藏。'],
+  },
   '2.2.6': {
     'es': ['Las <strong>imágenes de ChatGPT</strong> (y de otras webs que solo las muestran con tu sesión) ya salen en el PDF. Nuevo botón <strong>«Descargar .zip»</strong>: el .md con las imágenes, los diseños y los artefactos de Claude en archivos aparte.'],
     'en': ['<strong>ChatGPT images</strong> (and those of other sites that only show them with your session) now appear in the PDF. New <strong>“Download .zip”</strong> button: the .md with images, designs and Claude artifacts as separate files.'],

@@ -196,6 +196,15 @@
   "zipHint": {
     "message": "Plik .md z obrazami, projektami i artefaktami w osobnych plikach"
   },
+  "optBranches": {
+    "message": "Inne gałęzie"
+  },
+  "branchesTitle": {
+    "message": "Inne gałęzie czatu"
+  },
+  "branchHead": {
+    "message": "Gałąź {n} (od wiadomości {from})"
+  },
   "sendTo": {
     "message": "Wyślij do:"
   },
@@ -347,7 +356,10 @@
     "message": "Wszystkie zmiany na GitHubie"
   },
   "newsVersions": {
-    "message": "2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_7": {
+    "message": "<strong>Gałęzie czatu</strong> w ChatGPT i Claude: inne wersje powstałe po edycji wiadomości lub ponownym wygenerowaniu odpowiedzi („2/3”) trafiają na koniec PDF, .md i .zip. Ukryjesz je opcją „Inne gałęzie”."
   },
   "news_2_2_6": {
     "message": "<strong>Obrazy z ChatGPT</strong> (i innych stron, które pokazują je tylko w Twojej sesji) są teraz w PDF. Nowy przycisk <strong>„Pobierz .zip”</strong>: plik .md z obrazami, projektami i artefaktami Claude’a w osobnych plikach."

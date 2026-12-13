@@ -12,7 +12,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
-        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint',
+        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint', 'optBranches', 'branchesTitle', 'branchHead',
         'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote', 'step3Send', 'stepAisPanel', 'openAisPanel', 'aisHere', 'panelDone', 'step2Typing']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
@@ -553,6 +553,27 @@ ZIP = {
 }
 for _lang, _t in ZIP.items():
     L[_lang].update(zip(['zipDownload', 'zipHint'], _t))
+
+# Ramas del chat (al editar un mensaje o regenerar): opción y títulos (2.2.7)
+BRANCHES = {
+  'es': ('Otras ramas', 'Otras ramas del chat', 'Rama {n} (desde el mensaje {from})'),
+  'en': ('Other branches', 'Other branches of the chat', 'Branch {n} (from message {from})'),
+  'fr': ('Autres branches', 'Autres branches du chat', 'Branche {n} (à partir du message {from})'),
+  'de': ('Andere Zweige', 'Andere Zweige des Chats', 'Zweig {n} (ab Nachricht {from})'),
+  'it': ('Altri rami', 'Altri rami della chat', 'Ramo {n} (dal messaggio {from})'),
+  'pt_BR': ('Outros ramos', 'Outros ramos do chat', 'Ramo {n} (a partir da mensagem {from})'),
+  'pt_PT': ('Outros ramos', 'Outros ramos do chat', 'Ramo {n} (a partir da mensagem {from})'),
+  'nl': ('Andere vertakkingen', 'Andere vertakkingen van de chat', 'Vertakking {n} (vanaf bericht {from})'),
+  'pl': ('Inne gałęzie', 'Inne gałęzie czatu', 'Gałąź {n} (od wiadomości {from})'),
+  'tr': ('Diğer dallar', 'Sohbetin diğer dalları', 'Dal {n} ({from}. mesajdan itibaren)'),
+  'ru': ('Другие ветки', 'Другие ветки чата', 'Ветка {n} (с сообщения {from})'),
+  'ja': ('ほかの分岐', 'チャットのほかの分岐', '分岐 {n}（メッセージ {from} から）'),
+  'ko': ('다른 분기', '채팅의 다른 분기', '분기 {n} (메시지 {from}부터)'),
+  'zh_CN': ('其他分支', '聊天的其他分支', '分支 {n}（从第 {from} 条消息开始）'),
+  'zh_TW': ('其他分支', '聊天的其他分支', '分支 {n}（從第 {from} 則訊息開始）'),
+}
+for _lang, _t in BRANCHES.items():
+    L[_lang].update(zip(['optBranches', 'branchesTitle', 'branchHead'], _t))
 
 # Nota final del .md (con el crédito activado): {ai} = la IA o web de origen,
 # {name} = el nombre corto de la extensión (enlazado), para que cambie solo con él

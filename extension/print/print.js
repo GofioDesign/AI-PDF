@@ -63,11 +63,12 @@ function sanitize(html) {
 // ---------------------------------------------------------------------------
 // Opciones (se recuerdan entre usos)
 // ---------------------------------------------------------------------------
-const OPTS = { prompts: true, labels: true, compact: false, dark: false, credit: true, font: 'normal' };
+const OPTS = { prompts: true, labels: true, branches: true, compact: false, dark: false, credit: true, font: 'normal' };
 
 function applyOpts(o) {
   document.body.classList.toggle('no-prompts', !o.prompts);
   document.body.classList.toggle('no-labels', !o.labels);
+  document.body.classList.toggle('no-branches', !o.branches);
   document.body.classList.toggle('compact', o.compact);
   document.body.classList.toggle('dark', o.dark);
   document.body.classList.toggle('no-credit', !o.credit);
@@ -82,7 +83,7 @@ let currentSite = '';
 async function initOpts() {
   let o = { ...OPTS };
   try { o = { ...OPTS, ...(await chrome.storage.local.get(OPTS)) }; } catch {}
-  const map = { optPrompts: 'prompts', optLabels: 'labels', optCompact: 'compact', optDark: 'dark', optCredit: 'credit' };
+  const map = { optPrompts: 'prompts', optLabels: 'labels', optCompact: 'compact', optDark: 'dark', optCredit: 'credit', optBranches: 'branches' };
   for (const [id, key] of Object.entries(map)) {
     const el = document.getElementById(id);
     el.checked = o[key];
@@ -220,6 +221,36 @@ function render(data) {
     wrap.appendChild(body);
     box.appendChild(wrap);
   }
+  // Ramas: las otras versiones del chat (al editar o regenerar), al final
+  if (data.branches?.length) {
+    const sec = document.createElement('section');
+    sec.className = 'branches';
+    const h = document.createElement('h2');
+    h.className = 'branches-title';
+    h.textContent = t('branchesTitle');
+    sec.appendChild(h);
+    data.branches.forEach((b, i) => {
+      const head = document.createElement('h3');
+      head.className = 'branch-head';
+      head.textContent = t('branchHead').replace('{n}', String(i + 2)).replace('{from}', String(b.from));
+      sec.appendChild(head);
+      for (const m of b.messages) {
+        const wrap = document.createElement('section');
+        wrap.className = `msg ${m.role}`;
+        const who = document.createElement('div');
+        who.className = 'who';
+        who.textContent = roleName[m.role] || m.role;
+        const body = document.createElement('div');
+        body.className = 'body';
+        const html = window.marked ? marked.parse(m.md || '', { gfm: true })
+          .replace(/<pre><code class="language-([\w+#-]+)">/g, '<pre data-lang="$1"><code>') : '';
+        body.append(...sanitize(html).childNodes);
+        wrap.append(who, body);
+        sec.appendChild(wrap);
+      }
+    });
+    box.appendChild(sec);
+  } else document.getElementById('optBranches').closest('label').hidden = true;
   if (data.mode !== 'chat') document.getElementById('optPrompts').closest('label').hidden = true;
   // Página propia de un diseño: en papel, solo sus páginas (sin cabecera)
   if (data.mode === 'artifact' && data.messages.every((m) => m.boards?.length)) document.body.classList.add('only-boards');

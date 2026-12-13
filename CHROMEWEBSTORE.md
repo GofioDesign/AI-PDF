@@ -160,6 +160,7 @@ https://github.com/GofioDesign/IA-PDF.MD.IA/blob/main/PRIVACY.md
 
 | Versión | Fecha | Cambios | Estado |
 |---|---|---|---|
+| 2.2.7 | 2026-12-13 | Ramas del chat (ChatGPT y Claude): las versiones al editar o regenerar se leen del árbol de la conversación en la API de cada web, con la sesión, y van al final de la vista, del .md y del .zip (opción «Otras ramas»). Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.6 | 2026-12-13 | Imágenes: extract.js las lee con la sesión de la web (ChatGPT y otras que no se ven fuera de ella) y viajan como data: reducidas (máx. 2000 px, 6 MB en total), así salen en el PDF. Nuevo botón «Descargar .zip»: el .md con imágenes, diseños (.html) y artefactos de Claude en archivos aparte. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.5 | 2026-12-13 | **Nuevo nombre «IA → PDF · MD · IA»** (15 idiomas; sin `short_name`). Bienvenida, paso 2: botón «Abrir el panel de IAs» que abre «Mis IAs» en el panel lateral; su «Confirmar» pasa a la pantalla siguiente (lista en la página como respaldo). Nota de novedades. | Pendiente de enviar |
 | 2.2.4 | 2026-12-13 | Bienvenida reordenada: 1 fijar, 2 configurar «Mis IAs» (también desde el icono, que abre el panel lateral), 3 abrir el chat, 4 guardar en PDF o .md o pasarlo a otra IA (ilustración con las tres opciones). «Mis IAs» avisa de que Chrome pedirá permiso y de que hay que pulsar «Permitir». | Pendiente de enviar |
