@@ -183,3 +183,32 @@ body[data-step="done"] .wiz-nav { justify-content: flex-start; }
 @media (max-width: 760px) {
   body.wizard .steps > li { grid-template-columns: 44px 1fr; padding: 26px; }
 }
+
+/* Paso 1: señal hacia la pieza de puzle (arriba a la derecha de Chrome) */
+.pin-hint {
+  position: fixed; top: 10px; right: 96px; z-index: 50; display: flex; align-items: flex-start; gap: 6px;
+  color: var(--red); font-weight: 800; font-size: 15px; pointer-events: none;
+}
+.pin-hint[hidden] { display: none; }
+.pin-hint span {
+  order: -1; margin-top: 46px; background: var(--red); color: #fff; padding: 8px 14px; border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(229,57,53,.35);
+}
+.pin-arrow { width: 58px; height: 58px; animation: pinPoint 1s ease-in-out infinite; }
+@keyframes pinPoint { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, -8px); } }
+@media (prefers-reduced-motion: reduce) { .pin-arrow { animation: none; } }
+.pin-ok[hidden] { display: none; }
+.pin-ok {
+  margin-top: 14px !important; display: inline-flex; gap: 8px; align-items: center;
+  background: #e6f4ea; color: #137333 !important; font-weight: 700; border-radius: 999px; padding: 8px 16px;
+}
+
+/* Privacidad: bien a la vista en todas las pantallas, no como nota al pie */
+.privacy {
+  display: flex; gap: 16px; align-items: center; margin-top: 16px; padding: 18px 22px;
+  background: #e6f4ea; border: 1px solid #b7dfc3; border-radius: 18px; color: #0d652d;
+}
+.privacy .shield { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.privacy .shield svg { width: 24px; height: 24px; fill: #188038; }
+.privacy h3 { margin: 0 0 2px; font-size: 16px; color: #0d652d; }
+.privacy p { margin: 0; font-size: 15px; color: #1e4620; }

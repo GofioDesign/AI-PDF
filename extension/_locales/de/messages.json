@@ -292,6 +292,18 @@
   "doneLead": {
     "message": "Du kannst jetzt jeden Chat als PDF oder Markdown speichern oder an eine andere KI weitergeben."
   },
+  "pinHint": {
+    "message": "Hier oben: das Puzzleteil"
+  },
+  "pinDone": {
+    "message": "Erledigt! Die Erweiterung ist an die Leiste angepinnt."
+  },
+  "panelNote": {
+    "message": "Chrome lässt Erweiterungen diese Seite nicht lesen (eigene Seiten, Erweiterungsseiten und der Store). Öffne ein Gespräch mit einer KI und klicke erneut auf das Symbol. Hier kannst du inzwischen deine KIs wählen."
+  },
+  "privacyTitle": {
+    "message": "Deine Privatsphäre"
+  },
   "newsKicker": {
     "message": "Auf Version {v} aktualisiert"
   },

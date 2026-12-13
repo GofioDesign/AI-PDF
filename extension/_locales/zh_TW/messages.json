@@ -292,6 +292,18 @@
   "doneLead": {
     "message": "現在你可以把任何聊天儲存為 PDF 或 Markdown，或交給另一個 AI。"
   },
+  "pinHint": {
+    "message": "就在這上方：拼圖圖示"
+  },
+  "pinDone": {
+    "message": "完成！擴充功能已固定到工具列。"
+  },
+  "panelNote": {
+    "message": "Chrome 不允許擴充功能讀取此頁面（Chrome 自身的頁面、擴充功能頁面和商店）。請開啟與 AI 的對話，再點選圖示。在此期間，你可以在這裡選擇你的 AI。"
+  },
+  "privacyTitle": {
+    "message": "你的隱私"
+  },
   "newsKicker": {
     "message": "已更新至 {v} 版"
   },

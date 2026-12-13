@@ -35,8 +35,12 @@
     <div class="send-row" id="sendRow">
       <span class="send-label" data-i18n="sendTo"></span>
       <span class="send-buttons" id="sendButtons"></span>
-      <button type="button" class="ai-edit" id="aiEdit" data-i18n="myAis"></button>
+      <button type="button" class="ai-edit" id="aiEdit" aria-expanded="false" aria-controls="aiInline" data-i18n="myAis"></button>
       <span class="send-status" id="sendStatus" role="status"></span>
+    </div>
+    <div class="ai-inline" id="aiInline" hidden>
+      <p class="ai-hint" data-i18n="myAisHint"></p>
+      <div id="aiMenu"></div>
     </div>
     <p class="hint"><span data-i18n="printHint"></span> <a class="more" id="moreLink" target="_blank" rel="noopener" data-i18n="moreExtensions"></a></p>
   </div>
@@ -80,6 +84,7 @@
   <script src="../lib/marked.min.js"></script>
   <script src="markdown.js"></script>
   <script src="../targets.js"></script>
+  <script src="../aimenu.js"></script>
   <script src="print.js"></script>
 </body>
 </html>

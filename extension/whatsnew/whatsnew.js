@@ -54,6 +54,13 @@ versions.forEach((v, i) => {
   box.append(sec);
 });
 
+// Quien llega desde antes de la 2.2.0 elige aquí sus IAs (como en el paso 4 de
+// la bienvenida), sin tener que buscar las opciones
+if (versions.includes('2.2.0')) {
+  document.getElementById('pickAis').hidden = false;
+  renderAiMenu(document.getElementById('aiMenu'));
+}
+
 // «No abrir esta página en las próximas actualizaciones»
 const off = document.getElementById('off');
 chrome.storage.local.get('newsOff').then(({ newsOff }) => { off.checked = !!newsOff; });

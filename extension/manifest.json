@@ -3,10 +3,10 @@
   "name": "__MSG_extName__",
   "short_name": "__MSG_extShortName__",
   "description": "__MSG_extDescription__",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "default_locale": "es",
   "homepage_url": "https://github.com/GofioDesign/AI-PDF",
-  "permissions": ["activeTab", "scripting", "storage"],
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
   "optional_host_permissions": [
     "https://*.claudeusercontent.com/*",
     "https://chatgpt.com/*",
@@ -21,6 +21,9 @@
     "https://chat.mistral.ai/*",
     "https://chat.deepseek.com/*"
   ],
+  "side_panel": {
+    "default_path": "options/panel.html"
+  },
   "options_ui": {
     "page": "options/options.html",
     "open_in_tab": true

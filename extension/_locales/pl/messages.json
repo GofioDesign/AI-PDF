@@ -292,6 +292,18 @@
   "doneLead": {
     "message": "Teraz możesz zapisać dowolny czat jako PDF lub Markdown albo przekazać go innej AI."
   },
+  "pinHint": {
+    "message": "Tutaj u góry: kawałek puzzli"
+  },
+  "pinDone": {
+    "message": "Gotowe! Rozszerzenie jest przypięte do paska."
+  },
+  "panelNote": {
+    "message": "Chrome nie pozwala rozszerzeniom czytać tej strony (własnych stron, stron rozszerzeń i sklepu). Otwórz rozmowę z AI i kliknij ikonę ponownie. W międzyczasie możesz tu wybrać swoje AI."
+  },
+  "privacyTitle": {
+    "message": "Twoja prywatność"
+  },
   "newsKicker": {
     "message": "Zaktualizowano do wersji {v}"
   },

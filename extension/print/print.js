@@ -381,16 +381,26 @@ function renderSendButtons() {
     b.type = 'button';
     b.className = 'send-empty';
     b.textContent = t('noTargets');
-    b.addEventListener('click', () => chrome.runtime.openOptionsPage());
+    b.addEventListener('click', () => toggleAiMenu(true));
     box.appendChild(b);
   }
 }
 
+let aiMenuReady = false;
+function toggleAiMenu(open) {
+  const box = document.getElementById('aiInline');
+  const btn = document.getElementById('aiEdit');
+  const show = open ?? box.hidden;
+  if (show && !aiMenuReady) { renderAiMenu(document.getElementById('aiMenu')); aiMenuReady = true; }
+  box.hidden = !show;
+  btn.setAttribute('aria-expanded', String(show));
+  btn.classList.toggle('open', show);
+}
+
 async function initSend() {
   try { sendOpts = { ...SEND, ...(await chrome.storage.local.get(SEND)) }; } catch {}
-  // «Mis IAs» se eligen en las opciones de la extensión (y en la bienvenida)
-  const openOptions = () => chrome.runtime.openOptionsPage();
-  document.getElementById('aiEdit').addEventListener('click', openOptions);
+  // «Mis IAs» se despliega aquí mismo (también están en las opciones y en la bienvenida)
+  document.getElementById('aiEdit').addEventListener('click', () => toggleAiMenu());
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local' || !Object.keys(SEND).some((k) => k in changes)) return;
     for (const k of Object.keys(SEND)) if (k in changes) sendOpts[k] = changes[k].newValue ?? SEND[k];

@@ -292,6 +292,18 @@
   "doneLead": {
     "message": "现在你可以把任何聊天保存为 PDF 或 Markdown，或交给另一个 AI。"
   },
+  "pinHint": {
+    "message": "在这里上方：拼图图标"
+  },
+  "pinDone": {
+    "message": "完成！扩展程序已固定到工具栏。"
+  },
+  "panelNote": {
+    "message": "Chrome 不允许扩展程序读取此页面（Chrome 自身的页面、扩展程序页面和应用店）。请打开与 AI 的对话，再点击图标。在此期间，你可以在这里选择你的 AI。"
+  },
+  "privacyTitle": {
+    "message": "你的隐私"
+  },
   "newsKicker": {
     "message": "已更新到 {v} 版"
   },

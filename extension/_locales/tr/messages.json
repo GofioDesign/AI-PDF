@@ -292,6 +292,18 @@
   "doneLead": {
     "message": "Artık her sohbeti PDF veya Markdown olarak kaydedebilir ya da başka bir yapay zekâya aktarabilirsin."
   },
+  "pinHint": {
+    "message": "Burada, yukarıda: yapboz parçası"
+  },
+  "pinDone": {
+    "message": "Tamam! Uzantı araç çubuğuna sabitlendi."
+  },
+  "panelNote": {
+    "message": "Chrome bu sayfayı uzantıların okumasına izin vermez (kendi sayfaları, uzantı sayfaları ve mağaza). Bir yapay zekâ sohbeti aç ve simgeye yeniden tıkla. Bu arada yapay zekâlarını burada seçebilirsin."
+  },
+  "privacyTitle": {
+    "message": "Gizliliğin"
+  },
   "newsKicker": {
     "message": "{v} sürümüne güncellendi"
   },

@@ -123,8 +123,28 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   return true;
 });
 
+// Páginas que Chrome no deja leer a ninguna extensión: las suyas (chrome://),
+// las de extensiones (también nuestra bienvenida) y la Chrome Web Store.
+function isRestricted(url) {
+  return !!url && (/^(chrome|chrome-extension|chrome-search|chrome-untrusted|edge|about|devtools|view-source):/i.test(url) ||
+    /^https:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore)\//i.test(url));
+}
+
+// En esas páginas, en vez del «!», el panel lateral explica qué hacer y deja
+// elegir «Mis IAs». sidePanel.open necesita el clic: se llama sin esperar nada antes.
+function openPanel(tab) {
+  return chrome.sidePanel.open({ windowId: tab.windowId }).then(() => true, (err) => {
+    console.warn('[IA → PDF] panel', err);
+    return false;
+  });
+}
+
 chrome.action.onClicked.addListener(async (tab) => {
   if (!tab?.id) return;
+  if (isRestricted(tab.url)) {
+    if (!(await openPanel(tab))) await flashError(tab.id);
+    return;
+  }
   try {
     await chrome.action.setBadgeBackgroundColor({ color: '#1a73e8', tabId: tab.id });
     await chrome.action.setBadgeText({ text: '…', tabId: tab.id });
@@ -153,8 +173,10 @@ chrome.action.onClicked.addListener(async (tab) => {
       openerTabId: tab.id
     });
   } catch (err) {
+    // Sin acceso a la página (p. ej. una que Chrome protege y no reconocimos)
     console.warn('[IA → PDF]', err);
-    await flashError(tab.id);
+    await chrome.action.setBadgeText({ text: '', tabId: tab.id }).catch(() => {});
+    if (!(await openPanel(tab))) await flashError(tab.id);
   }
 });
 

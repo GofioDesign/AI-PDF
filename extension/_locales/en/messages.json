@@ -292,6 +292,18 @@
   "doneLead": {
     "message": "You can now save any chat as PDF or Markdown, or pass it to another AI."
   },
+  "pinHint": {
+    "message": "Up here: the puzzle piece"
+  },
+  "pinDone": {
+    "message": "Done! The extension is pinned to the toolbar."
+  },
+  "panelNote": {
+    "message": "Chrome doesn't let extensions read this page (its own pages, extension pages and the store). Open a conversation with an AI and click the icon again. Meanwhile, you can choose your AIs here."
+  },
+  "privacyTitle": {
+    "message": "Your privacy"
+  },
   "newsKicker": {
     "message": "Updated to version {v}"
   },

@@ -292,6 +292,18 @@
   "doneLead": {
     "message": "Já pode guardar qualquer chat em PDF ou Markdown, ou passá-lo para outra IA."
   },
+  "pinHint": {
+    "message": "Aqui em cima: a peça de puzzle"
+  },
+  "pinDone": {
+    "message": "Feito! A extensão está fixada na barra."
+  },
+  "panelNote": {
+    "message": "O Chrome não deixa as extensões lerem esta página (as páginas dele, as de extensões e a loja). Abra uma conversa com uma IA e clique de novo no ícone. Entretanto, aqui pode escolher as suas IAs."
+  },
+  "privacyTitle": {
+    "message": "A sua privacidade"
+  },
   "newsKicker": {
     "message": "Atualizada para a versão {v}"
   },

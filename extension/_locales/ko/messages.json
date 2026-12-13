@@ -292,6 +292,18 @@
   "doneLead": {
     "message": "이제 어떤 채팅이든 PDF나 Markdown으로 저장하거나 다른 AI로 넘길 수 있습니다."
   },
+  "pinHint": {
+    "message": "여기 위: 퍼즐 조각 아이콘"
+  },
+  "pinDone": {
+    "message": "완료! 확장 프로그램이 툴바에 고정되었습니다."
+  },
+  "panelNote": {
+    "message": "Chrome은 확장 프로그램이 이 페이지(Chrome 자체 페이지, 확장 프로그램 페이지, 스토어)를 읽지 못하게 합니다. AI와의 대화를 열고 아이콘을 다시 누르세요. 그동안 여기서 AI를 선택할 수 있습니다."
+  },
+  "privacyTitle": {
+    "message": "개인정보 보호"
+  },
   "newsKicker": {
     "message": "버전 {v}(으)로 업데이트됨"
   },
