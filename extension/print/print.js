@@ -271,7 +271,7 @@ async function maybeAsk() {
     update.donateYearsShown = years;          // solo una vez por año
     await chrome.storage.local.set(update);
     const dlg = document.getElementById('donateDialog');
-    document.getElementById('donateGo').href = `${t('moreUrl')}#donar`;
+    document.getElementById('donateGo').href = 'https://paypal.me/gofiodesign';
     document.getElementById('donateGo').addEventListener('click', () => dlg.close());
     document.getElementById('donateLater').addEventListener('click', () => dlg.close());
     dlg.showModal();
@@ -411,7 +411,7 @@ function notFound() {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.title = t('printTitle');
   document.getElementById('moreLink').href = t('moreUrl');
-  document.getElementById('supportLink').href = `${t('moreUrl')}#donar`;
+  document.getElementById('supportLink').href = 'https://paypal.me/gofiodesign';
   const cl = document.getElementById('creditLink');
   cl.textContent = t('extShortName');
   cl.href = t('moreUrl');
