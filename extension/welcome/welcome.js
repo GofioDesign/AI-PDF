@@ -114,3 +114,8 @@ checkPinned();
 chrome.action?.onUserSettingsChanged?.addListener((s) => { pinned = !!s.isOnToolbar; updatePin(); });
 // Respaldo para versiones de Chrome sin el evento
 setInterval(() => { if (document.body.dataset.step === '0' && !pinned) checkPinned(); }, 1500);
+
+// Si eliges las IAs desde el panel lateral (icono de la extensión), refresca el paso 2
+chrome.storage.onChanged?.addListener((ch, area) => {
+  if (area === 'local' && ch.aiTargets && !document.querySelector('#aiMenu .ai-perm.flash')) renderAiMenu(document.getElementById('aiMenu'));
+});

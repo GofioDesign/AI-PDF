@@ -53,8 +53,18 @@
         </div>
       </li>
 
-      <li>
+      <li class="step-ais">
         <div class="num">2</div>
+        <div class="text">
+          <h2 data-i18n="step4Title"></h2>
+          <p data-i18n="step4Text"></p>
+          <p class="ai-icon-tip" data-i18n="stepAisIcon"></p>
+          <div id="aiMenu"></div>
+        </div>
+      </li>
+
+      <li>
+        <div class="num">3</div>
         <div class="text">
           <h2 data-i18n="step2Title"></h2>
           <p data-i18n="step2Text"></p>
@@ -83,10 +93,11 @@
       </li>
 
       <li>
-        <div class="num">3</div>
+        <div class="num">4</div>
         <div class="text">
           <h2 data-i18n="step3Title"></h2>
           <p data-i18n="step3Text"></p>
+          <p data-i18n="step3Send"></p>
         </div>
         <div class="art art-pdf" aria-hidden="true">
           <div class="sheet">
@@ -96,15 +107,11 @@
             <div class="code"></div>
             <div class="line w80"></div>
           </div>
-          <div class="pdfbtn" data-i18n="printButton"></div>
-        </div>
-      </li>
-      <li class="step-ais">
-        <div class="num">4</div>
-        <div class="text">
-          <h2 data-i18n="step4Title"></h2>
-          <p data-i18n="step4Text"></p>
-          <div id="aiMenu"></div>
+          <div class="actions">
+            <div class="pdfbtn" data-i18n="printButton"></div>
+            <div class="mdbtn" data-i18n="mdDownload"></div>
+            <div class="sendto"><span data-i18n="sendTo"></span> <b>ChatGPT</b> <b>Gemini</b></div>
+          </div>
         </div>
       </li>
     </ol>

@@ -233,7 +233,7 @@
     "message": "Opzioni"
   },
   "step4Title": {
-    "message": "Scegli le tue IA"
+    "message": "Configura le IA che usi"
   },
   "step4Text": {
     "message": "Spunta le IA che usi. Nella vista pulita avrai un pulsante per ciascuna: copia la chat, apre quell’IA e vi aggiunge un pulsante <strong>Incolla qui la chat</strong>, che la allega come file .md con un’istruzione. Non viene mai inviato nulla da solo: controlli e invii tu. Chrome chiederà il permesso per ogni sito."
@@ -306,6 +306,12 @@
   },
   "permNote": {
     "message": "Quando selezioni un’IA, Chrome chiede se l’estensione può «leggere e modificare i tuoi dati» su quel sito. Premi «Consenti»: Chrome evidenzia «Nega», ma senza il permesso il pulsante «Incolla qui la chat» non compare (resta Ctrl+V). L’estensione usa il sito solo quando premi un pulsante «Invia a»."
+  },
+  "stepAisIcon": {
+    "message": "Più comodo? Premi ora l’icona dell’estensione nella barra: si apre il pannello laterale con «Le mie IA»."
+  },
+  "step3Send": {
+    "message": "Oppure passala a un’altra IA con i pulsanti <strong>Invia a</strong>."
   },
   "newsKicker": {
     "message": "Aggiornata alla versione {v}"

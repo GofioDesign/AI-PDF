@@ -160,6 +160,7 @@ https://github.com/GofioDesign/AI-PDF/blob/main/PRIVACY.md
 
 | Versión | Fecha | Cambios | Estado |
 |---|---|---|---|
+| 2.2.4 | 2026-12-13 | Bienvenida reordenada: 1 fijar, 2 configurar «Mis IAs» (también desde el icono, que abre el panel lateral), 3 abrir el chat, 4 guardar en PDF o .md o pasarlo a otra IA (ilustración con las tres opciones). «Mis IAs» avisa de que Chrome pedirá permiso y de que hay que pulsar «Permitir». | Pendiente de enviar |
 | 2.2.3 | 2026-12-13 | Bienvenida: señal animada hacia la pieza de puzle mientras la extensión no está fijada y «¡Hecho!» al fijarla; privacidad en un bloque bien visible. Al pulsar el icono donde Chrome no deja leer (sus páginas, extensiones, la tienda) se abre un panel lateral que lo explica y deja elegir «Mis IAs». «⚙ Mis IAs» se despliega dentro de la vista de impresión. Novedades de la 2.2.0: se eligen «Mis IAs» ahí mismo. Permiso nuevo `sidePanel` (sin aviso al usuario). | Pendiente de enviar |
 | 2.2.2 | 2026-12-13 | Bienvenida en pantallas: un paso por pantalla con Atrás / Siguiente (y flechas del teclado) y, al finalizar, «¡Todo listo!» con la donación en grande; trucos, lo próximo e historial, plegables debajo. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.1 | 2026-12-13 | Los botones de donar (bienvenida, «Apoya el proyecto» y aviso anual) llevan directos a PayPal. Sin permisos nuevos. | Pendiente de enviar |
