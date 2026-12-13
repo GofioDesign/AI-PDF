@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "KI → PDF"
+    "message": "KI → PDF · MD · KI"
   },
   "extShortName": {
-    "message": "KI → PDF"
+    "message": "KI → PDF · MD · KI"
   },
   "extDescription": {
     "message": "Drucken oder speichern Sie Chats aus ChatGPT, Claude, Gemini, Copilot und anderen KIs als PDF – sauber und mit Code-Hervorhebung."
@@ -95,7 +95,7 @@
     "message": "Erweiterung an die Leiste anheften"
   },
   "step1Text": {
-    "message": "Klicken Sie oben rechts in Chrome auf das <strong>Puzzleteil</strong> und dann auf die <strong>Stecknadel</strong> neben „KI → PDF“. So bleibt das Symbol immer sichtbar."
+    "message": "Klicken Sie oben rechts in Chrome auf das <strong>Puzzleteil</strong> und dann auf die <strong>Stecknadel</strong> neben „KI → PDF · MD · KI“. So bleibt das Symbol immer sichtbar."
   },
   "step2Title": {
     "message": "Chat öffnen und auf das Symbol klicken"
@@ -307,11 +307,23 @@
   "permNote": {
     "message": "Wenn du eine KI anhakst, fragt Chrome, ob die Erweiterung „deine Daten auf dieser Website lesen und ändern“ darf. Klicke auf „Zulassen“: Chrome hebt „Ablehnen“ hervor, aber ohne die Berechtigung erscheint die Schaltfläche „Chat hier einfügen“ nicht (es bleibt Strg+V). Die Erweiterung nutzt die Website nur, wenn du auf „Senden an“ klickst."
   },
-  "stepAisIcon": {
-    "message": "Bequemer? Klicke jetzt auf das Erweiterungssymbol in der Leiste: Die Seitenleiste öffnet sich mit „Meine KIs“."
-  },
   "step3Send": {
     "message": "Oder gib ihn mit den Schaltflächen <strong>Senden an</strong> an eine andere KI weiter."
+  },
+  "stepAisPanel": {
+    "message": "Klicke auf die Schaltfläche: Die Seitenleiste öffnet sich mit deinen KIs. Hake sie an und klicke auf „Bestätigen“, um weiterzumachen. Die Leiste öffnet sich auch über das Erweiterungssymbol."
+  },
+  "openAisPanel": {
+    "message": "KI-Leiste öffnen"
+  },
+  "aisHere": {
+    "message": "Oder hier auswählen"
+  },
+  "panelDone": {
+    "message": "Bestätigen"
+  },
+  "step2Typing": {
+    "message": "Öffne deinen Chat in {ai} und klicke auf das Symbol"
   },
   "newsKicker": {
     "message": "Auf Version {v} aktualisiert"
@@ -329,7 +341,10 @@
     "message": "Alle Änderungen auf GitHub"
   },
   "newsVersions": {
-    "message": "2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_5": {
+    "message": "Neuer Name: <strong>KI → PDF · MD · KI</strong>, denn sie speichert jetzt als PDF und Markdown und gibt den Chat an eine andere KI weiter. Ein Klick auf das Symbol auf einer Seite, die Chrome nicht lesen lässt, öffnet eine Seitenleiste mit „Meine KIs“."
   },
   "news_2_2_0": {
     "message": "<strong>Neu: Chat an eine andere KI oder einen anderen Modus übergeben.</strong> Wählen Sie Ihre KIs unter „Meine KIs“ (Optionen der Erweiterung); sie erscheinen als Schaltflächen in der Druckansicht, kopieren den Chat und öffnen die KI, wo „Chat hier einfügen“ ihn einfügt. Es wird nichts von selbst gesendet."

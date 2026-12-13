@@ -58,15 +58,22 @@
         <div class="text">
           <h2 data-i18n="step4Title"></h2>
           <p data-i18n="step4Text"></p>
-          <p class="ai-icon-tip" data-i18n="stepAisIcon"></p>
-          <div id="aiMenu"></div>
+          <p class="ai-icon-tip" data-i18n="stepAisPanel"></p>
+          <p class="open-panel-row">
+            <button type="button" class="open-panel" id="openPanel" data-i18n="openAisPanel"></button>
+            <span class="ai-chosen" id="aiChosen"></span>
+          </p>
+          <details class="ai-here" id="aiHere">
+            <summary data-i18n="aisHere"></summary>
+            <div id="aiMenu"></div>
+          </details>
         </div>
       </li>
 
       <li>
         <div class="num">3</div>
         <div class="text">
-          <h2 data-i18n="step2Title"></h2>
+          <h2 data-i18n="step2Typing" class="typing-title"></h2>
           <p data-i18n="step2Text"></p>
           <p class="chips">
             <span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>Copilot</span><span>Perplexity</span><span>DeepSeek</span><span>Grok</span><span>Le Chat</span>

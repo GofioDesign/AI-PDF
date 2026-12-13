@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "YZ → PDF"
+    "message": "YZ → PDF · MD · YZ"
   },
   "extShortName": {
-    "message": "YZ → PDF"
+    "message": "YZ → PDF · MD · YZ"
   },
   "extDescription": {
     "message": "ChatGPT, Claude, Gemini, Copilot ve diğer yapay zekâ sohbetlerinizi vurgulu kodla temiz bir görünümde yazdırın veya PDF kaydedin."
@@ -95,7 +95,7 @@
     "message": "Uzantıyı araç çubuğuna sabitleyin"
   },
   "step1Text": {
-    "message": "Chrome’un sağ üstündeki <strong>yapboz parçası</strong> simgesine, ardından “YZ → PDF” yanındaki <strong>raptiyeye</strong> tıklayın. Simge her zaman görünür kalır."
+    "message": "Chrome’un sağ üstündeki <strong>yapboz parçası</strong> simgesine, ardından “YZ → PDF · MD · YZ” yanındaki <strong>raptiyeye</strong> tıklayın. Simge her zaman görünür kalır."
   },
   "step2Title": {
     "message": "Sohbeti açın ve simgeye tıklayın"
@@ -307,11 +307,23 @@
   "permNote": {
     "message": "Bir yapay zekâyı işaretlediğinde Chrome, uzantının o sitede “verilerini okuyup değiştirebilmesine” izin verip vermediğini sorar. “İzin ver”e tıkla: Chrome “Reddet”i öne çıkarır, ama izin olmadan “Sohbeti buraya yapıştır” düğmesi görünmez (yalnızca Ctrl+V kalır). Uzantı siteyi yalnızca “Gönder” düğmesine bastığında kullanır."
   },
-  "stepAisIcon": {
-    "message": "Daha kolay mı? Şimdi araç çubuğundaki uzantı simgesine tıkla: “Yapay zekâlarım” ile yan panel açılır."
-  },
   "step3Send": {
     "message": "Ya da <strong>Gönder</strong> düğmeleriyle başka bir yapay zekâya aktar."
+  },
+  "stepAisPanel": {
+    "message": "Düğmeye tıkla: yapay zekâlarınla yan panel açılır. Onları işaretle ve devam etmek için “Onayla”ya tıkla. Panel uzantı simgesiyle de açılır."
+  },
+  "openAisPanel": {
+    "message": "Yapay zekâ panelini aç"
+  },
+  "aisHere": {
+    "message": "Ya da burada seç"
+  },
+  "panelDone": {
+    "message": "Onayla"
+  },
+  "step2Typing": {
+    "message": "{ai} sohbetini aç ve simgeye tıkla"
   },
   "newsKicker": {
     "message": "{v} sürümüne güncellendi"
@@ -329,7 +341,10 @@
     "message": "Tüm değişiklikler GitHub'da"
   },
   "newsVersions": {
-    "message": "2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_5": {
+    "message": "Yeni ad: <strong>YZ → PDF · MD · YZ</strong>; artık PDF ve Markdown olarak kaydediyor ve sohbeti başka bir yapay zekâya aktarıyor. Chrome’un okumaya izin vermediği bir sayfada simgeye tıklayınca “Yapay zekâlarım” ile yan panel açılır."
   },
   "news_2_2_0": {
     "message": "<strong>Yeni: sohbeti başka bir yapay zekâya veya moda aktarın.</strong> “Yapay zekâlarım” (uzantı seçenekleri) bölümünde kullandıklarınızı işaretleyin; yazdırma görünümünde düğme olarak çıkar, sohbeti kopyalar ve o yapay zekâyı açar, orada “Sohbeti buraya yapıştır” düğmesi yapıştırır. Hiçbir şey kendiliğinden gönderilmez."

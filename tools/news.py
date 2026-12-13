@@ -47,6 +47,23 @@ PAGE = {
 # Notas por versión, de la más nueva a la más antigua. Cada elemento de la
 # lista es un punto; puede llevar <strong>.
 NOTES = {
+  '2.2.5': {
+    'es': ['Nuevo nombre: <strong>IA → PDF · MD · IA</strong>, porque ya guarda en PDF y en Markdown y pasa el chat a otra IA. Al pulsar el icono en una página que Chrome no deja leer se abre un panel lateral con «Mis IAs».'],
+    'en': ['New name: <strong>AI → PDF · MD · AI</strong>, because it now saves to PDF and Markdown and passes the chat to another AI. Clicking the icon on a page Chrome won’t let it read opens a side panel with “My AIs”.'],
+    'fr': ['Nouveau nom : <strong>IA → PDF · MD · IA</strong>, car elle enregistre en PDF et en Markdown et passe le chat à une autre IA. Cliquer sur l’icône sur une page que Chrome ne laisse pas lire ouvre un panneau latéral avec « Mes IA ».'],
+    'de': ['Neuer Name: <strong>KI → PDF · MD · KI</strong>, denn sie speichert jetzt als PDF und Markdown und gibt den Chat an eine andere KI weiter. Ein Klick auf das Symbol auf einer Seite, die Chrome nicht lesen lässt, öffnet eine Seitenleiste mit „Meine KIs“.'],
+    'it': ['Nuovo nome: <strong>IA → PDF · MD · IA</strong>, perché ora salva in PDF e in Markdown e passa la chat a un’altra IA. Premendo l’icona su una pagina che Chrome non lascia leggere si apre un pannello laterale con «Le mie IA».'],
+    'pt_BR': ['Novo nome: <strong>IA → PDF · MD · IA</strong>, porque agora salva em PDF e em Markdown e passa o chat para outra IA. Clicar no ícone numa página que o Chrome não deixa ler abre um painel lateral com “Minhas IAs”.'],
+    'pt_PT': ['Novo nome: <strong>IA → PDF · MD · IA</strong>, porque agora guarda em PDF e em Markdown e passa o chat para outra IA. Clicar no ícone numa página que o Chrome não deixa ler abre um painel lateral com “As minhas IAs”.'],
+    'nl': ['Nieuwe naam: <strong>AI → PDF · MD · AI</strong>, want hij bewaart nu als PDF en Markdown en geeft de chat door aan een andere AI. Klik je op het pictogram op een pagina die Chrome niet laat lezen, dan opent een zijpaneel met ‘Mijn AI’s’.'],
+    'pl': ['Nowa nazwa: <strong>AI → PDF · MD · AI</strong>, bo teraz zapisuje do PDF i Markdown oraz przekazuje czat innej AI. Kliknięcie ikony na stronie, której Chrome nie pozwala czytać, otwiera panel boczny z „Moje AI”.'],
+    'tr': ['Yeni ad: <strong>YZ → PDF · MD · YZ</strong>; artık PDF ve Markdown olarak kaydediyor ve sohbeti başka bir yapay zekâya aktarıyor. Chrome’un okumaya izin vermediği bir sayfada simgeye tıklayınca “Yapay zekâlarım” ile yan panel açılır.'],
+    'ru': ['Новое название: <strong>ИИ → PDF · MD · ИИ</strong>: теперь расширение сохраняет в PDF и Markdown и передаёт чат другому ИИ. На странице, которую Chrome не даёт читать, значок открывает боковую панель «Мои ИИ».'],
+    'ja': ['新しい名前：<strong>AI → PDF · MD · AI</strong>。PDF と Markdown に保存でき、チャットを別の AI に渡せるようになったためです。Chrome が読み取りを許可しないページでアイコンを押すと、「マイ AI」のサイドパネルが開きます。'],
+    'ko': ['새 이름: <strong>AI → PDF · MD · AI</strong>. 이제 PDF와 Markdown으로 저장하고 채팅을 다른 AI로 넘길 수 있기 때문입니다. Chrome이 읽기를 허용하지 않는 페이지에서 아이콘을 누르면 "내 AI" 사이드 패널이 열립니다.'],
+    'zh_CN': ['新名称：<strong>AI → PDF · MD · AI</strong>，因为它现在可以保存为 PDF 和 Markdown，并把聊天交给另一个 AI。在 Chrome 不允许读取的页面上点击图标，会打开“我的 AI”侧边栏。'],
+    'zh_TW': ['新名稱：<strong>AI → PDF · MD · AI</strong>，因為它現在可以儲存為 PDF 和 Markdown，並把聊天交給另一個 AI。在 Chrome 不允許讀取的頁面上點選圖示，會開啟「我的 AI」側邊欄。'],
+  },
   '2.2.0': {
     'es': ['<strong>Nuevo: pasa el chat a otra IA o a otro modo.</strong> Marca tus IAs en «Mis IAs» (opciones de la extensión) y aparecerán como botones en la vista de impresión: copian el chat y abren esa IA, donde un botón «Pegar aquí el chat» lo pega. No se envía nada solo.'],
     'en': ['<strong>New: send the chat to another AI or mode.</strong> Tick your AIs under “My AIs” (extension options) and they appear as buttons in the print view: they copy the chat and open that AI, where a “Paste chat here” button pastes it. Nothing is sent on its own.'],

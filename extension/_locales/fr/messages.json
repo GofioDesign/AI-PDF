@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "IA → PDF"
+    "message": "IA → PDF · MD · IA"
   },
   "extShortName": {
-    "message": "IA → PDF"
+    "message": "IA → PDF · MD · IA"
   },
   "extDescription": {
     "message": "Imprimez ou enregistrez en PDF vos chats ChatGPT, Claude, Gemini, Copilot et autres IA dans une vue épurée, code coloré."
@@ -95,7 +95,7 @@
     "message": "Épinglez l’extension dans la barre"
   },
   "step1Text": {
-    "message": "Cliquez sur l’icône de la <strong>pièce de puzzle</strong> en haut à droite de Chrome, puis sur l’<strong>épingle</strong> à côté de « IA → PDF ». L’icône restera toujours visible."
+    "message": "Cliquez sur l’icône de la <strong>pièce de puzzle</strong> en haut à droite de Chrome, puis sur l’<strong>épingle</strong> à côté de « IA → PDF · MD · IA ». L’icône restera toujours visible."
   },
   "step2Title": {
     "message": "Ouvrez le chat et cliquez sur l’icône"
@@ -307,11 +307,23 @@
   "permNote": {
     "message": "Quand vous cochez une IA, Chrome demande si l’extension peut « lire et modifier vos données » sur ce site. Cliquez sur « Autoriser » : Chrome met « Refuser » en avant, mais sans l’autorisation le bouton « Coller le chat ici » n’apparaît pas (il reste Ctrl+V). L’extension n’utilise le site que lorsque vous cliquez sur « Envoyer à »."
   },
-  "stepAisIcon": {
-    "message": "Plus pratique ? Cliquez maintenant sur l’icône de l’extension dans la barre : le panneau latéral s’ouvre avec « Mes IA »."
-  },
   "step3Send": {
     "message": "Ou passez-le à une autre IA avec les boutons <strong>Envoyer à</strong>."
+  },
+  "stepAisPanel": {
+    "message": "Cliquez sur le bouton : le panneau latéral s’ouvre avec vos IA. Cochez-les et cliquez sur « Confirmer » pour continuer. Le panneau s’ouvre aussi avec l’icône de l’extension."
+  },
+  "openAisPanel": {
+    "message": "Ouvrir le panneau des IA"
+  },
+  "aisHere": {
+    "message": "Ou choisissez-les ici"
+  },
+  "panelDone": {
+    "message": "Confirmer"
+  },
+  "step2Typing": {
+    "message": "Ouvrez votre chat dans {ai} et cliquez sur l’icône"
   },
   "newsKicker": {
     "message": "Mise à jour vers la version {v}"
@@ -329,7 +341,10 @@
     "message": "Toutes les modifications sur GitHub"
   },
   "newsVersions": {
-    "message": "2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_5": {
+    "message": "Nouveau nom : <strong>IA → PDF · MD · IA</strong>, car elle enregistre en PDF et en Markdown et passe le chat à une autre IA. Cliquer sur l’icône sur une page que Chrome ne laisse pas lire ouvre un panneau latéral avec « Mes IA »."
   },
   "news_2_2_0": {
     "message": "<strong>Nouveau : envoyez le chat à une autre IA ou à un autre mode.</strong> Cochez vos IA dans « Mes IA » (options de l’extension) : elles apparaissent comme boutons dans la vue d’impression, copient le chat et ouvrent cette IA, où un bouton « Coller le chat ici » le colle. Rien n’est envoyé tout seul."

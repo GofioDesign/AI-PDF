@@ -1,8 +1,8 @@
-# Política de privacidad — IA → PDF
+# Política de privacidad — IA → PDF · MD · IA
 
 _Última actualización: 13 de diciembre de 2026_
 
-**IA → PDF** no recoge, almacena en servidores, transmite, vende ni comparte ningún dato personal.
+**IA → PDF · MD · IA** no recoge, almacena en servidores, transmite, vende ni comparte ningún dato personal.
 
 ## Cómo funciona
 
@@ -46,4 +46,4 @@ https://github.com/GofioDesign/AI-PDF/issues
 
 # Privacy policy (English)
 
-**AI → PDF** does not collect, transmit, sell or share any personal data. It only reads the current tab when you click its icon (or press Alt+Shift+P), builds a clean print view locally in a new tab, and keeps that copy only temporarily in Chrome's session memory. It stores locally, and only in your browser, your print-view preferences plus the install date and a usage counter, used solely to occasionally invite you to rate the extension or make a voluntary donation (at most once a year). This data never leaves your browser. No analytics, no third-party services, no remote servers. To include a Claude artifact, it may ask for an optional permission for https://*.claudeusercontent.com/* (only when you click "Include the artifact"); it then reads the open artifact, or asks Claude's own site for the conversation with your session, and sends nothing to Gofio Design or third parties.
+**AI → PDF · MD · AI** does not collect, transmit, sell or share any personal data. It only reads the current tab when you click its icon (or press Alt+Shift+P), builds a clean print view locally in a new tab, and keeps that copy only temporarily in Chrome's session memory. It stores locally, and only in your browser, your print-view preferences plus the install date and a usage counter, used solely to occasionally invite you to rate the extension or make a voluntary donation (at most once a year). This data never leaves your browser. No analytics, no third-party services, no remote servers. To include a Claude artifact, it may ask for an optional permission for https://*.claudeusercontent.com/* (only when you click "Include the artifact"); it then reads the open artifact, or asks Claude's own site for the conversation with your session, and sends nothing to Gofio Design or third parties.

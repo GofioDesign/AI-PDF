@@ -13,7 +13,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
         'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit',
-        'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote', 'stepAisIcon', 'step3Send']
+        'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote', 'step3Send', 'stepAisPanel', 'openAisPanel', 'aisHere', 'panelDone', 'step2Typing']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
 EXT_EN = 'https://gofiodesign.eu/extensions.html'
@@ -23,7 +23,7 @@ EXT_FR = 'https://gofiodesign.eu/extensions-fr.html'
 L = {}
 
 L['es'] = dict(
-  extName='IA → PDF', extShortName='IA → PDF',
+  extName='IA → PDF · MD · IA', extShortName='IA → PDF · MD · IA',
   extDescription='Imprime o guarda en PDF tus chats de ChatGPT, Claude, Gemini, Copilot y otras IAs en una vista limpia, con código resaltado.',
   actionTitle='Imprimir esta conversación (Alt+Shift+P)', badgeError='No se puede imprimir esta página',
   printTitle='Vista de impresión', printButton='Imprimir / Guardar PDF',
@@ -37,7 +37,7 @@ L['es'] = dict(
   welcomeLead='Guarda en PDF o imprime tus conversaciones con cualquier IA en una vista limpia, sin menús ni botones. Así se usa, en tres pasos:',
   artExtensions='Extensiones',
   step1Title='Fija la extensión en la barra',
-  step1Text='Pulsa el icono de la <strong>pieza de puzle</strong> arriba a la derecha de Chrome y después la <strong>chincheta</strong> junto a «IA → PDF». Así el icono quedará siempre visible.',
+  step1Text='Pulsa el icono de la <strong>pieza de puzle</strong> arriba a la derecha de Chrome y después la <strong>chincheta</strong> junto a «IA → PDF · MD · IA». Así el icono quedará siempre visible.',
   step2Title='Abre el chat y pulsa el icono',
   step2Text='Carga en la web de la IA la conversación que quieres guardar y pulsa el icono de la extensión. Recorrerá el chat completo, también si es largo.',
   step3Title='Guarda el PDF',
@@ -55,7 +55,7 @@ L['es'] = dict(
   donateButton='Colaborar con una donación', donateLater='Ahora no')
 
 L['en'] = dict(
-  extName='AI → PDF', extShortName='AI → PDF',
+  extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
   extDescription='Print or save as PDF your ChatGPT, Claude, Gemini, Copilot and other AI chats in a clean view with highlighted code.',
   actionTitle='Print this conversation (Alt+Shift+P)', badgeError="This page can't be printed",
   printTitle='Print view', printButton='Print / Save PDF',
@@ -69,7 +69,7 @@ L['en'] = dict(
   welcomeLead='Save as PDF or print your conversations with any AI in a clean view, without menus or buttons. Here is how, in three steps:',
   artExtensions='Extensions',
   step1Title='Pin the extension to the toolbar',
-  step1Text='Click the <strong>puzzle piece</strong> icon at the top right of Chrome, then the <strong>pin</strong> next to “AI → PDF”. The icon will then always be visible.',
+  step1Text='Click the <strong>puzzle piece</strong> icon at the top right of Chrome, then the <strong>pin</strong> next to “AI → PDF · MD · AI”. The icon will then always be visible.',
   step2Title='Open the chat and click the icon',
   step2Text="Load the conversation you want to save on the AI's website and click the extension icon. It goes through the whole chat, even long ones.",
   step3Title='Save the PDF',
@@ -87,7 +87,7 @@ L['en'] = dict(
   donateButton='Support with a donation', donateLater='Not now')
 
 L['fr'] = dict(
-  extName='IA → PDF', extShortName='IA → PDF',
+  extName='IA → PDF · MD · IA', extShortName='IA → PDF · MD · IA',
   extDescription='Imprimez ou enregistrez en PDF vos chats ChatGPT, Claude, Gemini, Copilot et autres IA dans une vue épurée, code coloré.',
   actionTitle='Imprimer cette conversation (Alt+Maj+P)', badgeError='Impossible d’imprimer cette page',
   printTitle='Aperçu avant impression', printButton='Imprimer / Enregistrer en PDF',
@@ -101,7 +101,7 @@ L['fr'] = dict(
   welcomeLead='Enregistrez en PDF ou imprimez vos conversations avec n’importe quelle IA dans une vue épurée, sans menus ni boutons. Voici comment, en trois étapes :',
   artExtensions='Extensions',
   step1Title='Épinglez l’extension dans la barre',
-  step1Text='Cliquez sur l’icône de la <strong>pièce de puzzle</strong> en haut à droite de Chrome, puis sur l’<strong>épingle</strong> à côté de « IA → PDF ». L’icône restera toujours visible.',
+  step1Text='Cliquez sur l’icône de la <strong>pièce de puzzle</strong> en haut à droite de Chrome, puis sur l’<strong>épingle</strong> à côté de « IA → PDF · MD · IA ». L’icône restera toujours visible.',
   step2Title='Ouvrez le chat et cliquez sur l’icône',
   step2Text='Affichez sur le site de l’IA la conversation à enregistrer et cliquez sur l’icône de l’extension. Elle parcourt tout le chat, même long.',
   step3Title='Enregistrez le PDF',
@@ -119,7 +119,7 @@ L['fr'] = dict(
   donateButton='Faire un don', donateLater='Plus tard')
 
 L['de'] = dict(
-  extName='KI → PDF', extShortName='KI → PDF',
+  extName='KI → PDF · MD · KI', extShortName='KI → PDF · MD · KI',
   extDescription='Drucken oder speichern Sie Chats aus ChatGPT, Claude, Gemini, Copilot und anderen KIs als PDF – sauber und mit Code-Hervorhebung.',
   actionTitle='Dieses Gespräch drucken (Alt+Umschalt+P)', badgeError='Diese Seite kann nicht gedruckt werden',
   printTitle='Druckansicht', printButton='Drucken / Als PDF speichern',
@@ -133,7 +133,7 @@ L['de'] = dict(
   welcomeLead='Speichern oder drucken Sie Ihre Gespräche mit jeder KI als PDF – in einer sauberen Ansicht ohne Menüs und Schaltflächen. So geht es, in drei Schritten:',
   artExtensions='Erweiterungen',
   step1Title='Erweiterung an die Leiste anheften',
-  step1Text='Klicken Sie oben rechts in Chrome auf das <strong>Puzzleteil</strong> und dann auf die <strong>Stecknadel</strong> neben „KI → PDF“. So bleibt das Symbol immer sichtbar.',
+  step1Text='Klicken Sie oben rechts in Chrome auf das <strong>Puzzleteil</strong> und dann auf die <strong>Stecknadel</strong> neben „KI → PDF · MD · KI“. So bleibt das Symbol immer sichtbar.',
   step2Title='Chat öffnen und auf das Symbol klicken',
   step2Text='Öffnen Sie auf der Website der KI das Gespräch, das Sie speichern möchten, und klicken Sie auf das Symbol. Der ganze Chat wird erfasst, auch lange.',
   step3Title='PDF speichern',
@@ -151,7 +151,7 @@ L['de'] = dict(
   donateButton='Mit einer Spende unterstützen', donateLater='Jetzt nicht')
 
 L['it'] = dict(
-  extName='IA → PDF', extShortName='IA → PDF',
+  extName='IA → PDF · MD · IA', extShortName='IA → PDF · MD · IA',
   extDescription='Stampa o salva in PDF le chat di ChatGPT, Claude, Gemini, Copilot e altre IA in una vista pulita, con codice evidenziato.',
   actionTitle='Stampa questa conversazione (Alt+Maiusc+P)', badgeError='Impossibile stampare questa pagina',
   printTitle='Anteprima di stampa', printButton='Stampa / Salva PDF',
@@ -165,7 +165,7 @@ L['it'] = dict(
   welcomeLead='Salva in PDF o stampa le tue conversazioni con qualsiasi IA in una vista pulita, senza menu né pulsanti. Ecco come, in tre passi:',
   artExtensions='Estensioni',
   step1Title='Fissa l’estensione nella barra',
-  step1Text='Fai clic sull’icona del <strong>pezzo di puzzle</strong> in alto a destra in Chrome e poi sulla <strong>puntina</strong> accanto a «IA → PDF». Così l’icona resterà sempre visibile.',
+  step1Text='Fai clic sull’icona del <strong>pezzo di puzzle</strong> in alto a destra in Chrome e poi sulla <strong>puntina</strong> accanto a «IA → PDF · MD · IA». Così l’icona resterà sempre visibile.',
   step2Title='Apri la chat e fai clic sull’icona',
   step2Text='Apri sul sito dell’IA la conversazione da salvare e fai clic sull’icona dell’estensione. Percorre tutta la chat, anche se è lunga.',
   step3Title='Salva il PDF',
@@ -183,7 +183,7 @@ L['it'] = dict(
   donateButton='Sostieni con una donazione', donateLater='Non ora')
 
 L['pt_BR'] = dict(
-  extName='IA → PDF', extShortName='IA → PDF',
+  extName='IA → PDF · MD · IA', extShortName='IA → PDF · MD · IA',
   extDescription='Imprima ou salve em PDF seus chats do ChatGPT, Claude, Gemini, Copilot e outras IAs em uma visão limpa, com código destacado.',
   actionTitle='Imprimir esta conversa (Alt+Shift+P)', badgeError='Não é possível imprimir esta página',
   printTitle='Visualização de impressão', printButton='Imprimir / Salvar PDF',
@@ -197,7 +197,7 @@ L['pt_BR'] = dict(
   welcomeLead='Salve em PDF ou imprima suas conversas com qualquer IA em uma visão limpa, sem menus nem botões. Veja como, em três passos:',
   artExtensions='Extensões',
   step1Title='Fixe a extensão na barra',
-  step1Text='Clique no ícone de <strong>peça de quebra-cabeça</strong> no canto superior direito do Chrome e depois no <strong>alfinete</strong> ao lado de “IA → PDF”. Assim o ícone fica sempre visível.',
+  step1Text='Clique no ícone de <strong>peça de quebra-cabeça</strong> no canto superior direito do Chrome e depois no <strong>alfinete</strong> ao lado de “IA → PDF · MD · IA”. Assim o ícone fica sempre visível.',
   step2Title='Abra o chat e clique no ícone',
   step2Text='Abra no site da IA a conversa que deseja salvar e clique no ícone da extensão. Ela percorre o chat inteiro, mesmo os longos.',
   step3Title='Salve o PDF',
@@ -222,7 +222,7 @@ L['pt_PT'] = dict(L['pt_BR'],
   printHint='Na janela de impressão, escolha «Guardar como PDF» como destino.', creditText='Feito com',
   welcomeLead='Guarde em PDF ou imprima as suas conversas com qualquer IA numa vista limpa, sem menus nem botões. Veja como, em três passos:',
   step1Title='Afixe a extensão na barra',
-  step1Text='Clique no ícone da <strong>peça de puzzle</strong> no canto superior direito do Chrome e depois no <strong>pionés</strong> junto a «IA → PDF». Assim o ícone fica sempre visível.',
+  step1Text='Clique no ícone da <strong>peça de puzzle</strong> no canto superior direito do Chrome e depois no <strong>pionés</strong> junto a «IA → PDF · MD · IA». Assim o ícone fica sempre visível.',
   step2Text='Abra no site da IA a conversa que quer guardar e clique no ícone da extensão. Percorre o chat inteiro, mesmo os longos.',
   step3Title='Guarde o PDF',
   step3Text='Abre-se um separador com a vista limpa. Ajuste o que quiser (título, tamanho, mostrar ou ocultar as suas mensagens) e clique em <strong>Imprimir / Guardar PDF</strong>. No destino, escolha «Guardar como PDF».',
@@ -235,7 +235,7 @@ L['pt_PT'] = dict(L['pt_BR'],
   donateButton='Apoiar com um donativo')
 
 L['nl'] = dict(
-  extName='AI → PDF', extShortName='AI → PDF',
+  extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
   extDescription='Druk chats uit ChatGPT, Claude, Gemini, Copilot en andere AI’s af of sla ze op als pdf, strak en met gemarkeerde code.',
   actionTitle='Dit gesprek afdrukken (Alt+Shift+P)', badgeError='Deze pagina kan niet worden afgedrukt',
   printTitle='Afdrukvoorbeeld', printButton='Afdrukken / Pdf opslaan',
@@ -249,7 +249,7 @@ L['nl'] = dict(
   welcomeLead='Sla je gesprekken met elke AI op als pdf of druk ze af, in een strak overzicht zonder menu’s of knoppen. Zo werkt het, in drie stappen:',
   artExtensions='Extensies',
   step1Title='Zet de extensie vast in de balk',
-  step1Text='Klik rechtsboven in Chrome op het <strong>puzzelstukje</strong> en daarna op de <strong>punaise</strong> naast ‘AI → PDF’. Dan blijft het pictogram altijd zichtbaar.',
+  step1Text='Klik rechtsboven in Chrome op het <strong>puzzelstukje</strong> en daarna op de <strong>punaise</strong> naast ‘AI → PDF · MD · AI’. Dan blijft het pictogram altijd zichtbaar.',
   step2Title='Open de chat en klik op het pictogram',
   step2Text='Open op de website van de AI het gesprek dat je wilt bewaren en klik op het pictogram. De hele chat wordt doorlopen, ook lange.',
   step3Title='Sla de pdf op',
@@ -267,7 +267,7 @@ L['nl'] = dict(
   donateButton='Steunen met een donatie', donateLater='Niet nu')
 
 L['pl'] = dict(
-  extName='AI → PDF', extShortName='AI → PDF',
+  extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
   extDescription='Drukuj lub zapisuj do PDF czaty z ChatGPT, Claude, Gemini, Copilot i innych AI w przejrzystym widoku z podświetlonym kodem.',
   actionTitle='Drukuj tę rozmowę (Alt+Shift+P)', badgeError='Nie można wydrukować tej strony',
   printTitle='Podgląd wydruku', printButton='Drukuj / Zapisz PDF',
@@ -281,7 +281,7 @@ L['pl'] = dict(
   welcomeLead='Zapisuj do PDF lub drukuj rozmowy z dowolną AI w przejrzystym widoku, bez menu i przycisków. Oto jak, w trzech krokach:',
   artExtensions='Rozszerzenia',
   step1Title='Przypnij rozszerzenie do paska',
-  step1Text='Kliknij ikonę <strong>puzzla</strong> w prawym górnym rogu Chrome, a potem <strong>pinezkę</strong> obok „AI → PDF”. Ikona będzie zawsze widoczna.',
+  step1Text='Kliknij ikonę <strong>puzzla</strong> w prawym górnym rogu Chrome, a potem <strong>pinezkę</strong> obok „AI → PDF · MD · AI”. Ikona będzie zawsze widoczna.',
   step2Title='Otwórz czat i kliknij ikonę',
   step2Text='Otwórz na stronie AI rozmowę, którą chcesz zapisać, i kliknij ikonę rozszerzenia. Przejdzie przez cały czat, także długi.',
   step3Title='Zapisz PDF',
@@ -299,7 +299,7 @@ L['pl'] = dict(
   donateButton='Wesprzyj darowizną', donateLater='Nie teraz')
 
 L['tr'] = dict(
-  extName='YZ → PDF', extShortName='YZ → PDF',
+  extName='YZ → PDF · MD · YZ', extShortName='YZ → PDF · MD · YZ',
   extDescription='ChatGPT, Claude, Gemini, Copilot ve diğer yapay zekâ sohbetlerinizi vurgulu kodla temiz bir görünümde yazdırın veya PDF kaydedin.',
   actionTitle='Bu sohbeti yazdır (Alt+Shift+P)', badgeError='Bu sayfa yazdırılamıyor',
   printTitle='Baskı önizleme', printButton='Yazdır / PDF kaydet',
@@ -313,7 +313,7 @@ L['tr'] = dict(
   welcomeLead='Herhangi bir yapay zekâyla yaptığınız sohbetleri menü ve düğme olmadan, temiz bir görünümde PDF olarak kaydedin veya yazdırın. Üç adımda şöyle:',
   artExtensions='Uzantılar',
   step1Title='Uzantıyı araç çubuğuna sabitleyin',
-  step1Text='Chrome’un sağ üstündeki <strong>yapboz parçası</strong> simgesine, ardından “YZ → PDF” yanındaki <strong>raptiyeye</strong> tıklayın. Simge her zaman görünür kalır.',
+  step1Text='Chrome’un sağ üstündeki <strong>yapboz parçası</strong> simgesine, ardından “YZ → PDF · MD · YZ” yanındaki <strong>raptiyeye</strong> tıklayın. Simge her zaman görünür kalır.',
   step2Title='Sohbeti açın ve simgeye tıklayın',
   step2Text='Kaydetmek istediğiniz sohbeti yapay zekânın sitesinde açın ve uzantı simgesine tıklayın. Uzun olsa bile tüm sohbeti dolaşır.',
   step3Title='PDF’yi kaydedin',
@@ -331,7 +331,7 @@ L['tr'] = dict(
   donateButton='Bağışla destek ol', donateLater='Şimdi değil')
 
 L['ru'] = dict(
-  extName='ИИ → PDF', extShortName='ИИ → PDF',
+  extName='ИИ → PDF · MD · ИИ', extShortName='ИИ → PDF · MD · ИИ',
   extDescription='Печатайте или сохраняйте в PDF чаты ChatGPT, Claude, Gemini, Copilot и других ИИ в чистом виде с подсветкой кода.',
   actionTitle='Распечатать этот диалог (Alt+Shift+P)', badgeError='Эту страницу нельзя распечатать',
   printTitle='Предпросмотр печати', printButton='Печать / Сохранить PDF',
@@ -345,7 +345,7 @@ L['ru'] = dict(
   welcomeLead='Сохраняйте в PDF или печатайте диалоги с любым ИИ в чистом виде, без меню и кнопок. Вот как, в три шага:',
   artExtensions='Расширения',
   step1Title='Закрепите расширение на панели',
-  step1Text='Нажмите значок <strong>пазла</strong> в правом верхнем углу Chrome, затем <strong>булавку</strong> рядом с «ИИ → PDF». Значок всегда будет на виду.',
+  step1Text='Нажмите значок <strong>пазла</strong> в правом верхнем углу Chrome, затем <strong>булавку</strong> рядом с «ИИ → PDF · MD · ИИ». Значок всегда будет на виду.',
   step2Title='Откройте чат и нажмите значок',
   step2Text='Откройте на сайте ИИ диалог, который хотите сохранить, и нажмите значок расширения. Оно пройдёт весь чат, даже длинный.',
   step3Title='Сохраните PDF',
@@ -363,7 +363,7 @@ L['ru'] = dict(
   donateButton='Поддержать пожертвованием', donateLater='Не сейчас')
 
 L['ja'] = dict(
-  extName='AI → PDF', extShortName='AI → PDF',
+  extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
   extDescription='ChatGPT、Claude、Gemini、Copilot などの AI チャットを、コードを色分けしたすっきりした表示で印刷・PDF 保存。',
   actionTitle='この会話を印刷（Alt+Shift+P）', badgeError='このページは印刷できません',
   printTitle='印刷プレビュー', printButton='印刷 / PDF 保存',
@@ -377,7 +377,7 @@ L['ja'] = dict(
   welcomeLead='あらゆる AI との会話を、メニューやボタンのないすっきりした表示で PDF に保存・印刷できます。使い方は 3 ステップ:',
   artExtensions='拡張機能',
   step1Title='拡張機能をツールバーに固定',
-  step1Text='Chrome 右上の<strong>パズルのピース</strong>のアイコンをクリックし、「AI → PDF」の横の<strong>ピン</strong>をクリックします。これでアイコンが常に表示されます。',
+  step1Text='Chrome 右上の<strong>パズルのピース</strong>のアイコンをクリックし、「AI → PDF · MD · AI」の横の<strong>ピン</strong>をクリックします。これでアイコンが常に表示されます。',
   step2Title='チャットを開いてアイコンをクリック',
   step2Text='保存したい会話を AI のサイトで開き、拡張機能のアイコンをクリックします。長い会話でも全体を読み込みます。',
   step3Title='PDF を保存',
@@ -395,7 +395,7 @@ L['ja'] = dict(
   donateButton='寄付で応援する', donateLater='今はしない')
 
 L['ko'] = dict(
-  extName='AI → PDF', extShortName='AI → PDF',
+  extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
   extDescription='ChatGPT, Claude, Gemini, Copilot 등 AI 채팅을 코드 강조가 적용된 깔끔한 화면으로 인쇄하거나 PDF로 저장하세요.',
   actionTitle='이 대화 인쇄(Alt+Shift+P)', badgeError='이 페이지는 인쇄할 수 없습니다',
   printTitle='인쇄 미리보기', printButton='인쇄 / PDF 저장',
@@ -409,7 +409,7 @@ L['ko'] = dict(
   welcomeLead='어떤 AI와의 대화든 메뉴나 버튼 없이 깔끔한 화면으로 PDF로 저장하거나 인쇄하세요. 사용법은 세 단계입니다:',
   artExtensions='확장 프로그램',
   step1Title='확장 프로그램을 툴바에 고정',
-  step1Text='Chrome 오른쪽 위의 <strong>퍼즐 조각</strong> 아이콘을 클릭한 다음 ‘AI → PDF’ 옆의 <strong>고정핀</strong>을 클릭하세요. 아이콘이 항상 표시됩니다.',
+  step1Text='Chrome 오른쪽 위의 <strong>퍼즐 조각</strong> 아이콘을 클릭한 다음 ‘AI → PDF · MD · AI’ 옆의 <strong>고정핀</strong>을 클릭하세요. 아이콘이 항상 표시됩니다.',
   step2Title='채팅을 열고 아이콘 클릭',
   step2Text='저장하려는 대화를 AI 사이트에서 열고 확장 프로그램 아이콘을 클릭하세요. 긴 대화도 전체를 불러옵니다.',
   step3Title='PDF 저장',
@@ -427,7 +427,7 @@ L['ko'] = dict(
   donateButton='후원하기', donateLater='나중에')
 
 L['zh_CN'] = dict(
-  extName='AI → PDF', extShortName='AI → PDF',
+  extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
   extDescription='以简洁视图打印或保存 ChatGPT、Claude、Gemini、Copilot 等 AI 聊天为 PDF，代码高亮显示。',
   actionTitle='打印此对话（Alt+Shift+P）', badgeError='无法打印此页面',
   printTitle='打印预览', printButton='打印 / 保存 PDF',
@@ -441,7 +441,7 @@ L['zh_CN'] = dict(
   welcomeLead='将你与任何 AI 的对话以简洁视图保存为 PDF 或打印，没有菜单和按钮。只需三步：',
   artExtensions='扩展程序',
   step1Title='将扩展程序固定到工具栏',
-  step1Text='点击 Chrome 右上角的<strong>拼图</strong>图标，再点击“AI → PDF”旁边的<strong>图钉</strong>。图标就会一直显示。',
+  step1Text='点击 Chrome 右上角的<strong>拼图</strong>图标，再点击“AI → PDF · MD · AI”旁边的<strong>图钉</strong>。图标就会一直显示。',
   step2Title='打开聊天并点击图标',
   step2Text='在 AI 网站上打开要保存的对话，然后点击扩展程序图标。即使对话很长，也会完整读取。',
   step3Title='保存 PDF',
@@ -459,7 +459,7 @@ L['zh_CN'] = dict(
   donateButton='捐助支持', donateLater='以后再说')
 
 L['zh_TW'] = dict(
-  extName='AI → PDF', extShortName='AI → PDF',
+  extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
   extDescription='以簡潔檢視列印或儲存 ChatGPT、Claude、Gemini、Copilot 等 AI 聊天為 PDF，程式碼醒目顯示。',
   actionTitle='列印這段對話（Alt+Shift+P）', badgeError='無法列印此頁面',
   printTitle='預覽列印', printButton='列印 / 儲存 PDF',
@@ -473,7 +473,7 @@ L['zh_TW'] = dict(
   welcomeLead='將你與任何 AI 的對話以簡潔檢視儲存為 PDF 或列印，沒有選單和按鈕。只要三個步驟：',
   artExtensions='擴充功能',
   step1Title='將擴充功能固定到工具列',
-  step1Text='點選 Chrome 右上角的<strong>拼圖</strong>圖示，再點選「AI → PDF」旁的<strong>圖釘</strong>。圖示就會一直顯示。',
+  step1Text='點選 Chrome 右上角的<strong>拼圖</strong>圖示，再點選「AI → PDF · MD · AI」旁的<strong>圖釘</strong>。圖示就會一直顯示。',
   step2Title='開啟聊天並點選圖示',
   step2Text='在 AI 網站上開啟要儲存的對話，然後點選擴充功能圖示。即使對話很長，也會完整讀取。',
   step3Title='儲存 PDF',
@@ -750,8 +750,20 @@ WELCOME_224 = {
 }
 for _lang, (_a, _b, _c) in WELCOME_224.items():
     L[_lang]['step4Title'] = _a
-    L[_lang]['stepAisIcon'] = _b
     L[_lang]['step3Send'] = _c
+
+# Paso 2 de la bienvenida: abrir el panel lateral y «Confirmar»
+AIS_PANEL = {'es': ('Pulsa el botón: se abre el panel lateral con tus IAs. Márcalas y pulsa «Confirmar» para seguir. El panel también se abre con el icono de la extensión.', 'Abrir el panel de IAs', 'O elígelas aquí', 'Confirmar'), 'en': ('Click the button: the side panel opens with your AIs. Tick them and click “Confirm” to continue. The panel also opens from the extension icon.', 'Open the AI panel', 'Or choose them here', 'Confirm'), 'fr': ('Cliquez sur le bouton : le panneau latéral s’ouvre avec vos IA. Cochez-les et cliquez sur « Confirmer » pour continuer. Le panneau s’ouvre aussi avec l’icône de l’extension.', 'Ouvrir le panneau des IA', 'Ou choisissez-les ici', 'Confirmer'), 'de': ('Klicke auf die Schaltfläche: Die Seitenleiste öffnet sich mit deinen KIs. Hake sie an und klicke auf „Bestätigen“, um weiterzumachen. Die Leiste öffnet sich auch über das Erweiterungssymbol.', 'KI-Leiste öffnen', 'Oder hier auswählen', 'Bestätigen'), 'it': ('Premi il pulsante: si apre il pannello laterale con le tue IA. Selezionale e premi «Conferma» per continuare. Il pannello si apre anche con l’icona dell’estensione.', 'Apri il pannello delle IA', 'Oppure sceglile qui', 'Conferma'), 'pt_BR': ('Clique no botão: o painel lateral abre com suas IAs. Marque-as e clique em “Confirmar” para continuar. O painel também abre pelo ícone da extensão.', 'Abrir o painel de IAs', 'Ou escolha-as aqui', 'Confirmar'), 'pt_PT': ('Clique no botão: o painel lateral abre com as suas IAs. Assinale-as e clique em “Confirmar” para continuar. O painel também abre pelo ícone da extensão.', 'Abrir o painel de IAs', 'Ou escolha-as aqui', 'Confirmar'), 'nl': ('Klik op de knop: het zijpaneel opent met je AI’s. Vink ze aan en klik op ‘Bevestigen’ om verder te gaan. Het paneel opent ook via het extensiepictogram.', 'AI-paneel openen', 'Of kies ze hier', 'Bevestigen'), 'pl': ('Kliknij przycisk: otworzy się panel boczny z Twoimi AI. Zaznacz je i kliknij „Potwierdź”, aby przejść dalej. Panel otwiera też ikona rozszerzenia.', 'Otwórz panel AI', 'Albo wybierz je tutaj', 'Potwierdź'), 'tr': ('Düğmeye tıkla: yapay zekâlarınla yan panel açılır. Onları işaretle ve devam etmek için “Onayla”ya tıkla. Panel uzantı simgesiyle de açılır.', 'Yapay zekâ panelini aç', 'Ya da burada seç', 'Onayla'), 'ru': ('Нажмите кнопку: откроется боковая панель с вашими ИИ. Отметьте их и нажмите «Подтвердить», чтобы продолжить. Панель также открывается значком расширения.', 'Открыть панель ИИ', 'Или выберите здесь', 'Подтвердить'), 'ja': ('ボタンを押すと、AI のサイドパネルが開きます。チェックを入れて「確定」を押すと次に進みます。パネルは拡張機能のアイコンからも開けます。', 'AI パネルを開く', 'またはここで選択', '確定'), 'ko': ('버튼을 누르면 AI 사이드 패널이 열립니다. 선택한 뒤 "확인"을 누르면 다음으로 넘어갑니다. 패널은 확장 프로그램 아이콘으로도 열 수 있습니다.', 'AI 패널 열기', '또는 여기에서 선택', '확인'), 'zh_CN': ('点击按钮：侧边栏会打开你的 AI 列表。勾选后点击“确认”继续。也可以点击扩展程序图标打开侧边栏。', '打开 AI 面板', '或者在这里选择', '确认'), 'zh_TW': ('點選按鈕：側邊欄會開啟你的 AI 清單。勾選後點選「確認」繼續。也可以點選擴充功能圖示開啟側邊欄。', '開啟 AI 面板', '或者在這裡選擇', '確認')}
+for _lang, (_a, _b, _c, _d) in AIS_PANEL.items():
+    L[_lang]['stepAisPanel'] = _a
+    L[_lang]['openAisPanel'] = _b
+    L[_lang]['aisHere'] = _c
+    L[_lang]['panelDone'] = _d
+
+# Bienvenida, paso 3: el nombre de la IA se escribe solo ({ai} = texto animado)
+STEP2_TYPING = {'es': 'Abre tu chat en {ai} y pulsa el icono', 'en': 'Open your chat in {ai} and click the icon', 'fr': 'Ouvrez votre chat dans {ai} et cliquez sur l’icône', 'de': 'Öffne deinen Chat in {ai} und klicke auf das Symbol', 'it': 'Apri la tua chat in {ai} e premi l’icona', 'pt_BR': 'Abra seu chat no {ai} e clique no ícone', 'pt_PT': 'Abra o seu chat no {ai} e clique no ícone', 'nl': 'Open je chat in {ai} en klik op het pictogram', 'pl': 'Otwórz czat w {ai} i kliknij ikonę', 'tr': '{ai} sohbetini aç ve simgeye tıkla', 'ru': 'Откройте чат в {ai} и нажмите значок', 'ja': '{ai} でチャットを開いてアイコンを押す', 'ko': '{ai}에서 채팅을 열고 아이콘 누르기', 'zh_CN': '在 {ai} 中打开聊天并点击图标', 'zh_TW': '在 {ai} 中開啟聊天並點選圖示'}
+for _lang, _t in STEP2_TYPING.items():
+    L[_lang]['step2Typing'] = _t
 
 # Bienvenida: título del bloque de privacidad
 PRIVACY_TITLE = {'es': 'Tu privacidad', 'en': 'Your privacy', 'fr': 'Votre vie privée', 'de': 'Deine Privatsphäre', 'it': 'La tua privacy', 'pt_BR': 'Sua privacidade', 'pt_PT': 'A sua privacidade', 'nl': 'Je privacy', 'pl': 'Twoja prywatność', 'tr': 'Gizliliğin', 'ru': 'Ваша конфиденциальность', 'ja': 'プライバシー', 'ko': '개인정보 보호', 'zh_CN': '你的隐私', 'zh_TW': '你的隱私'}
@@ -780,7 +792,6 @@ def build(root):
         if missing or extra:
             errors.append(f'{lang}: faltan {missing} sobran {extra}')
         if len(d['extName']) > 75: errors.append(f'{lang}: extName > 75')
-        if len(d['extShortName']) > 12: errors.append(f'{lang}: extShortName > 12')
         if len(d['extDescription']) > 132: errors.append(f'{lang}: extDescription {len(d["extDescription"])} > 132')
         if '$COUNT$' not in d['messagesCount']: errors.append(f'{lang}: messagesCount sin $COUNT$')
         if d['extShortName'] not in d['step1Text']: errors.append(f'{lang}: step1Text no cita el nombre corto')

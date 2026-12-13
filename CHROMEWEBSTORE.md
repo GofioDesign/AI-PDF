@@ -1,4 +1,4 @@
-# Chrome Web Store — IA → PDF
+# Chrome Web Store — IA → PDF · MD · IA
 
 > Última actualización: 2026-12-07 · Versión 2.1.2
 > Elemento existente: `debjfadjodahfmiabgdclllhgoggaiap` (antes «ChatGPT → Vista limpia + impresión», v1.5.1)
@@ -14,9 +14,9 @@
 
 ## 1. Store listing
 
-**Nombre** (sale del manifest, traducido a 15 idiomas: «IA → PDF», «AI → PDF», «KI → PDF», «YZ → PDF», «ИИ → PDF»)
+**Nombre** (sale del manifest, traducido a 15 idiomas: «IA → PDF · MD · IA», «AI → PDF · MD · AI», «KI → PDF · MD · KI», «YZ → PDF · MD · YZ», «ИИ → PDF · MD · ИИ»)
 ```
-IA → PDF
+IA → PDF · MD · IA
 ```
 
 **Descripción breve** (sale del manifest)
@@ -160,6 +160,7 @@ https://github.com/GofioDesign/AI-PDF/blob/main/PRIVACY.md
 
 | Versión | Fecha | Cambios | Estado |
 |---|---|---|---|
+| 2.2.5 | 2026-12-13 | **Nuevo nombre «IA → PDF · MD · IA»** (15 idiomas; sin `short_name`). Bienvenida, paso 2: botón «Abrir el panel de IAs» que abre «Mis IAs» en el panel lateral; su «Confirmar» pasa a la pantalla siguiente (lista en la página como respaldo). Nota de novedades. | Pendiente de enviar |
 | 2.2.4 | 2026-12-13 | Bienvenida reordenada: 1 fijar, 2 configurar «Mis IAs» (también desde el icono, que abre el panel lateral), 3 abrir el chat, 4 guardar en PDF o .md o pasarlo a otra IA (ilustración con las tres opciones). «Mis IAs» avisa de que Chrome pedirá permiso y de que hay que pulsar «Permitir». | Pendiente de enviar |
 | 2.2.3 | 2026-12-13 | Bienvenida: señal animada hacia la pieza de puzle mientras la extensión no está fijada y «¡Hecho!» al fijarla; privacidad en un bloque bien visible. Al pulsar el icono donde Chrome no deja leer (sus páginas, extensiones, la tienda) se abre un panel lateral que lo explica y deja elegir «Mis IAs». «⚙ Mis IAs» se despliega dentro de la vista de impresión. Novedades de la 2.2.0: se eligen «Mis IAs» ahí mismo. Permiso nuevo `sidePanel` (sin aviso al usuario). | Pendiente de enviar |
 | 2.2.2 | 2026-12-13 | Bienvenida en pantallas: un paso por pantalla con Atrás / Siguiente (y flechas del teclado) y, al finalizar, «¡Todo listo!» con la donación en grande; trucos, lo próximo e historial, plegables debajo. Sin permisos nuevos. | Pendiente de enviar |
