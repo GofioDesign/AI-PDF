@@ -4,7 +4,7 @@ Eerst werkte ze alleen met ChatGPT; sinds versie 2.0 werkt ze met de belangrijks
 
 WERKT MET
 • De belangrijkste AI-assistenten, zoals ChatGPT, Claude of Gemini.
-• Volledige lijst met ondersteunde sites: https://github.com/GofioDesign/AI-PDF#funciona-con
+• Volledige lijst met ondersteunde sites: https://github.com/GofioDesign/IA-PDF.MD.IA#funciona-con
 • Elke andere website: drukt de hoofdinhoud van de pagina af.
 • Geselecteerde tekst: selecteer een deel en alleen dat wordt afgedrukt.
 
@@ -43,7 +43,7 @@ PRIVACY
 De extensie leest het tabblad alleen als je op het pictogram klikt. Alles wordt in je browser verwerkt: je gesprekken worden naar geen enkele server gestuurd, zonder statistieken of diensten van derden. Ze bewaart in je browser alleen je voorkeuren en een gebruiksteller, om je af en toe te vragen haar te beoordelen of te doneren (altijd vrijwillig).
 
 OPEN SOURCE
-https://github.com/GofioDesign/AI-PDF
+https://github.com/GofioDesign/IA-PDF.MD.IA
 Ziet een AI-site er niet meer goed uit (ze veranderen vaak)? Meld het op de issues-pagina en we lossen het op.
 
 Gemaakt door Gofio Design. Onafhankelijk project, niet verbonden aan de genoemde diensten.

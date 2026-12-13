@@ -3,7 +3,7 @@
 > Última actualización: 2026-12-07 · Versión 2.1.2
 > Elemento existente: `debjfadjodahfmiabgdclllhgoggaiap` (antes «ChatGPT → Vista limpia + impresión», v1.5.1)
 
-**Cómo subirla:** en la consola de desarrollador abre el elemento existente → **Package → Upload new package** → el zip del [último release](https://github.com/GofioDesign/AI-PDF/releases/latest) (o `dist/ai-pdf-<versión>.zip` de `./build.sh`). No crees un elemento nuevo, para conservar usuarios, valoraciones e ID.
+**Cómo subirla:** en la consola de desarrollador abre el elemento existente → **Package → Upload new package** → el zip del [último release](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) (o `dist/ai-pdf-<versión>.zip` de `./build.sh`). No crees un elemento nuevo, para conservar usuarios, valoraciones e ID.
 
 **Al subir la 2.1.x, en la consola:**
 - *Store listing → Description*: volver a pegar cada idioma (`store/descripciones/<idioma>.txt` o `store/descripciones.html`); desde la 2.1.0 llevan una viñeta sobre los artefactos de Claude.
@@ -71,7 +71,7 @@ PRIVACIDAD
 La extensión solo lee la pestaña cuando tú pulsas el icono. Todo se procesa en tu navegador: no envía tus conversaciones a ningún servidor, no usa analítica ni servicios de terceros. Solo guarda en tu navegador tus preferencias y un contador de usos para invitarte, de vez en cuando, a valorarla o a donar (siempre voluntario).
 
 CÓDIGO ABIERTO
-https://github.com/GofioDesign/AI-PDF
+https://github.com/GofioDesign/IA-PDF.MD.IA
 
 Si alguna IA deja de verse bien (cambian su web a menudo), avísanos en la página de issues y lo arreglamos.
 
@@ -94,7 +94,7 @@ How to use: open the chat, click the extension icon (or Alt+Shift+P), then "Prin
 
 Privacy: it only reads the tab when you click the icon. Everything is processed in your browser; nothing is sent anywhere.
 
-Open source: https://github.com/GofioDesign/AI-PDF
+Open source: https://github.com/GofioDesign/IA-PDF.MD.IA
 Independent project, not affiliated with OpenAI, Anthropic, Google, Microsoft or the other services mentioned.
 ```
 
@@ -106,8 +106,8 @@ Independent project, not affiliated with OpenAI, Anthropic, Google, Microsoft or
 - Capturas 1280×800 → `store/screenshot-3.png` (primera), `store/screenshot-1.png`, `store/screenshot-2.png`
 - Mosaico pequeño 440×280 → `store/promo-tile-440x280.png`
 
-**Homepage URL:** https://github.com/GofioDesign/AI-PDF
-**Support URL:** https://github.com/GofioDesign/AI-PDF/issues
+**Homepage URL:** https://github.com/GofioDesign/IA-PDF.MD.IA
+**Support URL:** https://github.com/GofioDesign/IA-PDF.MD.IA/issues
 
 ---
 
@@ -151,7 +151,7 @@ Optional permissions for the AI chat sites (chatgpt.com, claude.ai, gemini.googl
 
 **Privacy policy URL**
 ```
-https://github.com/GofioDesign/AI-PDF/blob/main/PRIVACY.md
+https://github.com/GofioDesign/IA-PDF.MD.IA/blob/main/PRIVACY.md
 ```
 
 ---
