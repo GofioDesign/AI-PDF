@@ -304,6 +304,9 @@
   "privacyTitle": {
     "message": "Deine Privatsphäre"
   },
+  "permNote": {
+    "message": "Wenn du eine KI anhakst, fragt Chrome, ob die Erweiterung „deine Daten auf dieser Website lesen und ändern“ darf. Klicke auf „Zulassen“: Chrome hebt „Ablehnen“ hervor, aber ohne die Berechtigung erscheint die Schaltfläche „Chat hier einfügen“ nicht (es bleibt Strg+V). Die Erweiterung nutzt die Website nur, wenn du auf „Senden an“ klickst."
+  },
   "newsKicker": {
     "message": "Auf Version {v} aktualisiert"
   },

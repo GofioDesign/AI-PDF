@@ -304,6 +304,9 @@
   "privacyTitle": {
     "message": "Tu privacidad"
   },
+  "permNote": {
+    "message": "Al marcar una IA, Chrome te preguntará si la extensión puede «leer y modificar tus datos» en esa web. Pulsa «Permitir»: Chrome deja resaltado «Denegar», pero sin el permiso no aparece el botón «Pegar aquí el chat» (solo queda el Ctrl+V). La extensión solo usa la web cuando pulsas un botón «Pasar a»."
+  },
   "newsKicker": {
     "message": "Actualizada a la versión {v}"
   },

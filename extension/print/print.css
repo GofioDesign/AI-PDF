@@ -256,3 +256,7 @@ dialog.donate p { margin: 0 0 20px; color: var(--muted); line-height: 1.55; }
   .body a[href^="http"]::after { content: ""; }
   .doc-head h1:focus { box-shadow: none; }
 }
+
+.ai-perm { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff8e1; border: 1px solid #f2d27a; color: #5c4400; font-size: 13px; line-height: 1.45; }
+.ai-perm.flash { border-color: #e0a800; box-shadow: 0 0 0 3px rgba(224, 168, 0, .35); }
+body.dark .ai-perm { background: #3a3110; border-color: #7a6420; color: #f3e3b0; }

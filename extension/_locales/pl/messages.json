@@ -304,6 +304,9 @@
   "privacyTitle": {
     "message": "Twoja prywatność"
   },
+  "permNote": {
+    "message": "Gdy zaznaczysz AI, Chrome zapyta, czy rozszerzenie może „odczytywać i zmieniać Twoje dane” na tej stronie. Kliknij „Zezwól”: Chrome wyróżnia „Odmów”, ale bez uprawnienia nie pojawi się przycisk „Wklej tu czat” (zostaje Ctrl+V). Rozszerzenie używa strony tylko po kliknięciu „Wyślij do”."
+  },
   "newsKicker": {
     "message": "Zaktualizowano do wersji {v}"
   },

@@ -304,6 +304,9 @@
   "privacyTitle": {
     "message": "Votre vie privée"
   },
+  "permNote": {
+    "message": "Quand vous cochez une IA, Chrome demande si l’extension peut « lire et modifier vos données » sur ce site. Cliquez sur « Autoriser » : Chrome met « Refuser » en avant, mais sans l’autorisation le bouton « Coller le chat ici » n’apparaît pas (il reste Ctrl+V). L’extension n’utilise le site que lorsque vous cliquez sur « Envoyer à »."
+  },
   "newsKicker": {
     "message": "Mise à jour vers la version {v}"
   },

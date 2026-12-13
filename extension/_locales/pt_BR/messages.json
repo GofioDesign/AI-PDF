@@ -304,6 +304,9 @@
   "privacyTitle": {
     "message": "Sua privacidade"
   },
+  "permNote": {
+    "message": "Ao marcar uma IA, o Chrome vai perguntar se a extensão pode “ler e alterar seus dados” nesse site. Clique em “Permitir”: o Chrome deixa “Negar” em destaque, mas sem a permissão o botão “Colar o chat aqui” não aparece (fica só o Ctrl+V). A extensão só usa o site quando você clica em “Enviar para”."
+  },
   "newsKicker": {
     "message": "Atualizada para a versão {v}"
   },

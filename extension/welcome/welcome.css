@@ -212,3 +212,6 @@ body[data-step="done"] .wiz-nav { justify-content: flex-start; }
 .privacy .shield svg { width: 24px; height: 24px; fill: #188038; }
 .privacy h3 { margin: 0 0 2px; font-size: 16px; color: #0d652d; }
 .privacy p { margin: 0; font-size: 15px; color: #1e4620; }
+
+.ai-perm { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff8e1; border: 1px solid #f2d27a; color: #5c4400; font-size: 13px; line-height: 1.45; }
+.ai-perm.flash { border-color: #e0a800; box-shadow: 0 0 0 3px rgba(224, 168, 0, .35); }

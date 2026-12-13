@@ -304,6 +304,9 @@
   "privacyTitle": {
     "message": "Je privacy"
   },
+  "permNote": {
+    "message": "Als je een AI aanvinkt, vraagt Chrome of de extensie ‘je gegevens op die site mag lezen en wijzigen’. Klik op ‘Toestaan’: Chrome markeert ‘Weigeren’, maar zonder toestemming verschijnt de knop ‘Chat hier plakken’ niet (alleen Ctrl+V blijft). De extensie gebruikt de site alleen als je op ‘Sturen naar’ klikt."
+  },
   "newsKicker": {
     "message": "Bijgewerkt naar versie {v}"
   },

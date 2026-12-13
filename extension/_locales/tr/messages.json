@@ -304,6 +304,9 @@
   "privacyTitle": {
     "message": "Gizliliğin"
   },
+  "permNote": {
+    "message": "Bir yapay zekâyı işaretlediğinde Chrome, uzantının o sitede “verilerini okuyup değiştirebilmesine” izin verip vermediğini sorar. “İzin ver”e tıkla: Chrome “Reddet”i öne çıkarır, ama izin olmadan “Sohbeti buraya yapıştır” düğmesi görünmez (yalnızca Ctrl+V kalır). Uzantı siteyi yalnızca “Şuraya gönder” düğmesine bastığında kullanır."
+  },
   "newsKicker": {
     "message": "{v} sürümüne güncellendi"
   },

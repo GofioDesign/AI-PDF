@@ -304,6 +304,9 @@
   "privacyTitle": {
     "message": "Your privacy"
   },
+  "permNote": {
+    "message": "When you tick an AI, Chrome will ask whether the extension can “read and change your data” on that site. Click “Allow”: Chrome highlights “Deny”, but without the permission the “Paste chat here” button won’t appear (only Ctrl+V is left). The extension only uses the site when you click a “Send to” button."
+  },
   "newsKicker": {
     "message": "Updated to version {v}"
   },

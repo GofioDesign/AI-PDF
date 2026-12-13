@@ -23,11 +23,15 @@ async function renderAiMenu(box) {
   box.replaceChildren();
   box.classList.add('ai-menu');
   const lists = { ai: el('div', 'ai-grid'), mode: el('div', 'ai-grid') };
+  // Chrome deja resaltado «Denegar» en su diálogo: avisamos antes de que salga
+  const note = el('p', 'ai-perm', tr('permNote'));
   for (const tg of AI_TARGETS) {
     lists[tg.mode ? 'mode' : 'ai'].appendChild(check(tg.name, o.aiTargets.includes(tg.id), async (cb) => {
       if (cb.checked) {
         // Si se rechaza el permiso sigue valiendo: queda el Ctrl+V
+        note.classList.add('flash');
         try { await chrome.permissions.request({ origins: tg.origins }); } catch (err) { console.warn(err); }
+        note.classList.remove('flash');
         o.aiTargets = [...new Set([...o.aiTargets, tg.id])];
       } else {
         o.aiTargets = o.aiTargets.filter((x) => x !== tg.id);
@@ -38,7 +42,7 @@ async function renderAiMenu(box) {
       await save();
     }));
   }
-  box.append(lists.ai, el('p', 'ai-group', tr('otherMode')), lists.mode, el('hr'));
+  box.append(note, lists.ai, el('p', 'ai-group', tr('otherMode')), lists.mode, el('hr'));
   for (const [key, label] of [['reuseTab', 'reuseTab'], ['handoff', 'addHandoff']]) {
     box.appendChild(check(tr(label), o[key], async (cb) => { o[key] = cb.checked; await save(); }));
   }
