@@ -171,5 +171,20 @@
   },
   "supportProject": {
     "message": "프로젝트 후원"
+  },
+  "mdDownload": {
+    "message": ".md 다운로드"
+  },
+  "mdCopy": {
+    "message": "Markdown 복사"
+  },
+  "mdCopied": {
+    "message": "복사됨"
+  },
+  "mdImage": {
+    "message": "[이미지]"
+  },
+  "mdDesign": {
+    "message": "[디자인]"
   }
 }

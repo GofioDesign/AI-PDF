@@ -18,6 +18,7 @@ extension/
                     Si no encuentra mensajes: insignia «!» roja 4 s. Bienvenida al instalar o al actualizar desde 1.x.
   extract.js        se inyecta en la página; su valor final (una promesa) es lo que recibe el service worker
   print/            vista de impresión: print.html|css|js (saneado propio del HTML, opciones, avisos)
+                    y markdown.js: toMarkdown(main#doc, opts) → .md de lo que se ve (botones «Descargar .md» y «Copiar Markdown»)
   lib/              highlight.js (+ licencia) y su tema github
   welcome/          bienvenida: cómo fijar el icono y usarlo
   _locales/         15 idiomas, GENERADOS por tools/locales.py
@@ -53,6 +54,7 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 - Opciones (guardadas en `storage`): mostrar mis mensajes, quién habla, compacto, tema oscuro en pantalla, tamaño de letra y **crédito al pie «Generado con IA → PDF · gofiodesign.eu», activado por defecto**.
 - Título editable con un clic.
+- **Markdown** (2.1.3): `toMarkdown` es una función pura sobre la vista ya saneada; respeta mis mensajes, quién habla, título editado y crédito. Código con ``` y lenguaje, tablas GFM, fórmulas `$…$`/`$$…$$` (del TeX de KaTeX), imágenes `https` como `![]()`, las demás como «[imagen]». El hilo «pasar un chat a otra IA» la reutilizará para el traspaso (usa «Copiar»).
 - Enlace «Más extensiones · Apoya el proyecto» a la página de extensiones de gofiodesign.eu en el idioma del usuario (`moreUrl`; donaciones en paypal.me/gofiodesign).
 - Avisos (`maybeAsk`, todo en `chrome.storage.local`):
   - Valoración **cada 5 usos**; un uso = abrir la vista de impresión.

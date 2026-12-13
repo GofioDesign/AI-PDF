@@ -75,6 +75,9 @@ function applyOpts(o) {
   document.body.classList.add(`font-${o.font}`);
 }
 
+// Estado actual de las opciones (también para la exportación a Markdown)
+let currentOpts = { ...OPTS };
+
 async function initOpts() {
   let o = { ...OPTS };
   try { o = { ...OPTS, ...(await chrome.storage.local.get(OPTS)) }; } catch {}
@@ -94,6 +97,7 @@ async function initOpts() {
     try { await chrome.storage.local.set({ font: font.value }); } catch {}
   });
   applyOpts(o);
+  currentOpts = o;
 
   // El PDF siempre sale en claro
   let wasDark = false;
@@ -290,6 +294,46 @@ async function maybeAsk() {
   await chrome.storage.local.set(update);
 }
 
+// ---------------------------------------------------------------------------
+// Markdown: descargar y copiar (lo mismo que se ve, con las opciones actuales)
+// ---------------------------------------------------------------------------
+function markdown() {
+  const { prompts, labels, credit } = currentOpts;
+  return toMarkdown(document.getElementById('doc'), {
+    prompts: prompts || document.getElementById('optPrompts').closest('label').hidden,
+    labels, credit, image: t('mdImage'), design: t('mdDesign')
+  });
+}
+
+function fileName() {
+  const title = document.getElementById('docTitle').textContent.trim() || 'chat';
+  return `${title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) || 'chat'}.md`;
+}
+
+function initMarkdown() {
+  document.getElementById('mdDownload').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([markdown()], { type: 'text/markdown;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  });
+  const copy = document.getElementById('mdCopy');
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(markdown());
+      copy.textContent = t('mdCopied');
+      copy.classList.add('done');
+      setTimeout(() => { copy.textContent = t('mdCopy'); copy.classList.remove('done'); }, 2000);
+    } catch (err) {
+      console.warn(err);
+    }
+  });
+}
+
 function notFound() {
   document.getElementById('docTitle').textContent = '—';
   const p = document.createElement('p');
@@ -308,6 +352,7 @@ function notFound() {
   cl.href = t('moreUrl');
   await initOpts();
   document.getElementById('printBtn').addEventListener('click', () => window.print());
+  initMarkdown();
 
   const id = new URLSearchParams(location.search).get('id');
   try {

@@ -171,5 +171,20 @@
   },
   "supportProject": {
     "message": "Sostieni il progetto"
+  },
+  "mdDownload": {
+    "message": "Scarica .md"
+  },
+  "mdCopy": {
+    "message": "Copia Markdown"
+  },
+  "mdCopied": {
+    "message": "Copiato"
+  },
+  "mdImage": {
+    "message": "[immagine]"
+  },
+  "mdDesign": {
+    "message": "[design]"
   }
 }

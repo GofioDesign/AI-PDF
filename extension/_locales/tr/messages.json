@@ -171,5 +171,20 @@
   },
   "supportProject": {
     "message": "Projeye destek olun"
+  },
+  "mdDownload": {
+    "message": ".md indir"
+  },
+  "mdCopy": {
+    "message": "Markdown kopyala"
+  },
+  "mdCopied": {
+    "message": "Kopyalandı"
+  },
+  "mdImage": {
+    "message": "[görsel]"
+  },
+  "mdDesign": {
+    "message": "[tasarım]"
   }
 }

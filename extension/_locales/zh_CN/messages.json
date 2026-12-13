@@ -171,5 +171,20 @@
   },
   "supportProject": {
     "message": "支持本项目"
+  },
+  "mdDownload": {
+    "message": "下载 .md"
+  },
+  "mdCopy": {
+    "message": "复制 Markdown"
+  },
+  "mdCopied": {
+    "message": "已复制"
+  },
+  "mdImage": {
+    "message": "[图片]"
+  },
+  "mdDesign": {
+    "message": "[设计]"
   }
 }

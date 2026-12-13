@@ -11,7 +11,8 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'step3Title', 'step3Text', 'tipsTitle', 'tipShortcut', 'tipSelection', 'tipOther', 'welcomePrivacy',
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
-        'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject']
+        'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
+        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
 EXT_EN = 'https://gofiodesign.eu/extensions.html'
@@ -508,6 +509,28 @@ ARTIFACT = {
 }
 for _lang, (_ask, _btn) in ARTIFACT.items():
     L[_lang].update(artifactAsk=_ask, artifactButton=_btn)
+
+# Exportación a Markdown: descargar, copiar, aviso de copiado y las notas que
+# sustituyen a imágenes y diseños que no viajan en el texto
+MARKDOWN = {
+  'es': ('Descargar .md', 'Copiar Markdown', 'Copiado', '[imagen]', '[diseño]'),
+  'en': ('Download .md', 'Copy Markdown', 'Copied', '[image]', '[design]'),
+  'fr': ('Télécharger .md', 'Copier en Markdown', 'Copié', '[image]', '[maquette]'),
+  'de': ('.md herunterladen', 'Markdown kopieren', 'Kopiert', '[Bild]', '[Design]'),
+  'it': ('Scarica .md', 'Copia Markdown', 'Copiato', '[immagine]', '[design]'),
+  'pt_BR': ('Baixar .md', 'Copiar Markdown', 'Copiado', '[imagem]', '[design]'),
+  'pt_PT': ('Transferir .md', 'Copiar Markdown', 'Copiado', '[imagem]', '[design]'),
+  'nl': ('.md downloaden', 'Markdown kopiëren', 'Gekopieerd', '[afbeelding]', '[ontwerp]'),
+  'pl': ('Pobierz .md', 'Kopiuj Markdown', 'Skopiowano', '[obraz]', '[projekt]'),
+  'tr': ('.md indir', 'Markdown kopyala', 'Kopyalandı', '[görsel]', '[tasarım]'),
+  'ru': ('Скачать .md', 'Копировать Markdown', 'Скопировано', '[изображение]', '[макет]'),
+  'ja': ('.md をダウンロード', 'Markdown をコピー', 'コピーしました', '[画像]', '[デザイン]'),
+  'ko': ('.md 다운로드', 'Markdown 복사', '복사됨', '[이미지]', '[디자인]'),
+  'zh_CN': ('下载 .md', '复制 Markdown', '已复制', '[图片]', '[设计]'),
+  'zh_TW': ('下載 .md', '複製 Markdown', '已複製', '[圖片]', '[設計]'),
+}
+for _lang, _t in MARKDOWN.items():
+    L[_lang].update(zip(['mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign'], _t))
 
 # Vista de impresión: «Más extensiones» en la línea de ayuda y «Apoya el
 # proyecto» bajo el botón de imprimir (las dos mitades de moreLink)

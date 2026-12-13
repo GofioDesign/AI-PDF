@@ -171,5 +171,20 @@
   },
   "supportProject": {
     "message": "プロジェクトを応援"
+  },
+  "mdDownload": {
+    "message": ".md をダウンロード"
+  },
+  "mdCopy": {
+    "message": "Markdown をコピー"
+  },
+  "mdCopied": {
+    "message": "コピーしました"
+  },
+  "mdImage": {
+    "message": "[画像]"
+  },
+  "mdDesign": {
+    "message": "[デザイン]"
   }
 }
