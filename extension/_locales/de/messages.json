@@ -206,7 +206,10 @@
     "message": "Alle Änderungen auf GitHub"
   },
   "newsVersions": {
-    "message": "2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_0": {
+    "message": "<strong>Neu: Chat an eine andere KI oder einen anderen Modus übergeben.</strong> Wählen Sie Ihre KIs unter „Meine KIs“ (Optionen der Erweiterung); sie erscheinen als Schaltflächen in der Druckansicht, kopieren den Chat und öffnen die KI, wo „Chat hier einfügen“ ihn einfügt. Es wird nichts von selbst gesendet."
   },
   "news_2_1_3": {
     "message": "<strong>Neu: Export als Markdown.</strong> Laden Sie eine .md-Datei herunter oder kopieren Sie sie – mit denselben Optionen wie beim PDF.\nChatGPT: lädt das ganze Gespräch von Anfang an, auch in den Modi Work und Codex, und Code behält Formatierung und Sprache.\nLinks im PDF sind jetzt unterstrichen und farbig."

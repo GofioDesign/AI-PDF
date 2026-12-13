@@ -47,6 +47,23 @@ PAGE = {
 # Notas por versión, de la más nueva a la más antigua. Cada elemento de la
 # lista es un punto; puede llevar <strong>.
 NOTES = {
+  '2.2.0': {
+    'es': ['<strong>Nuevo: pasa el chat a otra IA o a otro modo.</strong> Marca tus IAs en «Mis IAs» (opciones de la extensión) y aparecerán como botones en la vista de impresión: copian el chat y abren esa IA, donde un botón «Pegar aquí el chat» lo pega. No se envía nada solo.'],
+    'en': ['<strong>New: send the chat to another AI or mode.</strong> Tick your AIs under “My AIs” (extension options) and they appear as buttons in the print view: they copy the chat and open that AI, where a “Paste chat here” button pastes it. Nothing is sent on its own.'],
+    'fr': ['<strong>Nouveau : envoyez le chat à une autre IA ou à un autre mode.</strong> Cochez vos IA dans « Mes IA » (options de l’extension) : elles apparaissent comme boutons dans la vue d’impression, copient le chat et ouvrent cette IA, où un bouton « Coller le chat ici » le colle. Rien n’est envoyé tout seul.'],
+    'de': ['<strong>Neu: Chat an eine andere KI oder einen anderen Modus übergeben.</strong> Wählen Sie Ihre KIs unter „Meine KIs“ (Optionen der Erweiterung); sie erscheinen als Schaltflächen in der Druckansicht, kopieren den Chat und öffnen die KI, wo „Chat hier einfügen“ ihn einfügt. Es wird nichts von selbst gesendet.'],
+    'it': ['<strong>Novità: passa la chat a un’altra IA o modalità.</strong> Spunta le tue IA in «Le mie IA» (opzioni dell’estensione) e appariranno come pulsanti nella vista di stampa: copiano la chat e aprono quell’IA, dove il pulsante «Incolla qui la chat» la incolla. Non viene inviato nulla da solo.'],
+    'pt_BR': ['<strong>Novo: envie o chat para outra IA ou outro modo.</strong> Marque suas IAs em “Minhas IAs” (opções da extensão) e elas aparecem como botões na visualização de impressão: copiam o chat e abrem essa IA, onde o botão “Colar o chat aqui” o cola. Nada é enviado sozinho.'],
+    'pt_PT': ['<strong>Novo: envie o chat para outra IA ou outro modo.</strong> Assinale as suas IAs em «As minhas IAs» (opções da extensão) e aparecem como botões na vista de impressão: copiam o chat e abrem essa IA, onde o botão «Colar o chat aqui» o cola. Nada é enviado sozinho.'],
+    'nl': ['<strong>Nieuw: stuur de chat naar een andere AI of modus.</strong> Vink je AI’s aan bij ‘Mijn AI’s’ (opties van de extensie); ze verschijnen als knoppen in de afdrukweergave, kopiëren de chat en openen die AI, waar de knop ‘Chat hier plakken’ hem plakt. Er wordt niets vanzelf verzonden.'],
+    'pl': ['<strong>Nowość: przekaż czat innej AI lub do innego trybu.</strong> Zaznacz swoje AI w „Moje AI” (opcje rozszerzenia), a pojawią się jako przyciski w widoku wydruku: kopiują czat i otwierają tę AI, gdzie przycisk „Wklej tutaj czat” go wkleja. Nic nie jest wysyłane samo.'],
+    'tr': ['<strong>Yeni: sohbeti başka bir yapay zekâya veya moda aktarın.</strong> “Yapay zekâlarım” (uzantı seçenekleri) bölümünde kullandıklarınızı işaretleyin; yazdırma görünümünde düğme olarak çıkar, sohbeti kopyalar ve o yapay zekâyı açar, orada “Sohbeti buraya yapıştır” düğmesi yapıştırır. Hiçbir şey kendiliğinden gönderilmez.'],
+    'ru': ['<strong>Новое: передайте чат другому ИИ или в другой режим.</strong> Отметьте свои ИИ в разделе «Мои ИИ» (настройки расширения) — они появятся кнопками в режиме печати: копируют чат и открывают этот ИИ, где кнопка «Вставить чат сюда» вставляет его. Ничего не отправляется само.'],
+    'ja': ['<strong>新機能：チャットを別の AI や別のモードに渡せます。</strong>「マイ AI」（拡張機能のオプション）で使う AI を選ぶと、印刷ビューにボタンとして表示されます。チャットをコピーしてその AI を開き、「ここにチャットを貼り付け」ボタンで貼り付けます。自動で送信されることはありません。'],
+    'ko': ['<strong>새 기능: 채팅을 다른 AI나 다른 모드로 넘기기.</strong> “내 AI”(확장 프로그램 옵션)에서 사용하는 AI를 선택하면 인쇄 보기에 버튼으로 표시됩니다. 채팅을 복사해 해당 AI를 열고, “여기에 채팅 붙여넣기” 버튼으로 붙여넣습니다. 자동으로 전송되지 않습니다.'],
+    'zh_CN': ['<strong>新功能：把聊天转给另一个 AI 或另一种模式。</strong>在“我的 AI”（扩展程序选项）中勾选你使用的 AI，它们会以按钮形式出现在打印视图中：复制聊天并打开该 AI，再用“在此粘贴聊天”按钮粘贴。不会自动发送任何内容。'],
+    'zh_TW': ['<strong>新功能：把聊天轉給另一個 AI 或另一種模式。</strong>在「我的 AI」（擴充功能選項）中勾選你使用的 AI，它們會以按鈕形式出現在列印檢視中：複製聊天並開啟該 AI，再用「在此貼上聊天」按鈕貼上。不會自動傳送任何內容。'],
+  },
   '2.1.3': {
     'es': ['<strong>Nuevo: exporta a Markdown.</strong> Descarga un archivo .md o cópialo, con las mismas opciones que el PDF.',
            'ChatGPT: carga la conversación entera desde el principio, también en los modos Work y Codex, y el código sale con su formato y lenguaje.',

@@ -206,7 +206,10 @@
     "message": "Tutte le modifiche su GitHub"
   },
   "newsVersions": {
-    "message": "2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_0": {
+    "message": "<strong>Novità: passa la chat a un’altra IA o modalità.</strong> Spunta le tue IA in «Le mie IA» (opzioni dell’estensione) e appariranno come pulsanti nella vista di stampa: copiano la chat e aprono quell’IA, dove il pulsante «Incolla qui la chat» la incolla. Non viene inviato nulla da solo."
   },
   "news_2_1_3": {
     "message": "<strong>Novità: esportazione in Markdown.</strong> Scarica un file .md o copialo, con le stesse opzioni del PDF.\nChatGPT: carica tutta la conversazione dall’inizio, anche nelle modalità Work e Codex, e il codice mantiene formattazione e linguaggio.\nI link nel PDF ora sono sottolineati e colorati."
