@@ -255,5 +255,26 @@
   },
   "roadmapIdeas": {
     "message": "有想法嗎？在 GitHub 上告訴我們"
+  },
+  "historyTitle": {
+    "message": "版本歷史"
+  },
+  "history220": {
+    "message": "以 .md 檔案把聊天交給另一個 AI 或其他模式（Codex、Claude Code）；在選項中選擇你的 AI。"
+  },
+  "history213": {
+    "message": "匯出為 Markdown。ChatGPT 在 Work 和 Codex 模式下也能完整匯出。"
+  },
+  "history212": {
+    "message": "Perplexity 不再重複回答。"
+  },
+  "history211": {
+    "message": "支援 Copilot 新網站和長對話。"
+  },
+  "history210": {
+    "message": "包含 Claude 的成品。"
+  },
+  "history200": {
+    "message": "適用於任何 AI 和任何網站，支援 15 種語言。"
   }
 }

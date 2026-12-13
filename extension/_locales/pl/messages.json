@@ -255,5 +255,26 @@
   },
   "roadmapIdeas": {
     "message": "Masz pomysł? Napisz do nas na GitHubie"
+  },
+  "historyTitle": {
+    "message": "Historia wersji"
+  },
+  "history220": {
+    "message": "Przekazywanie czatu innej AI lub w inny tryb (Codex, Claude Code) jako plik .md; wybór AI w opcjach."
+  },
+  "history213": {
+    "message": "Eksport do Markdown. ChatGPT w całości, także w trybach Work i Codex."
+  },
+  "history212": {
+    "message": "Perplexity bez powtórzonych odpowiedzi."
+  },
+  "history211": {
+    "message": "Copilot na nowej stronie, także przy długich czatach."
+  },
+  "history210": {
+    "message": "Artefakty Claude w wydruku."
+  },
+  "history200": {
+    "message": "Działa z każdą AI i każdą stroną, w 15 językach."
   }
 }

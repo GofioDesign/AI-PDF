@@ -255,5 +255,26 @@
   },
   "roadmapIdeas": {
     "message": "アイデアがあれば GitHub で教えてください"
+  },
+  "historyTitle": {
+    "message": "バージョン履歴"
+  },
+  "history220": {
+    "message": "チャットを .md ファイルとして別の AI や別のモード（Codex、Claude Code）に渡せるように。AI はオプションで選択。"
+  },
+  "history213": {
+    "message": "Markdown へのエクスポート。ChatGPT は Work・Codex モードでも全体を取得。"
+  },
+  "history212": {
+    "message": "Perplexity で回答が重複しないように。"
+  },
+  "history211": {
+    "message": "Copilot の新しいサイトと長いチャットに対応。"
+  },
+  "history210": {
+    "message": "Claude のアーティファクトを含めるように。"
+  },
+  "history200": {
+    "message": "あらゆる AI とウェブサイトに対応、15 言語。"
   }
 }

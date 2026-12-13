@@ -255,5 +255,26 @@
   },
   "roadmapIdeas": {
     "message": "Bir fikrin mi var? GitHub’da bize yaz"
+  },
+  "historyTitle": {
+    "message": "Sürüm geçmişi"
+  },
+  "history220": {
+    "message": "Sohbeti .md dosyası olarak başka bir yapay zekâya veya moda (Codex, Claude Code) aktar; yapay zekâlarını seçeneklerden seç."
+  },
+  "history213": {
+    "message": "Markdown’a aktarma. ChatGPT, Work ve Codex modlarında da eksiksiz."
+  },
+  "history212": {
+    "message": "Perplexity, tekrarlanan yanıtlar olmadan."
+  },
+  "history211": {
+    "message": "Copilot yeni sitesinde, uzun sohbetlerde de."
+  },
+  "history210": {
+    "message": "Claude yapıtlarını da içerir."
+  },
+  "history200": {
+    "message": "Her yapay zekâ ve her sitede, 15 dilde çalışır."
   }
 }

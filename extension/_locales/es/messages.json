@@ -255,5 +255,26 @@
   },
   "roadmapIdeas": {
     "message": "¿Tienes una idea? Cuéntanosla en GitHub"
+  },
+  "historyTitle": {
+    "message": "Historial de versiones"
+  },
+  "history220": {
+    "message": "Pasa el chat a otra IA o a otro modo (Codex, Claude Code) como archivo .md; elige tus IAs en las opciones."
+  },
+  "history213": {
+    "message": "Exporta a Markdown. ChatGPT, completo también en los modos Work y Codex."
+  },
+  "history212": {
+    "message": "Perplexity, sin respuestas repetidas."
+  },
+  "history211": {
+    "message": "Copilot en su nueva web, también con chats largos."
+  },
+  "history210": {
+    "message": "Incluye los artefactos de Claude."
+  },
+  "history200": {
+    "message": "Vale para cualquier IA y cualquier web, en 15 idiomas."
   }
 }

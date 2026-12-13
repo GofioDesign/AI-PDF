@@ -255,5 +255,26 @@
   },
   "roadmapIdeas": {
     "message": "Een idee? Vertel het ons op GitHub"
+  },
+  "historyTitle": {
+    "message": "Versiegeschiedenis"
+  },
+  "history220": {
+    "message": "Geef de chat als .md-bestand door aan een andere AI of modus (Codex, Claude Code); kies je AI’s in de opties."
+  },
+  "history213": {
+    "message": "Exporteren naar Markdown. ChatGPT volledig, ook in de modi Work en Codex."
+  },
+  "history212": {
+    "message": "Perplexity zonder dubbele antwoorden."
+  },
+  "history211": {
+    "message": "Copilot op de nieuwe website, ook met lange chats."
+  },
+  "history210": {
+    "message": "Neemt de artefacten van Claude mee."
+  },
+  "history200": {
+    "message": "Werkt met elke AI en elke website, in 15 talen."
   }
 }

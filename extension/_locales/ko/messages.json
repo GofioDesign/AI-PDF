@@ -255,5 +255,26 @@
   },
   "roadmapIdeas": {
     "message": "아이디어가 있나요? GitHub에서 알려 주세요"
+  },
+  "historyTitle": {
+    "message": "버전 기록"
+  },
+  "history220": {
+    "message": "채팅을 .md 파일로 다른 AI나 다른 모드(Codex, Claude Code)에 넘기기. AI는 옵션에서 선택."
+  },
+  "history213": {
+    "message": "Markdown 내보내기. ChatGPT는 Work·Codex 모드에서도 전체 대화."
+  },
+  "history212": {
+    "message": "Perplexity 답변 중복 해결."
+  },
+  "history211": {
+    "message": "Copilot 새 사이트와 긴 채팅 지원."
+  },
+  "history210": {
+    "message": "Claude 아티팩트 포함."
+  },
+  "history200": {
+    "message": "모든 AI와 웹사이트 지원, 15개 언어."
   }
 }
