@@ -103,8 +103,13 @@ Independent project, not affiliated with OpenAI, Anthropic, Google, Microsoft or
 
 **Imágenes**
 - Icono 128×128 → `extension/icons/icon-128.png`
-- Capturas 1280×800 → `store/screenshot-3.png` (primera), `store/screenshot-1.png`, `store/screenshot-2.png`
-- Mosaico pequeño 440×280 → `store/promo-tile-440x280.png`
+- Imagen promocional pequeña 440×280 (universal) → `store/chrome/promo-440x280.png` (copia en `store/promo-tile-440x280.png`)
+- Marquesina 1400×560 (opcional, universal) → `store/chrome/marquesina-1400x560.png`
+- Capturas 1280×800, PNG de 24 bits sin alfa (2.2.5, hechas por el usuario el 13-12-2026; ver `store/chrome/LEEME.md`):
+  - interfaz real: `store/chrome/interfaz/es/` y `store/chrome/interfaz/en/` (01 vista, 02 Mis IAs, 03 oscuro, 04 destino, 05 pegar)
+  - ilustraciones localizadas, una carpeta por idioma: `store/chrome/capturas/<idioma>/01-05.png`
+  - sin texto: `store/chrome/ilustraciones/universal/`
+- Las capturas antiguas (`store/screenshot-*.png`) son de la 2.0–2.1.
 
 **Homepage URL:** https://github.com/GofioDesign/IA-PDF.MD.IA
 **Support URL:** https://github.com/GofioDesign/IA-PDF.MD.IA/issues

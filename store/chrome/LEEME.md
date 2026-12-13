@@ -1,0 +1,15 @@
+# Imágenes de la Chrome Web Store (2.2.5, «IA → PDF · MD · IA»)
+
+Todas en PNG de 24 bits sin canal alfa, como pide la tienda. Las hizo el usuario el 13-12-2026.
+
+| Archivo / carpeta | Tamaño | Uso |
+|---|---|---|
+| `promo-440x280.png` | 440×280 | Imagen promocional pequeña (obligatoria). Sin texto: vale para los 15 idiomas. |
+| `marquesina-1400x560.png` | 1400×560 | Tarjeta de marquesina (opcional). Universal. |
+| `interfaz/es/`, `interfaz/en/` | 1280×800 | Capturas de la interfaz real con chats de ejemplo: 01 vista de impresión, 02 «Mis IAs», 03 tema oscuro con código, 04 elegir destino, 05 «Pegar aquí el chat». |
+| `capturas/<idioma>/01-05.png` | 1280×800 | Ilustraciones con titular localizado en los 15 idiomas (01 traspaso, 02 PDF, 03 Markdown, 04 selección, 05 artefactos de Claude). |
+| `ilustraciones/universal/` | 1280×800 | Las mismas ilustraciones sin texto. |
+| `ilustraciones/es/` | 1280×800 | Versión anterior de las ilustraciones en español. |
+| `fuentes/` | — | Capturas de partida (p. ej. el chat del modo oscuro). |
+
+La tienda admite hasta 5 capturas por idioma. Las del idioma predeterminado (español) se usan en los idiomas que no tengan las suyas.
