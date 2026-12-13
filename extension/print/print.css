@@ -281,3 +281,8 @@ dialog.donate p { margin: 0 0 20px; color: var(--muted); line-height: 1.55; }
 .ai-perm { margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff8e1; border: 1px solid #f2d27a; color: #5c4400; font-size: 13px; line-height: 1.45; }
 .ai-perm.flash { border-color: #e0a800; box-shadow: 0 0 0 3px rgba(224, 168, 0, .35); }
 body.dark .ai-perm { background: #3a3110; border-color: #7a6420; color: #f3e3b0; }
+
+/* Etiqueta «beta» (2.2.8): lo que aún está en pruebas */
+.beta { display: inline-block; vertical-align: middle; margin-left: 2px; padding: 0 6px; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 16px; letter-spacing: .03em; text-transform: uppercase; color: #8a4b00; background: #ffe3b3; cursor: help; }
+.dark .beta { color: #ffd28a; background: #5a3a10; }
+@media print { .beta { display: none; } }

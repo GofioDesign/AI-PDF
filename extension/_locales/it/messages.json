@@ -6,7 +6,7 @@
     "message": "IA → PDF · MD · IA"
   },
   "extDescription": {
-    "message": "Stampa o salva in PDF le chat di ChatGPT, Claude, Gemini, Copilot e altre IA in una vista pulita, con codice evidenziato."
+    "message": "Salva le chat di ChatGPT, Claude o Gemini in PDF o Markdown, con codice e immagini, o passale a un’altra IA per continuare."
   },
   "actionTitle": {
     "message": "Stampa questa conversazione (Alt+Maiusc+P)"
@@ -216,6 +216,12 @@
   },
   "pickNone": {
     "message": "Nessuno"
+  },
+  "beta": {
+    "message": "beta"
+  },
+  "betaHint": {
+    "message": "In prova: potrebbe non funzionare su alcuni siti. Se qualcosa non va, faccelo sapere."
   },
   "sendTo": {
     "message": "Invia a:"

@@ -6,7 +6,7 @@
     "message": "KI → PDF · MD · KI"
   },
   "extDescription": {
-    "message": "Drucken oder speichern Sie Chats aus ChatGPT, Claude, Gemini, Copilot und anderen KIs als PDF – sauber und mit Code-Hervorhebung."
+    "message": "Chats aus ChatGPT, Claude oder Gemini als PDF oder Markdown speichern, mit Code und Bildern, oder an eine andere KI weitergeben."
   },
   "actionTitle": {
     "message": "Dieses Gespräch drucken (Alt+Umschalt+P)"
@@ -216,6 +216,12 @@
   },
   "pickNone": {
     "message": "Keine"
+  },
+  "beta": {
+    "message": "Beta"
+  },
+  "betaHint": {
+    "message": "In der Testphase: funktioniert evtl. nicht auf allen Websites. Sag uns Bescheid, wenn etwas nicht klappt."
   },
   "sendTo": {
     "message": "Senden an:"

@@ -6,7 +6,7 @@
     "message": "AI → PDF · MD · AI"
   },
   "extDescription": {
-    "message": "ChatGPT、Claude、Gemini、Copilot などの AI チャットを、コードを色分けしたすっきりした表示で印刷・PDF 保存。"
+    "message": "ChatGPT、Claude、Gemini のチャットを、コードや画像ごと PDF・Markdown に保存。別の AI に渡して続きも。"
   },
   "actionTitle": {
     "message": "この会話を印刷（Alt+Shift+P）"
@@ -216,6 +216,12 @@
   },
   "pickNone": {
     "message": "なし"
+  },
+  "beta": {
+    "message": "ベータ"
+  },
+  "betaHint": {
+    "message": "テスト中: 一部のサイトでは動作しない場合があります。うまくいかないときはお知らせください。"
   },
   "sendTo": {
     "message": "送信先："

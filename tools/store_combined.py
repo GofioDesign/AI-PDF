@@ -2,7 +2,7 @@
 #   python3 tools/store_combined.py  -> store/descripcion-combinada.txt
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from store_descriptions import D, REPO
+from store_descriptions import D, REPO, INTRO
 
 SHORT = [
  ('🇫🇷 Français', "Enregistrez en PDF ou imprimez vos conversations avec n’importe quelle IA ou n’importe quel site, dans une vue épurée sans menus ni boutons. Code coloré (Prism, Highlight.js…), tableaux, images et formules ; conversations complètes, même longues. Réglages : titre, masquer vos messages, mode compact, taille du texte, mention en pied de page facultative. Tout est traité dans votre navigateur ; rien n’est envoyé à un serveur."),
@@ -19,6 +19,9 @@ SHORT = [
  ('🇨🇳 简体中文', "以简洁视图（无菜单和按钮）将任何 AI 或网站上的对话保存为 PDF 或打印。支持代码语法高亮（Prism、Highlight.js 等）、表格、图片和公式，长对话也能完整保存。可设置标题、隐藏自己的消息、紧凑模式、字号以及可选的页脚署名。所有处理均在浏览器中完成，不会发送到任何服务器。"),
  ('🇹🇼 繁體中文', "以簡潔檢視（無選單和按鈕）將任何 AI 或網站上的對話儲存為 PDF 或列印。支援程式碼語法醒目顯示（Prism、Highlight.js 等）、表格、圖片和公式，長對話也能完整保存。可設定標題、隱藏自己的訊息、緊湊模式、字級以及可選的頁尾署名。所有處理均在瀏覽器中完成，不會傳送到任何伺服器。"),
 ]
+
+CODES = ['fr', 'de', 'it', 'pt_BR', 'pt_PT', 'nl', 'pl', 'tr', 'ru', 'ja', 'ko', 'zh_CN', 'zh_TW']
+SHORT = [(t, p + ' ' + INTRO[c]) for (t, p), c in zip(SHORT, CODES)]
 
 text = '🇪🇸 Español\n\n' + D['es'] + '\n\n————————————————————\n\n🇬🇧 English\n\n' + D['en'] + '\n\n————————————————————\n\n' + \
        '\n\n'.join(f'{t}\n{p}' for t, p in SHORT) + f'\n\n{REPO}'

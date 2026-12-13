@@ -1,6 +1,6 @@
 Guarda en PDF o imprime tus conversaciones con cualquier IA en una vista limpia y fácil de leer: sin menús, botones ni barras laterales.
 
-Antes funcionaba solo con ChatGPT; desde la versión 2.0 funciona con las principales IAs y con cualquier página web.
+También en Markdown, en un .zip con sus imágenes, o pásalo a otra IA para seguir la conversación allí.
 
 FUNCIONA CON
 • Los principales asistentes de IA, como ChatGPT, Claude o Gemini.
@@ -15,6 +15,14 @@ QUÉ OBTIENES
 • Conversaciones completas, también las largas que la web carga a trozos.
 • Los artefactos de Claude que tengas abiertos: documentos, páginas y diseños.
 • Un PDF siempre claro y legible, aunque uses el tema oscuro.
+
+MÁS QUE UN PDF
+• Markdown: descarga el .md o cópialo, con las mismas opciones que el PDF.
+• Un .zip con el .md, las imágenes, los diseños y los artefactos de Claude en archivos aparte (en pruebas).
+• Pasa el chat a otra IA: elige tus IAs en «Mis IAs», pulsa la que quieras y pega el chat con el botón «Pegar aquí el chat». Nunca se envía nada sin ti (en pruebas).
+• Otras ramas del chat: las versiones que salen al editar un mensaje o regenerar una respuesta (en pruebas).
+• Proyectos de Claude Code: el chat del proyecto y sus hilos, y eliges cuáles incluir: todos, ninguno o uno a uno (en pruebas).
+Ver capturas: https://github.com/GofioDesign/IA-PDF.MD.IA/tree/main/store/chrome/vista/es
 
 AJUSTES ANTES DE IMPRIMIR
 • Edita el título del documento.
@@ -40,7 +48,7 @@ CASOS DE USO
 • Compartir un PDF limpio con clientes o compañeros.
 
 PRIVACIDAD
-La extensión solo lee la pestaña cuando tú pulsas el icono. Todo se procesa en tu navegador: no envía tus conversaciones a ningún servidor, no usa analítica ni servicios de terceros. Solo guarda en tu navegador tus preferencias y un contador de usos para invitarte, de vez en cuando, a valorarla o a donar (siempre voluntario).
+La extensión solo lee la pestaña cuando tú pulsas el icono. Todo se procesa en tu navegador: no envía tus conversaciones a ningún servidor, no usa analítica ni servicios de terceros. Solo guarda en tu navegador tus preferencias y un contador de usos para invitarte, de vez en cuando, a valorarla o a donar (siempre voluntario). Cuando pasas un chat a otra IA, solo va a la web que tú eliges y no se envía hasta que tú lo envías.
 
 CÓDIGO ABIERTO
 https://github.com/GofioDesign/IA-PDF.MD.IA

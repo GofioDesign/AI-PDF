@@ -1,6 +1,6 @@
 Sla je gesprekken met elke AI op als pdf of druk ze af, in een strak en goed leesbaar overzicht: zonder menu’s, knoppen of zijbalken.
 
-Eerst werkte ze alleen met ChatGPT; sinds versie 2.0 werkt ze met de belangrijkste AI’s en met elke webpagina.
+Ook als Markdown, als .zip met de afbeeldingen, of geef het door aan een andere AI om daar verder te praten.
 
 WERKT MET
 • De belangrijkste AI-assistenten, zoals ChatGPT, Claude of Gemini.
@@ -15,6 +15,14 @@ WAT JE KRIJGT
 • Volledige gesprekken, ook lange die de site in stukken laadt.
 • Geopende artefacten van Claude: documenten, pagina’s en ontwerpen.
 • Een pdf die altijd helder en leesbaar is, ook als je het donkere thema gebruikt.
+
+MEER DAN EEN PDF
+• Markdown: download de .md of kopieer hem, met dezelfde opties als de pdf.
+• Een .zip met de .md, de afbeeldingen, de ontwerpen en de artefacten van Claude als losse bestanden (in de testfase).
+• Geef de chat door aan een andere AI: kies je AI’s bij ‘Mijn AI’s’, klik op de gewenste en plak de chat met de knop ‘Chat hier plakken’. Er wordt nooit iets verstuurd zonder jou (in de testfase).
+• Andere vertakkingen van de chat: de versies die ontstaan als je een bericht bewerkt of een antwoord opnieuw laat maken (in de testfase).
+• Claude Code-projecten: de projectchat en zijn threads, en jij kiest welke erin komen: alle, geen of één voor één (in de testfase).
+Schermafbeeldingen bekijken: https://github.com/GofioDesign/IA-PDF.MD.IA/tree/main/store/chrome/vista/nl
 
 INSTELLINGEN VOOR HET AFDRUKKEN
 • Bewerk de titel van het document.
@@ -40,7 +48,7 @@ TOEPASSINGEN
 • Een strakke pdf delen met klanten of collega’s.
 
 PRIVACY
-De extensie leest het tabblad alleen als je op het pictogram klikt. Alles wordt in je browser verwerkt: je gesprekken worden naar geen enkele server gestuurd, zonder statistieken of diensten van derden. Ze bewaart in je browser alleen je voorkeuren en een gebruiksteller, om je af en toe te vragen haar te beoordelen of te doneren (altijd vrijwillig).
+De extensie leest het tabblad alleen als je op het pictogram klikt. Alles wordt in je browser verwerkt: je gesprekken worden naar geen enkele server gestuurd, zonder statistieken of diensten van derden. Ze bewaart in je browser alleen je voorkeuren en een gebruiksteller, om je af en toe te vragen haar te beoordelen of te doneren (altijd vrijwillig). Geef je een chat door aan een andere AI, dan gaat hij alleen naar de site die jij kiest en wordt hij pas verstuurd als jij hem verstuurt.
 
 OPEN SOURCE
 https://github.com/GofioDesign/IA-PDF.MD.IA

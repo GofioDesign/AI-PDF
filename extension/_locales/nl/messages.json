@@ -6,7 +6,7 @@
     "message": "AI → PDF · MD · AI"
   },
   "extDescription": {
-    "message": "Druk chats uit ChatGPT, Claude, Gemini, Copilot en andere AI’s af of sla ze op als pdf, strak en met gemarkeerde code."
+    "message": "Sla chats uit ChatGPT, Claude of Gemini op als pdf of Markdown, met code en afbeeldingen, of geef ze door aan een andere AI."
   },
   "actionTitle": {
     "message": "Dit gesprek afdrukken (Alt+Shift+P)"
@@ -216,6 +216,12 @@
   },
   "pickNone": {
     "message": "Geen"
+  },
+  "beta": {
+    "message": "bèta"
+  },
+  "betaHint": {
+    "message": "In de testfase: werkt mogelijk niet op elke site. Laat het ons weten als er iets misgaat."
   },
   "sendTo": {
     "message": "Sturen naar:"

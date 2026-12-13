@@ -6,7 +6,7 @@
     "message": "AI → PDF · MD · AI"
   },
   "extDescription": {
-    "message": "Print or save as PDF your ChatGPT, Claude, Gemini, Copilot and other AI chats in a clean view with highlighted code."
+    "message": "Save your ChatGPT, Claude or Gemini chats as PDF or Markdown, with code and images, or pass them to another AI to carry on."
   },
   "actionTitle": {
     "message": "Print this conversation (Alt+Shift+P)"
@@ -216,6 +216,12 @@
   },
   "pickNone": {
     "message": "None"
+  },
+  "beta": {
+    "message": "beta"
+  },
+  "betaHint": {
+    "message": "In testing: it may not work on some sites. If something goes wrong, let us know."
   },
   "sendTo": {
     "message": "Send to:"

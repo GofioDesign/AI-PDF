@@ -1,7 +1,9 @@
 # Descripciones largas de la ficha de la Chrome Web Store, una por idioma.
 # Misma estructura y mismas funciones en todos para evitar «Misleading metadata».
 #   python3 tools/store_descriptions.py   -> store/descripciones.html y store/descripciones/<idioma>.txt
-import os, html
+import os, sys, html
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'screens'))
+from pages import C as SHOTS, SHOTS_URL
 
 SITES = '• ChatGPT\n• Claude\n• Gemini\n• Microsoft Copilot\n• Perplexity\n• DeepSeek\n• Grok\n• Le Chat (Mistral)'
 REPO = 'https://github.com/GofioDesign/IA-PDF.MD.IA'
@@ -795,6 +797,143 @@ for _k in D:
     _s = D[_k].split('\n\n')
     _l = _s[3].split('\n')
     _s[3] = '\n'.join(_l[:-1] + [ARTIFACTS[_k], _l[-1]])
+    D[_k] = '\n\n'.join(_s)
+
+# 2.2.8: segundo párrafo (en vez de «Antes funcionaba solo con ChatGPT…»), bloque con lo que va más allá del PDF
+# y una frase más en la privacidad. Lo que aún está en pruebas lleva «(en pruebas)» en cada idioma.
+INTRO = {
+ 'es': 'También en Markdown, en un .zip con sus imágenes, o pásalo a otra IA para seguir la conversación allí.',
+ 'en': 'Also as Markdown, as a .zip with its images, or pass it to another AI to carry on the conversation there.',
+ 'fr': 'Aussi en Markdown, en .zip avec ses images, ou transmettez-la à une autre IA pour y poursuivre la conversation.',
+ 'de': 'Auch als Markdown, als .zip mit den Bildern – oder geben Sie es an eine andere KI weiter, um das Gespräch dort fortzusetzen.',
+ 'it': 'Anche in Markdown, in un .zip con le immagini, o passala a un’altra IA per continuare lì la conversazione.',
+ 'pt_BR': 'Também em Markdown, em um .zip com as imagens, ou passe para outra IA e continue a conversa por lá.',
+ 'pt_PT': 'Também em Markdown, num .zip com as imagens, ou passe-a para outra IA e continue lá a conversa.',
+ 'nl': 'Ook als Markdown, als .zip met de afbeeldingen, of geef het door aan een andere AI om daar verder te praten.',
+ 'pl': 'Także w Markdown, w pliku .zip z obrazami albo przekaż ją innej AI, by tam kontynuować rozmowę.',
+ 'tr': 'Ayrıca Markdown olarak, görselleriyle birlikte .zip içinde ya da sohbete orada devam etmek için başka bir yapay zekâya aktararak.',
+ 'ru': 'А также в Markdown, в .zip с изображениями, или передайте диалог другому ИИ, чтобы продолжить его там.',
+ 'ja': 'Markdown や画像入りの .zip でも保存でき、別の AI に渡して会話を続けることもできます。',
+ 'ko': 'Markdown이나 이미지가 담긴 .zip으로도 저장하고, 다른 AI로 넘겨 대화를 이어 갈 수도 있습니다.',
+ 'zh_CN': '也可导出为 Markdown、带图片的 .zip，或交给另一个 AI 继续对话。',
+ 'zh_TW': '也可匯出為 Markdown、含圖片的 .zip，或交給另一個 AI 繼續對話。',
+}
+MORE = {
+ 'es': """MÁS QUE UN PDF
+• Markdown: descarga el .md o cópialo, con las mismas opciones que el PDF.
+• Un .zip con el .md, las imágenes, los diseños y los artefactos de Claude en archivos aparte (en pruebas).
+• Pasa el chat a otra IA: elige tus IAs en «Mis IAs», pulsa la que quieras y pega el chat con el botón «Pegar aquí el chat». Nunca se envía nada sin ti (en pruebas).
+• Otras ramas del chat: las versiones que salen al editar un mensaje o regenerar una respuesta (en pruebas).
+• Proyectos de Claude Code: el chat del proyecto y sus hilos, y eliges cuáles incluir: todos, ninguno o uno a uno (en pruebas).""",
+ 'en': """MORE THAN A PDF
+• Markdown: download the .md or copy it, with the same options as the PDF.
+• A .zip with the .md, the images, the designs and Claude artifacts as separate files (in testing).
+• Pass the chat to another AI: pick your AIs in "My AIs", click the one you want and paste the chat with the "Paste chat here" button. Nothing is ever sent without you (in testing).
+• Other branches of the chat: the versions created when you edit a message or regenerate an answer (in testing).
+• Claude Code projects: the project chat and its threads, and you choose which to include: all, none or one by one (in testing).""",
+ 'fr': """BIEN PLUS QU’UN PDF
+• Markdown : téléchargez le .md ou copiez-le, avec les mêmes options que le PDF.
+• Un .zip avec le .md, les images, les designs et les artefacts de Claude dans des fichiers séparés (en test).
+• Transmettez le chat à une autre IA : choisissez vos IA dans « Mes IA », cliquez sur celle que vous voulez et collez le chat avec le bouton « Coller le chat ici ». Rien n’est jamais envoyé sans vous (en test).
+• Autres branches du chat : les versions créées quand vous modifiez un message ou régénérez une réponse (en test).
+• Projets Claude Code : le chat du projet et ses fils, en choisissant lesquels inclure : tous, aucun ou un par un (en test).""",
+ 'de': """MEHR ALS EIN PDF
+• Markdown: Laden Sie die .md herunter oder kopieren Sie sie, mit denselben Optionen wie beim PDF.
+• Eine .zip mit der .md, den Bildern, den Designs und den Artefakten von Claude als eigene Dateien (in der Testphase).
+• Geben Sie den Chat an eine andere KI weiter: Wählen Sie Ihre KIs unter „Meine KIs“, klicken Sie auf die gewünschte und fügen Sie den Chat mit der Schaltfläche „Chat hier einfügen“ ein. Ohne Sie wird nie etwas gesendet (in der Testphase).
+• Weitere Zweige des Chats: die Versionen, die beim Bearbeiten einer Nachricht oder beim Neugenerieren einer Antwort entstehen (in der Testphase).
+• Claude-Code-Projekte: der Projekt-Chat und seine Threads, und Sie wählen, welche hinein sollen: alle, keine oder einzeln (in der Testphase).""",
+ 'it': """PIÙ DI UN PDF
+• Markdown: scarica il .md o copialo, con le stesse opzioni del PDF.
+• Un .zip con il .md, le immagini, i design e gli artefatti di Claude in file separati (in prova).
+• Passa la chat a un’altra IA: scegli le tue IA in «Le mie IA», fai clic su quella che vuoi e incolla la chat con il pulsante «Incolla qui la chat». Non viene mai inviato nulla senza di te (in prova).
+• Altri rami della chat: le versioni create quando modifichi un messaggio o rigeneri una risposta (in prova).
+• Progetti di Claude Code: la chat del progetto e i suoi thread, scegliendo quali includere: tutti, nessuno o uno per uno (in prova).""",
+ 'pt_BR': """MAIS QUE UM PDF
+• Markdown: baixe o .md ou copie, com as mesmas opções do PDF.
+• Um .zip com o .md, as imagens, os designs e os artefatos do Claude em arquivos separados (em testes).
+• Passe o chat para outra IA: escolha suas IAs em «Minhas IAs», clique na que quiser e cole o chat com o botão «Colar o chat aqui». Nada é enviado sem você (em testes).
+• Outras ramificações do chat: as versões criadas ao editar uma mensagem ou gerar de novo uma resposta (em testes).
+• Projetos do Claude Code: o chat do projeto e suas threads, e você escolhe quais incluir: todas, nenhuma ou uma a uma (em testes).""",
+ 'pt_PT': """MAIS DO QUE UM PDF
+• Markdown: transfira o .md ou copie-o, com as mesmas opções do PDF.
+• Um .zip com o .md, as imagens, os designs e os artefactos do Claude em ficheiros separados (em testes).
+• Passe o chat para outra IA: escolha as suas IAs em «As minhas IAs», clique na que quiser e cole o chat com o botão «Colar o chat aqui». Nada é enviado sem si (em testes).
+• Outros ramos do chat: as versões criadas ao editar uma mensagem ou ao gerar de novo uma resposta (em testes).
+• Projetos do Claude Code: o chat do projeto e as suas threads, escolhendo quais incluir: todas, nenhuma ou uma a uma (em testes).""",
+ 'nl': """MEER DAN EEN PDF
+• Markdown: download de .md of kopieer hem, met dezelfde opties als de pdf.
+• Een .zip met de .md, de afbeeldingen, de ontwerpen en de artefacten van Claude als losse bestanden (in de testfase).
+• Geef de chat door aan een andere AI: kies je AI’s bij ‘Mijn AI’s’, klik op de gewenste en plak de chat met de knop ‘Chat hier plakken’. Er wordt nooit iets verstuurd zonder jou (in de testfase).
+• Andere vertakkingen van de chat: de versies die ontstaan als je een bericht bewerkt of een antwoord opnieuw laat maken (in de testfase).
+• Claude Code-projecten: de projectchat en zijn threads, en jij kiest welke erin komen: alle, geen of één voor één (in de testfase).""",
+ 'pl': """WIĘCEJ NIŻ PDF
+• Markdown: pobierz plik .md lub go skopiuj, z tymi samymi opcjami co PDF.
+• Plik .zip z .md, obrazami, projektami i artefaktami Claude’a w osobnych plikach (w fazie testów).
+• Przekaż czat innej AI: wybierz swoje AI w „Moje AI”, kliknij wybraną i wklej czat przyciskiem „Wklej tutaj czat”. Nic nie zostanie wysłane bez Ciebie (w fazie testów).
+• Inne gałęzie czatu: wersje powstałe po edycji wiadomości lub ponownym wygenerowaniu odpowiedzi (w fazie testów).
+• Projekty Claude Code: czat projektu i jego wątki; wybierasz, które dołączyć: wszystkie, żadne lub pojedynczo (w fazie testów).""",
+ 'tr': """PDF’TEN FAZLASI
+• Markdown: .md dosyasını indirin veya kopyalayın; PDF ile aynı seçenekler geçerlidir.
+• .md, görseller, tasarımlar ve Claude Artifact’leri ayrı dosyalar hâlinde bir .zip içinde (test aşamasında).
+• Sohbeti başka bir yapay zekâya aktarın: «Yapay zekâlarım» bölümünden seçin, istediğinize tıklayın ve sohbeti «Sohbeti buraya yapıştır» düğmesiyle yapıştırın. Siz olmadan hiçbir şey gönderilmez (test aşamasında).
+• Sohbetin diğer dalları: bir mesajı düzenlediğinizde veya yanıtı yeniden oluşturduğunuzda çıkan sürümler (test aşamasında).
+• Claude Code projeleri: projenin sohbeti ve başlıkları; hangilerinin ekleneceğini siz seçersiniz: tümü, hiçbiri veya tek tek (test aşamasında).""",
+ 'ru': """БОЛЬШЕ, ЧЕМ PDF
+• Markdown: скачайте .md или скопируйте его с теми же настройками, что и PDF.
+• Архив .zip с .md, изображениями, дизайнами и артефактами Claude в отдельных файлах (в тестировании).
+• Передайте чат другому ИИ: выберите свои ИИ в «Мои ИИ», нажмите нужный и вставьте чат кнопкой «Вставить чат сюда». Без вас ничего не отправляется (в тестировании).
+• Другие ветки чата: версии, которые появляются, когда вы редактируете сообщение или заново генерируете ответ (в тестировании).
+• Проекты Claude Code: чат проекта и его ветки обсуждения; вы выбираете, какие включить: все, ни одной или по одной (в тестировании).""",
+ 'ja': """PDF だけではありません
+• Markdown：.md をダウンロードまたはコピー。PDF と同じオプションが使えます。
+• .md、画像、デザイン、Claude のアーティファクトを別ファイルにまとめた .zip（テスト中）。
+• 別の AI に会話を渡す：「マイ AI」で使う AI を選び、目的の AI をクリックして「ここにチャットを貼り付け」ボタンで貼り付けます。あなたの操作なしに送信されることはありません（テスト中）。
+• チャットの別ブランチ：メッセージを編集したり回答を再生成したりしたときにできるバージョン（テスト中）。
+• Claude Code のプロジェクト：プロジェクトのチャットとスレッド。含めるものを「すべて」「なし」または個別に選べます（テスト中）。""",
+ 'ko': """PDF 그 이상
+• Markdown: .md를 다운로드하거나 복사하세요. PDF와 같은 옵션이 적용됩니다.
+• .md, 이미지, 디자인, Claude 아티팩트를 따로 담은 .zip(테스트 중).
+• 다른 AI로 대화 넘기기: '내 AI'에서 AI를 고르고 원하는 AI를 누른 뒤 '여기에 채팅 붙여넣기' 버튼으로 붙여 넣으세요. 사용자가 직접 하지 않으면 아무것도 전송되지 않습니다(테스트 중).
+• 채팅의 다른 분기: 메시지를 수정하거나 답변을 다시 생성할 때 생기는 버전(테스트 중).
+• Claude Code 프로젝트: 프로젝트 채팅과 스레드를 담고, 포함할 항목을 모두, 없음 또는 하나씩 고를 수 있습니다(테스트 중).""",
+ 'zh_CN': """不只是 PDF
+• Markdown：下载 .md 或直接复制，选项与 PDF 相同。
+• 一个 .zip：.md、图片、设计和 Claude Artifacts 分别存为单独的文件（测试中）。
+• 把对话交给另一个 AI：在“我的 AI”中选好，点击想用的那个，再用“在此粘贴聊天”按钮粘贴。没有你的操作，绝不会发送任何内容（测试中）。
+• 对话的其他分支：编辑消息或重新生成回答时产生的版本（测试中）。
+• Claude Code 项目：项目对话及其线程，可选择包含全部、无或逐个勾选（测试中）。""",
+ 'zh_TW': """不只是 PDF
+• Markdown：下載 .md 或直接複製，選項與 PDF 相同。
+• 一個 .zip：.md、圖片、設計和 Claude Artifacts 分別存成獨立檔案（測試中）。
+• 把對話交給另一個 AI：在「我的 AI」中選好，點選想用的那個，再用「在此貼上聊天」按鈕貼上。沒有你的操作，絕不會傳送任何內容（測試中）。
+• 對話的其他分支：編輯訊息或重新產生回答時出現的版本（測試中）。
+• Claude Code 專案：專案對話及其討論串，可選擇包含全部、無或逐一勾選（測試中）。""",
+}
+PRIV = {
+ 'es': 'Cuando pasas un chat a otra IA, solo va a la web que tú eliges y no se envía hasta que tú lo envías.',
+ 'en': 'When you pass a chat to another AI, it only goes to the site you choose and is not sent until you send it.',
+ 'fr': 'Quand vous transmettez un chat à une autre IA, il ne va que sur le site que vous choisissez et n’est envoyé que lorsque vous l’envoyez.',
+ 'de': 'Wenn Sie einen Chat an eine andere KI weitergeben, landet er nur auf der Website, die Sie wählen, und wird erst gesendet, wenn Sie ihn senden.',
+ 'it': 'Quando passi una chat a un’altra IA, va solo sul sito che scegli e non viene inviata finché non la invii tu.',
+ 'pt_BR': 'Quando você passa um chat para outra IA, ele só vai para o site que você escolher e só é enviado quando você enviar.',
+ 'pt_PT': 'Quando passa um chat para outra IA, ele só vai para o site que escolher e só é enviado quando o enviar.',
+ 'nl': 'Geef je een chat door aan een andere AI, dan gaat hij alleen naar de site die jij kiest en wordt hij pas verstuurd als jij hem verstuurt.',
+ 'pl': 'Gdy przekazujesz czat innej AI, trafia on tylko na wybraną przez Ciebie stronę i nie zostaje wysłany, dopóki sam go nie wyślesz.',
+ 'tr': 'Bir sohbeti başka bir yapay zekâya aktardığınızda yalnızca seçtiğiniz siteye gider ve siz gönderene kadar gönderilmez.',
+ 'ru': 'Когда вы передаёте чат другому ИИ, он попадает только на выбранный вами сайт и не отправляется, пока вы сами его не отправите.',
+ 'ja': '会話を別の AI に渡すときは、あなたが選んだサイトにだけ貼り付けられ、あなたが送信するまで送信されません。',
+ 'ko': '다른 AI로 대화를 넘기면 사용자가 고른 사이트에만 붙여 넣어지며, 직접 보내기 전에는 전송되지 않습니다.',
+ 'zh_CN': '把对话交给另一个 AI 时，它只会进入你选择的网站，在你自己发送之前不会被发送。',
+ 'zh_TW': '把對話交給另一個 AI 時，它只會進入你選擇的網站，在你自己送出之前不會被傳送。',
+}
+for _k in D:
+    _s = D[_k].split('\n\n')
+    _s[1] = INTRO[_k]
+    _i = next(i for i, b in enumerate(_s) if b == _s[3])  # QUÉ OBTIENES
+    _s.insert(_i + 1, MORE[_k] + f'\n{SHOTS[_k][1]}: {SHOTS_URL.format(lang=_k)}')
+    _j = next(i for i, b in enumerate(_s) if b.split('\n')[1:2] == [REPO]) - 1  # bloque de privacidad, justo antes del código abierto
+    _s[_j] = _s[_j] + ' ' + PRIV[_k]
     D[_k] = '\n\n'.join(_s)
 
 NAMES = {'es': 'Español', 'en': 'English', 'fr': 'Français (French)', 'de': 'Deutsch (German)', 'it': 'Italiano (Italian)',

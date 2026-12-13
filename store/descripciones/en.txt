@@ -1,6 +1,6 @@
 Save as PDF or print your conversations with any AI in a clean, readable view — no menus, buttons or sidebars.
 
-It used to work only with ChatGPT; since version 2.0 it works with the main AI assistants and with any web page.
+Also as Markdown, as a .zip with its images, or pass it to another AI to carry on the conversation there.
 
 WORKS WITH
 • The main AI assistants, such as ChatGPT, Claude or Gemini.
@@ -15,6 +15,14 @@ WHAT YOU GET
 • Full conversations, including long ones the site loads in chunks.
 • Claude artifacts you have open: documents, pages and designs.
 • A PDF that is always clean and readable, even if you use dark mode.
+
+MORE THAN A PDF
+• Markdown: download the .md or copy it, with the same options as the PDF.
+• A .zip with the .md, the images, the designs and Claude artifacts as separate files (in testing).
+• Pass the chat to another AI: pick your AIs in "My AIs", click the one you want and paste the chat with the "Paste chat here" button. Nothing is ever sent without you (in testing).
+• Other branches of the chat: the versions created when you edit a message or regenerate an answer (in testing).
+• Claude Code projects: the project chat and its threads, and you choose which to include: all, none or one by one (in testing).
+See screenshots: https://github.com/GofioDesign/IA-PDF.MD.IA/tree/main/store/chrome/vista/en
 
 SETTINGS BEFORE PRINTING
 • Edit the document title.
@@ -40,7 +48,7 @@ USE CASES
 • Share a clean PDF with clients or teammates.
 
 PRIVACY
-The extension only reads the tab when you click the icon. Everything is processed in your browser: your conversations are never sent to any server, and there are no analytics or third-party services. It only stores your preferences and a usage counter in your browser, to occasionally invite you to rate it or donate (always optional).
+The extension only reads the tab when you click the icon. Everything is processed in your browser: your conversations are never sent to any server, and there are no analytics or third-party services. It only stores your preferences and a usage counter in your browser, to occasionally invite you to rate it or donate (always optional). When you pass a chat to another AI, it only goes to the site you choose and is not sent until you send it.
 
 OPEN SOURCE
 https://github.com/GofioDesign/IA-PDF.MD.IA

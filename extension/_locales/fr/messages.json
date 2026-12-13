@@ -6,7 +6,7 @@
     "message": "IA → PDF · MD · IA"
   },
   "extDescription": {
-    "message": "Imprimez ou enregistrez en PDF vos chats ChatGPT, Claude, Gemini, Copilot et autres IA dans une vue épurée, code coloré."
+    "message": "Enregistrez vos chats ChatGPT, Claude ou Gemini en PDF ou Markdown, code et images inclus, ou passez-les à une autre IA."
   },
   "actionTitle": {
     "message": "Imprimer cette conversation (Alt+Maj+P)"
@@ -216,6 +216,12 @@
   },
   "pickNone": {
     "message": "Aucun"
+  },
+  "beta": {
+    "message": "bêta"
+  },
+  "betaHint": {
+    "message": "En test : peut ne pas fonctionner sur certains sites. Si quelque chose ne va pas, dites-le-nous."
   },
   "sendTo": {
     "message": "Envoyer à :"

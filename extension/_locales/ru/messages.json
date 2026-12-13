@@ -6,7 +6,7 @@
     "message": "ИИ → PDF · MD · ИИ"
   },
   "extDescription": {
-    "message": "Печатайте или сохраняйте в PDF чаты ChatGPT, Claude, Gemini, Copilot и других ИИ в чистом виде с подсветкой кода."
+    "message": "Сохраняйте чаты ChatGPT, Claude или Gemini в PDF или Markdown с кодом и изображениями или передайте их другому ИИ."
   },
   "actionTitle": {
     "message": "Распечатать этот диалог (Alt+Shift+P)"
@@ -216,6 +216,12 @@
   },
   "pickNone": {
     "message": "Ни одного"
+  },
+  "beta": {
+    "message": "бета"
+  },
+  "betaHint": {
+    "message": "В тестировании: на некоторых сайтах может не работать. Если что-то не так, сообщите нам."
   },
   "sendTo": {
     "message": "Передать в:"
