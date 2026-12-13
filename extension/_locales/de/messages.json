@@ -171,5 +171,26 @@
   },
   "supportProject": {
     "message": "Projekt unterstützen"
+  },
+  "updatedKicker": {
+    "message": "Aktualisiert auf Version"
+  },
+  "newsTitle": {
+    "message": "Neuigkeiten"
+  },
+  "news1": {
+    "message": "Funktioniert mit <strong>ChatGPT, Claude, Gemini, Copilot, Perplexity</strong> und anderen KIs sowie auf jeder Website. Wenn Sie Text markieren, wird nur dieser Teil gedruckt."
+  },
+  "news2": {
+    "message": "<strong>Claude-Artefakte</strong>: Das geöffnete Dokument, der Code oder das Design wird mitgedruckt. Klicken Sie beim ersten Mal in der Druckansicht auf <strong>Artefakt einbeziehen</strong>, um die Berechtigung zu erteilen."
+  },
+  "news3": {
+    "message": "<strong>Copilot</strong> funktioniert auf der neuen Website und <strong>Perplexity</strong> wiederholt keine Antworten mehr."
+  },
+  "news4": {
+    "message": "Erfasst <strong>lange Unterhaltungen</strong> vollständig und behält hervorgehobenen Code, Tabellen, Formeln und Bilder bei."
+  },
+  "news5": {
+    "message": "Druckansicht mit <strong>bearbeitbarem Titel</strong>, Schriftgröße, Kompaktmodus, Option zum Ausblenden Ihrer Nachrichten und abschaltbarem Hinweis in der Fußzeile. Jetzt in 15 Sprachen."
   }
 }

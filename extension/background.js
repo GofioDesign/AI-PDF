@@ -1,7 +1,8 @@
 // Chats de IA → Vista limpia + PDF — service worker
 
-// Pantalla de bienvenida: al instalar, y al actualizar desde la 1.x
-// (los usuarios de la versión anterior descubren que ahora vale para cualquier IA).
+// Pantalla de bienvenida: al instalar, y al actualizar cuando cambia la versión
+// mayor o menor (1.x → 2.x, 2.0 → 2.1…), para enseñar las novedades. Los parches
+// (2.1.1 → 2.1.2) no abren pestaña.
 chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
   // Fecha de instalación (solo en local) para el aviso anual de donación.
   // A quien viene de la 1.x se le cuenta desde esta actualización.
@@ -11,10 +12,13 @@ chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
   } catch (err) {
     console.warn(err);
   }
-  const fromV1 = reason === 'update' && /^1\./.test(previousVersion || '');
-  if (reason === 'install' || fromV1) {
+  const minor = (v) => (v || '').split('.').slice(0, 2).join('.');
+  const bigUpdate = reason === 'update' && previousVersion &&
+    minor(previousVersion) !== minor(chrome.runtime.getManifest().version);
+  if (reason === 'install' || bigUpdate) {
+    const query = bigUpdate ? '?from=' + encodeURIComponent(previousVersion) : '';
     try {
-      await chrome.tabs.create({ url: chrome.runtime.getURL('welcome/welcome.html') });
+      await chrome.tabs.create({ url: chrome.runtime.getURL('welcome/welcome.html' + query) });
     } catch (err) {
       console.warn(err);
     }

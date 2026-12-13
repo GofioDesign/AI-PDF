@@ -171,5 +171,26 @@
   },
   "supportProject": {
     "message": "Wesprzyj projekt"
+  },
+  "updatedKicker": {
+    "message": "Zaktualizowano do wersji"
+  },
+  "newsTitle": {
+    "message": "Nowości"
+  },
+  "news1": {
+    "message": "Działa z <strong>ChatGPT, Claude, Gemini, Copilot, Perplexity</strong> i innymi AI oraz na każdej stronie. Jeśli zaznaczysz tekst, wydrukuje tylko ten fragment."
+  },
+  "news2": {
+    "message": "<strong>Artefakty Claude</strong>: dołącza otwarty dokument, kod lub projekt. Za pierwszym razem kliknij <strong>Dołącz artefakt</strong> w widoku wydruku, aby udzielić zgody."
+  },
+  "news3": {
+    "message": "<strong>Copilot</strong> działa na nowej stronie, a <strong>Perplexity</strong> nie powtarza już odpowiedzi."
+  },
+  "news4": {
+    "message": "Przechodzi przez całe <strong>długie rozmowy</strong> i zachowuje podświetlony kod, tabele, wzory i obrazy."
+  },
+  "news5": {
+    "message": "Widok wydruku z <strong>edytowalnym tytułem</strong>, rozmiarem czcionki, trybem kompaktowym, opcją ukrycia Twoich wiadomości i wyłączalną stopką z podziękowaniem. Teraz w 15 językach."
   }
 }

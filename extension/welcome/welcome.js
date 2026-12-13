@@ -21,3 +21,18 @@ document.documentElement.lang = (chrome.i18n.getUILanguage() || 'es').split('-')
 document.title = t('extName');
 document.querySelectorAll('[data-i18n]').forEach((el) => fill(el, t(el.dataset.i18n)));
 document.getElementById('moreLink').href = t('moreUrl');
+
+// Novedades: con ?from=<versión anterior> (abierta tras una actualización) la
+// cabecera dice «Actualizada a la versión X»; al instalar, las novedades van
+// después de los pasos.
+const version = chrome.runtime.getManifest().version;
+document.getElementById('ver').textContent = 'v' + version;
+const params = new URLSearchParams(location.search);
+const news = document.getElementById('news');
+if (params.has('from')) {
+  document.body.classList.add('updated');
+  document.querySelector('.kicker').textContent = t('updatedKicker') + ' ' + version;
+  document.querySelector('.lead').before(news);
+} else {
+  document.querySelector('.tips').before(news);
+}

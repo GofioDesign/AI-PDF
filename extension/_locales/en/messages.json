@@ -171,5 +171,26 @@
   },
   "supportProject": {
     "message": "Support the project"
+  },
+  "updatedKicker": {
+    "message": "Updated to version"
+  },
+  "newsTitle": {
+    "message": "What's new"
+  },
+  "news1": {
+    "message": "Works with <strong>ChatGPT, Claude, Gemini, Copilot, Perplexity</strong> and other AIs, and on any website. If you select text, only that part is printed."
+  },
+  "news2": {
+    "message": "<strong>Claude artifacts</strong>: includes the document, code or design you have open. The first time, click <strong>Include the artifact</strong> in the print view to grant permission."
+  },
+  "news3": {
+    "message": "<strong>Copilot</strong> works on its new website and <strong>Perplexity</strong> no longer repeats answers."
+  },
+  "news4": {
+    "message": "Goes through <strong>long conversations</strong> in full and keeps highlighted code, tables, formulas and images."
+  },
+  "news5": {
+    "message": "Print view with an <strong>editable title</strong>, font size, compact mode, an option to hide your messages and a footer credit you can remove. Now in 15 languages."
   }
 }

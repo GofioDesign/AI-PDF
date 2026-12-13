@@ -171,5 +171,26 @@
   },
   "supportProject": {
     "message": "Projeye destek olun"
+  },
+  "updatedKicker": {
+    "message": "Şu sürüme güncellendi:"
+  },
+  "newsTitle": {
+    "message": "Yenilikler"
+  },
+  "news1": {
+    "message": "<strong>ChatGPT, Claude, Gemini, Copilot, Perplexity</strong> ve diğer yapay zekâlarla ve her web sitesinde çalışır. Metin seçerseniz yalnızca o kısım yazdırılır."
+  },
+  "news2": {
+    "message": "<strong>Claude yapıtları</strong>: açık olan belge, kod veya tasarım da eklenir. İlk seferde izin vermek için yazdırma görünümünde <strong>Yapıtı ekle</strong> düğmesine tıklayın."
+  },
+  "news3": {
+    "message": "<strong>Copilot</strong> yeni sitesinde çalışıyor ve <strong>Perplexity</strong> artık yanıtları tekrarlamıyor."
+  },
+  "news4": {
+    "message": "<strong>Uzun sohbetleri</strong> baştan sona tarar; vurgulanmış kodu, tabloları, formülleri ve görselleri korur."
+  },
+  "news5": {
+    "message": "<strong>Düzenlenebilir başlık</strong>, yazı boyutu, sıkışık mod, mesajlarınızı gizleme seçeneği ve kapatılabilir alt bilgi notu içeren yazdırma görünümü. Artık 15 dilde."
   }
 }

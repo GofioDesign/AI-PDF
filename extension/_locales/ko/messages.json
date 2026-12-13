@@ -171,5 +171,26 @@
   },
   "supportProject": {
     "message": "프로젝트 후원"
+  },
+  "updatedKicker": {
+    "message": "업데이트된 버전:"
+  },
+  "newsTitle": {
+    "message": "새로운 기능"
+  },
+  "news1": {
+    "message": "<strong>ChatGPT, Claude, Gemini, Copilot, Perplexity</strong> 등 여러 AI와 모든 웹사이트에서 작동합니다. 텍스트를 선택하면 그 부분만 인쇄합니다."
+  },
+  "news2": {
+    "message": "<strong>Claude 아티팩트</strong>: 열려 있는 문서, 코드, 디자인도 포함합니다. 처음에는 인쇄 보기에서 <strong>아티팩트 포함</strong>을 눌러 권한을 허용하세요."
+  },
+  "news3": {
+    "message": "<strong>Copilot</strong>이 새 웹사이트에서 작동하고 <strong>Perplexity</strong>에서 답변이 더 이상 반복되지 않습니다."
+  },
+  "news4": {
+    "message": "<strong>긴 대화</strong>도 끝까지 불러오고 강조된 코드, 표, 수식, 이미지를 유지합니다."
+  },
+  "news5": {
+    "message": "인쇄 보기에서 <strong>제목 편집</strong>, 글자 크기, 간결 모드, 내 메시지 숨기기, 끌 수 있는 바닥글 크레딧을 지원합니다. 이제 15개 언어로 제공됩니다."
   }
 }

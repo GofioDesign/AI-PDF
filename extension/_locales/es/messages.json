@@ -171,5 +171,26 @@
   },
   "supportProject": {
     "message": "Apoya el proyecto"
+  },
+  "updatedKicker": {
+    "message": "Actualizada a la versión"
+  },
+  "newsTitle": {
+    "message": "Novedades"
+  },
+  "news1": {
+    "message": "Funciona con <strong>ChatGPT, Claude, Gemini, Copilot, Perplexity</strong> y otras IAs, y en cualquier web. Si seleccionas texto, imprime solo esa parte."
+  },
+  "news2": {
+    "message": "<strong>Artefactos de Claude</strong>: incluye el documento, código o diseño que tengas abierto. La primera vez, pulsa <strong>Incluir el artefacto</strong> en la vista de impresión para darle permiso."
+  },
+  "news3": {
+    "message": "<strong>Copilot</strong> funciona en su nueva web y <strong>Perplexity</strong> ya no repite respuestas."
+  },
+  "news4": {
+    "message": "Recorre las <strong>conversaciones largas</strong> enteras y conserva código resaltado, tablas, fórmulas e imágenes."
+  },
+  "news5": {
+    "message": "Vista de impresión con <strong>título editable</strong>, tamaño de letra, modo compacto, opción de ocultar tus mensajes y crédito al pie que puedes quitar. Ahora en 15 idiomas."
   }
 }

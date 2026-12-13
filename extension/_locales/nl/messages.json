@@ -171,5 +171,26 @@
   },
   "supportProject": {
     "message": "Steun het project"
+  },
+  "updatedKicker": {
+    "message": "Bijgewerkt naar versie"
+  },
+  "newsTitle": {
+    "message": "Nieuw"
+  },
+  "news1": {
+    "message": "Werkt met <strong>ChatGPT, Claude, Gemini, Copilot, Perplexity</strong> en andere AI’s, en op elke website. Als je tekst selecteert, wordt alleen dat deel afgedrukt."
+  },
+  "news2": {
+    "message": "<strong>Claude-artefacten</strong>: het geopende document, de code of het ontwerp wordt meegenomen. Klik de eerste keer in de afdrukweergave op <strong>Artefact opnemen</strong> om toestemming te geven."
+  },
+  "news3": {
+    "message": "<strong>Copilot</strong> werkt op de nieuwe website en <strong>Perplexity</strong> herhaalt geen antwoorden meer."
+  },
+  "news4": {
+    "message": "Doorloopt <strong>lange gesprekken</strong> volledig en behoudt gemarkeerde code, tabellen, formules en afbeeldingen."
+  },
+  "news5": {
+    "message": "Afdrukweergave met <strong>bewerkbare titel</strong>, lettergrootte, compacte modus, optie om je berichten te verbergen en een uitschakelbare vermelding in de voettekst. Nu in 15 talen."
   }
 }

@@ -171,5 +171,26 @@
   },
   "supportProject": {
     "message": "支持本项目"
+  },
+  "updatedKicker": {
+    "message": "已更新到版本"
+  },
+  "newsTitle": {
+    "message": "新功能"
+  },
+  "news1": {
+    "message": "支持 <strong>ChatGPT、Claude、Gemini、Copilot、Perplexity</strong> 等 AI，也适用于任何网站。选中文本后只打印选中的部分。"
+  },
+  "news2": {
+    "message": "<strong>Claude 工件</strong>：包含当前打开的文档、代码或设计。首次使用时，请在打印视图中点击<strong>包含工件</strong>以授予权限。"
+  },
+  "news3": {
+    "message": "<strong>Copilot</strong> 支持其新网站，<strong>Perplexity</strong> 不再重复回答。"
+  },
+  "news4": {
+    "message": "完整读取<strong>长对话</strong>，保留代码高亮、表格、公式和图片。"
+  },
+  "news5": {
+    "message": "打印视图支持<strong>编辑标题</strong>、字号、紧凑模式、隐藏你的消息以及可关闭的页脚署名。现已支持 15 种语言。"
   }
 }

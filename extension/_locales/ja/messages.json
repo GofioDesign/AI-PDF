@@ -171,5 +171,26 @@
   },
   "supportProject": {
     "message": "プロジェクトを応援"
+  },
+  "updatedKicker": {
+    "message": "バージョン更新:"
+  },
+  "newsTitle": {
+    "message": "新機能"
+  },
+  "news1": {
+    "message": "<strong>ChatGPT、Claude、Gemini、Copilot、Perplexity</strong> などの AI と、あらゆるサイトで使えます。テキストを選択すると、その部分だけを印刷します。"
+  },
+  "news2": {
+    "message": "<strong>Claude のアーティファクト</strong>：開いているドキュメント、コード、デザインも含めます。初回は印刷ビューで<strong>アーティファクトを含める</strong>をクリックして許可してください。"
+  },
+  "news3": {
+    "message": "<strong>Copilot</strong> は新しいサイトに対応し、<strong>Perplexity</strong> で回答が重複しなくなりました。"
+  },
+  "news4": {
+    "message": "<strong>長い会話</strong>も最後まで読み込み、コードのハイライト、表、数式、画像を保持します。"
+  },
+  "news5": {
+    "message": "印刷ビューで<strong>タイトルの編集</strong>、文字サイズ、コンパクト表示、自分のメッセージの非表示、外せるフッターのクレジットに対応。15 言語で利用できます。"
   }
 }

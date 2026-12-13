@@ -171,5 +171,26 @@
   },
   "supportProject": {
     "message": "支持這個專案"
+  },
+  "updatedKicker": {
+    "message": "已更新至版本"
+  },
+  "newsTitle": {
+    "message": "新功能"
+  },
+  "news1": {
+    "message": "支援 <strong>ChatGPT、Claude、Gemini、Copilot、Perplexity</strong> 等 AI，也適用於任何網站。選取文字後只會列印選取的部分。"
+  },
+  "news2": {
+    "message": "<strong>Claude 成品</strong>：包含目前開啟的文件、程式碼或設計。第一次使用時，請在列印檢視中按一下<strong>包含成品</strong>以授予權限。"
+  },
+  "news3": {
+    "message": "<strong>Copilot</strong> 支援其新網站，<strong>Perplexity</strong> 不再重複回答。"
+  },
+  "news4": {
+    "message": "完整讀取<strong>長對話</strong>，保留程式碼醒目提示、表格、公式和圖片。"
+  },
+  "news5": {
+    "message": "列印檢視支援<strong>編輯標題</strong>、字型大小、精簡模式、隱藏你的訊息以及可關閉的頁尾署名。現已支援 15 種語言。"
   }
 }
