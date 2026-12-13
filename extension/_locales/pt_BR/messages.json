@@ -276,5 +276,38 @@
   },
   "history200": {
     "message": "Funciona com qualquer IA e qualquer site, em 15 idiomas."
+  },
+  "newsKicker": {
+    "message": "Atualizada para a versão {v}"
+  },
+  "newsLead": {
+    "message": "Veja o que há de novo desde a sua última versão:"
+  },
+  "newsVersion": {
+    "message": "Versão {v}"
+  },
+  "newsOff": {
+    "message": "Não abrir esta página nas próximas atualizações"
+  },
+  "newsAll": {
+    "message": "Todas as mudanças no GitHub"
+  },
+  "newsVersions": {
+    "message": "2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_0": {
+    "message": "<strong>Novo: envie o chat para outra IA ou outro modo.</strong> Marque suas IAs em “Minhas IAs” (opções da extensão) e elas aparecem como botões na visualização de impressão: copiam o chat e abrem essa IA, onde o botão “Colar o chat aqui” o cola. Nada é enviado sozinho."
+  },
+  "news_2_1_3": {
+    "message": "<strong>Novo: exportar para Markdown.</strong> Baixe um arquivo .md ou copie-o, com as mesmas opções do PDF.\nChatGPT: carrega a conversa inteira desde o início, também nos modos Work e Codex, e o código mantém a formatação e a linguagem.\nOs links do PDF agora saem sublinhados e coloridos."
+  },
+  "news_2_1_2": {
+    "message": "Perplexity: a resposta não aparece mais repetida e sua pergunta é incluída."
+  },
+  "news_2_1_1": {
+    "message": "Copilot: funciona no novo site e percorre conversas longas sem repetir nem embaralhar mensagens."
+  },
+  "news_2_1_0": {
+    "message": "Claude: imprime também os artefatos (documentos, código e designs) com o botão “Incluir o artefato”."
   }
 }

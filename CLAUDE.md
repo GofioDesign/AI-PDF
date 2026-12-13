@@ -21,10 +21,12 @@ extension/
                     y markdown.js: toMarkdown(main#doc, opts) → .md de lo que se ve (botones «Descargar .md» y «Copiar Markdown»)
   lib/              highlight.js (+ licencia) y su tema github
   welcome/          bienvenida: 4 pasos (el 4.º, «Mis IAs»), trucos, «Lo próximo» (roadmap: ROADMAP en locales.py), historial plegable (HISTORY en locales.py; añade cada versión nueva) y botón grande de donar. Roadmap e historial también en el README
+  whatsnew/         novedades al actualizar (?from=<versión anterior>): notas de las versiones posteriores
   _locales/         15 idiomas, GENERADOS por tools/locales.py
   icons/            «opción C» elegida por el usuario
 tools/
   locales.py        FUENTE ÚNICA de los textos de los 15 idiomas → `python3 tools/locales.py` regenera _locales
+  news.py           notas de novedades por versión (15 idiomas); locales.py las incluye
   store_descriptions.py / store_combined.py   generan las descripciones de la tienda por idioma y la combinada (<16 000)
 store/              capturas, mosaico, descripciones (descripciones/<idioma>.txt, descripcion-combinada.txt)
 build.sh            genera dist/ai-pdf-<versión>.zip (archivos en la raíz del zip)
@@ -68,6 +70,12 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
   - Desde la 3.ª vez sale «No volver a mostrar».
   - Donación: modal como mucho una vez al año desde la instalación.
   - Nunca los dos avisos a la vez.
+
+## Novedades al actualizar
+
+- `onInstalled` con `reason: 'update'` (salvo desde la 1.x, que ve la bienvenida) abre `whatsnew/whatsnew.html?from=<anterior>` **en segundo plano** solo si alguna versión posterior a la instalada tiene notas en `tools/news.py`. Un parche sin notas no abre nada.
+- **En cada versión con cambios visibles**, añade su entrada al principio de `NOTES` en `tools/news.py` (15 idiomas, uno o dos puntos breves) y ejecuta `python3 tools/locales.py`. Quien salta varias versiones ve todas las notas.
+- La propia página tiene «No abrir esta página en las próximas actualizaciones» (`newsOff` en `chrome.storage.local`).
 
 ## Preferencias y decisiones del usuario
 
