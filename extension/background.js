@@ -186,7 +186,7 @@ function pasteButton(text, o) {
   place();
 
   root.querySelector('.x').addEventListener('click', stop);
-  go.addEventListener('click', () => {
+  go.addEventListener('click', async () => {
     input = find() || input;
     if (!input) return;
     input.focus();
@@ -204,8 +204,13 @@ function pasteButton(text, o) {
     } else {
       const before = input.textContent.length;
       paste();
-      // Editores que no atienden un pegado sintético
-      if (input.textContent.length === before) document.execCommand('insertText', false, text);
+      // Editores que no atienden un pegado sintético (algunos, como el de
+      // Gemini, lo procesan un instante después: se espera antes de insertar)
+      await new Promise((r) => setTimeout(r, 300));
+      if (input.isConnected && input.textContent.length === before) {
+        input.focus();
+        document.execCommand('insertText', false, text);
+      }
     }
     stop();
   });
