@@ -4,7 +4,7 @@ Prima funzionava solo con ChatGPT; dalla versione 2.0 funziona con le principali
 
 FUNZIONA CON
 • I principali assistenti di IA, come ChatGPT, Claude o Gemini.
-• Elenco completo dei siti compatibili: https://github.com/GofioDesign/AI-PDF#funciona-con
+• Elenco completo dei siti compatibili: https://github.com/GofioDesign/IA-PDF.MD.IA#funciona-con
 • Qualsiasi altro sito: stampa il contenuto principale della pagina.
 • Testo selezionato: se selezioni una parte, viene stampata solo quella.
 
@@ -43,7 +43,7 @@ PRIVACY
 L’estensione legge la scheda solo quando fai clic sull’icona. Tutto viene elaborato nel tuo browser: le conversazioni non vengono inviate a nessun server, senza statistiche né servizi di terzi. Salva nel tuo browser solo le tue preferenze e un contatore di utilizzi, per invitarti ogni tanto a valutarla o a fare una donazione (sempre facoltativo).
 
 CODICE APERTO
-https://github.com/GofioDesign/AI-PDF
+https://github.com/GofioDesign/IA-PDF.MD.IA
 Se un’IA non si vede più bene (i loro siti cambiano spesso), segnalacelo nella pagina delle issue e lo sistemiamo.
 
 Sviluppata da Gofio Design. Progetto indipendente, senza legami con i servizi citati.

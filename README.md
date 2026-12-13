@@ -2,7 +2,7 @@
 
 Extensión de Chrome para **imprimir o guardar en PDF o Markdown tus conversaciones con una IA**, o **pasarlas a otra IA**, en una vista limpia: sin menús, botones ni barras laterales, con el código resaltado, tablas, fórmulas, imágenes y enlaces.
 
-[**Instalar desde la Chrome Web Store**](https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap) · [Descargar el zip](https://github.com/GofioDesign/AI-PDF/releases/latest) · [Política de privacidad](PRIVACY.md)
+[**Instalar desde la Chrome Web Store**](https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap) · [Descargar el zip](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) · [Política de privacidad](PRIVACY.md)
 
 ![Vista de impresión](store/screenshot-3.png)
 
@@ -60,7 +60,7 @@ Las opciones se recuerdan para la próxima vez.
 - Devolver la respuesta a la IA de origen con un clic.
 - Probar a fondo DeepSeek, Grok y Le Chat, y Perplexity con conversaciones largas.
 
-¿Tienes una idea? [Abre un issue](https://github.com/GofioDesign/AI-PDF/issues).
+¿Tienes una idea? [Abre un issue](https://github.com/GofioDesign/IA-PDF.MD.IA/issues).
 
 ## Historial de versiones
 
@@ -74,7 +74,7 @@ Las opciones se recuerdan para la próxima vez.
 | 2.0.0 | Nuevo nombre «IA → PDF»: cualquier IA y cualquier web, 15 idiomas, opciones de vista. |
 | 1.5.1 | Versión anterior, solo para ChatGPT. |
 
-El detalle de cada versión está en el [historial de CHROMEWEBSTORE.md](CHROMEWEBSTORE.md#historial) y en los [releases](https://github.com/GofioDesign/AI-PDF/releases).
+El detalle de cada versión está en el [historial de CHROMEWEBSTORE.md](CHROMEWEBSTORE.md#historial) y en los [releases](https://github.com/GofioDesign/IA-PDF.MD.IA/releases).
 
 ## Idiomas
 
@@ -90,7 +90,7 @@ No recoge, envía ni guarda ningún dato fuera de tu navegador. Solo lee la pest
 
 **A mano, desde el zip:**
 
-1. Descarga `ai-pdf-<versión>.zip` de [la última versión](https://github.com/GofioDesign/AI-PDF/releases/latest) y descomprímelo en una carpeta.
+1. Descarga `ai-pdf-<versión>.zip` de [la última versión](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) y descomprímelo en una carpeta.
 2. Abre `chrome://extensions` y activa el **Modo de desarrollador**.
 3. Pulsa **Cargar descomprimida** y elige esa carpeta (o la carpeta `extension` si clonaste el repositorio).
 
@@ -98,7 +98,7 @@ Instalada así no se actualiza sola: repite los pasos con cada versión nueva.
 
 ## Si una IA deja de funcionar
 
-Las webs de IA cambian a menudo. Si en alguna sale vacío o mal, abre un [issue](https://github.com/GofioDesign/AI-PDF/issues) con el nombre del sitio y, si puedes, una captura.
+Las webs de IA cambian a menudo. Si en alguna sale vacío o mal, abre un [issue](https://github.com/GofioDesign/IA-PDF.MD.IA/issues) con el nombre del sitio y, si puedes, una captura.
 
 ## Para desarrolladores
 

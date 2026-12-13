@@ -51,7 +51,7 @@ jobs:
         if: steps.exists.outputs.skip == 'false'
         run: |
           ./build.sh
-          unzip -l "dist/ai-pdf-${{ steps.v.outputs.version }}.zip" | grep -q ' manifest.json$' \
+          unzip -l "dist/ia-pdf-md-ia-${{ steps.v.outputs.version }}.zip" | grep -q ' manifest.json$' \
             || { echo "::error::El zip no tiene manifest.json en la raíz"; exit 1; }
 
       - name: Notas del release
@@ -64,7 +64,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${{ steps.v.outputs.tag }}" \
-            "dist/ai-pdf-${{ steps.v.outputs.version }}.zip" \
+            "dist/ia-pdf-md-ia-${{ steps.v.outputs.version }}.zip" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "IA → PDF ${{ steps.v.outputs.version }}" \

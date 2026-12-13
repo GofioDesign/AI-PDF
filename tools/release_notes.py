@@ -18,7 +18,7 @@ out = [f"## IA → PDF {version}", ""]
 out += [f"- {n}" for n in notes] or ["- (Sin notas en el historial de CHROMEWEBSTORE.md.)"]
 out += [
     "",
-    f"**Descarga:** `ai-pdf-{version}.zip` (abajo, en *Assets*). "
+    f"**Descarga:** `ia-pdf-md-ia-{version}.zip` (abajo, en *Assets*). "
     "Es el paquete para la Chrome Web Store; para instalarlo a mano, descomprímelo y "
     "cárgalo en `chrome://extensions` con el modo de desarrollador.",
 ]

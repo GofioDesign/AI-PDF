@@ -4,7 +4,7 @@
   "description": "__MSG_extDescription__",
   "version": "2.2.5",
   "default_locale": "es",
-  "homepage_url": "https://github.com/GofioDesign/AI-PDF",
+  "homepage_url": "https://github.com/GofioDesign/IA-PDF.MD.IA",
   "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
   "optional_host_permissions": [
     "https://*.claudeusercontent.com/*",

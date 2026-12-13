@@ -5,7 +5,7 @@ Extensión de Chrome (Manifest V3) de **Gofio Design** (Juan Alberto) para **imp
 - Nombre traducido según idioma (desde la 2.2.5, elegido por el usuario el 13-12-2026): «IA → PDF · MD · IA», «AI → PDF · MD · AI», «KI → PDF · MD · KI», «YZ → PDF · MD · YZ», «ИИ → PDF · MD · ИИ»… Antes «IA → PDF». Sin `short_name` en el manifest (pasaría de 12 caracteres).
 - Es la **2.0.0 del ítem existente** `debjfadjodahfmiabgdclllhgoggaiap` de la Chrome Web Store (antes «ChatGPT → Vista limpia + impresión», v1.5.1). Nunca crear un ítem nuevo: se pierden usuarios, valoraciones e ID, y los duplicados están prohibidos.
 - **Estado:** la 2.0.0 fue rechazada una vez por «keyword stuffing» (Yellow Argon), se corrigió y **Google la aprobó** (22-11-2026).
-- Repo: https://github.com/GofioDesign/AI-PDF (antes `ai-chat-print`). Zips en los *Releases* de GitHub (los crea el workflow, ver abajo).
+- Repo: https://github.com/GofioDesign/IA-PDF.MD.IA (renombrado el 13-12-2026; antes `AI-PDF` y `ai-chat-print`). Zips en los *Releases* de GitHub (los crea el workflow, ver abajo).
 - El usuario habla en **español**; responde en español.
 
 ## Estructura
@@ -29,7 +29,7 @@ tools/
   news.py           notas de novedades por versión (15 idiomas); locales.py las incluye
   store_descriptions.py / store_combined.py   generan las descripciones de la tienda por idioma y la combinada (<16 000)
 store/              capturas, mosaico, descripciones (descripciones/<idioma>.txt, descripcion-combinada.txt)
-build.sh            genera dist/ai-pdf-<versión>.zip (archivos en la raíz del zip)
+build.sh            genera dist/ia-pdf-md-ia-<versión>.zip (archivos en la raíz del zip)
 .github/workflows/release.yml   al llegar a main una versión nueva del manifest, crea el release v<versión> con el zip
 tools/release_notes.py         notas del release = fila de esa versión en el Historial de CHROMEWEBSTORE.md
 CHROMEWEBSTORE.md   campos de la ficha y de privacidad
