@@ -186,5 +186,35 @@
   },
   "mdDesign": {
     "message": "[디자인]"
+  },
+  "newsKicker": {
+    "message": "버전 {v}(으)로 업데이트됨"
+  },
+  "newsLead": {
+    "message": "이전 버전 이후 새로워진 점:"
+  },
+  "newsVersion": {
+    "message": "버전 {v}"
+  },
+  "newsOff": {
+    "message": "다음 업데이트부터 이 페이지 열지 않기"
+  },
+  "newsAll": {
+    "message": "GitHub에서 모든 변경 사항 보기"
+  },
+  "newsVersions": {
+    "message": "2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_1_3": {
+    "message": "<strong>새 기능: Markdown으로 내보내기.</strong> PDF와 같은 옵션으로 .md 파일을 다운로드하거나 복사할 수 있습니다.\nChatGPT: Work 및 Codex 모드에서도 대화 전체를 처음부터 불러오며, 코드는 서식과 언어를 유지합니다."
+  },
+  "news_2_1_2": {
+    "message": "Perplexity: 답변이 더 이상 중복되지 않으며 질문도 함께 포함됩니다."
+  },
+  "news_2_1_1": {
+    "message": "Copilot: 새 웹사이트에서 작동하며, 긴 대화도 메시지가 중복되거나 순서가 바뀌지 않게 불러옵니다."
+  },
+  "news_2_1_0": {
+    "message": "Claude: “아티팩트 포함” 버튼으로 아티팩트(문서, 코드, 디자인)도 인쇄합니다."
   }
 }

@@ -538,8 +538,16 @@ for _d in L.values():
     _more, _support = _d['moreLink'].split(' · ')
     _d.update(moreExtensions=_more, supportProject=_support.replace('♥', '').strip())
 
+# Página de novedades al actualizar: textos y notas por versión en tools/news.py
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import news
+KEYS += news.KEYS
+for _lang in L:
+    L[_lang].update(news.messages(_lang))
+
 def build(root):
-    errors = []
+    errors = news.check()
     for lang, d in L.items():
         missing = [k for k in KEYS if k not in d]
         extra = [k for k in d if k not in KEYS]

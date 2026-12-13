@@ -186,5 +186,35 @@
   },
   "mdDesign": {
     "message": "[design]"
+  },
+  "newsKicker": {
+    "message": "Updated to version {v}"
+  },
+  "newsLead": {
+    "message": "Here's what's new since your last version:"
+  },
+  "newsVersion": {
+    "message": "Version {v}"
+  },
+  "newsOff": {
+    "message": "Don't open this page on future updates"
+  },
+  "newsAll": {
+    "message": "All changes on GitHub"
+  },
+  "newsVersions": {
+    "message": "2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_1_3": {
+    "message": "<strong>New: export to Markdown.</strong> Download a .md file or copy it, with the same options as the PDF.\nChatGPT: loads the whole conversation from the start, also in Work and Codex modes, and code keeps its formatting and language."
+  },
+  "news_2_1_2": {
+    "message": "Perplexity: the answer no longer appears twice and your question is included."
+  },
+  "news_2_1_1": {
+    "message": "Copilot: works on the new website and goes through long conversations without repeating or reordering messages."
+  },
+  "news_2_1_0": {
+    "message": "Claude: also prints artifacts (documents, code and designs) with the “Include the artifact” button."
   }
 }

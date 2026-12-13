@@ -186,5 +186,35 @@
   },
   "mdDesign": {
     "message": "[maquette]"
+  },
+  "newsKicker": {
+    "message": "Mise à jour vers la version {v}"
+  },
+  "newsLead": {
+    "message": "Voici les nouveautés depuis votre dernière version :"
+  },
+  "newsVersion": {
+    "message": "Version {v}"
+  },
+  "newsOff": {
+    "message": "Ne plus ouvrir cette page lors des prochaines mises à jour"
+  },
+  "newsAll": {
+    "message": "Toutes les modifications sur GitHub"
+  },
+  "newsVersions": {
+    "message": "2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_1_3": {
+    "message": "<strong>Nouveau : export en Markdown.</strong> Téléchargez un fichier .md ou copiez-le, avec les mêmes options que le PDF.\nChatGPT : charge toute la conversation depuis le début, y compris dans les modes Work et Codex, et le code garde sa mise en forme et son langage."
+  },
+  "news_2_1_2": {
+    "message": "Perplexity : la réponse n’apparaît plus en double et votre question est incluse."
+  },
+  "news_2_1_1": {
+    "message": "Copilot : fonctionne sur le nouveau site et parcourt les longues conversations sans répéter ni mélanger les messages."
+  },
+  "news_2_1_0": {
+    "message": "Claude : imprime aussi les artefacts (documents, code et maquettes) avec le bouton « Inclure l’artefact »."
   }
 }
