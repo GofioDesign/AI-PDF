@@ -7,7 +7,7 @@
 
 **Al subir la 2.1.x, en la consola:**
 - *Store listing → Description*: volver a pegar cada idioma (`store/descripciones/<idioma>.txt` o `store/descripciones.html`); desde la 2.1.0 llevan una viñeta sobre los artefactos de Claude.
-- *Privacy practices → Host permissions*: pegar la justificación de abajo (permiso opcional `*.claudeusercontent.com`).
+- *Privacy practices → Host permissions*: pegar las justificaciones de abajo (permisos opcionales `*.claudeusercontent.com` y webs de IA de «Mis IAs»).
 - La descripción breve, el nombre, las capturas y el resto de campos no cambian.
 
 ---
@@ -136,6 +136,8 @@ Stores locally the user's print-view preferences (font size, compact mode, foote
 **Host permissions** (desde la 2.1.0, solo **opcional**: no se pide al instalar ni al actualizar, y no desactiva la extensión)
 ```
 Optional permission for https://*.claudeusercontent.com/*, requested only when the user clicks "Include the artifact" in the print view. Claude shows its artifacts (documents, pages, code) inside frames served from that domain, which activeTab does not cover. With this permission the extension reads the artifact that is open in the current tab, only after the user clicks the icon, to include it in the print view. Nothing is sent anywhere; everything stays in the browser.
+
+Optional permissions for the AI chat sites (chatgpt.com, claude.ai, gemini.google.com, copilot.microsoft.com / copilot.com, perplexity.ai, grok.com, chat.mistral.ai, chat.deepseek.com). Each one is requested only when the user ticks that AI in "My AIs" (extension options or welcome page), to pass a conversation to it. With it the extension finds the tab of that AI that is already open and, after the user clicks the AI's button, adds a "Paste chat here" button next to its text box. The text is inserted only when the user clicks that button, and it is never sent: the user reviews it and sends it. Nothing is read from those sites and nothing is sent to any server.
 ```
 
 **Remote code:** No, I am not using remote code.
@@ -153,6 +155,7 @@ https://github.com/GofioDesign/AI-PDF/blob/main/PRIVACY.md
 
 | Versión | Fecha | Cambios | Estado |
 |---|---|---|---|
+| 2.2.0 | 2026-12-13 | Nuevo: pasar el chat a otra IA o a otro modo. En «Mis IAs» (opciones de la extensión y paso 4 de la bienvenida) se marcan las IAs que usa cada uno (permiso opcional por web); sus botones copian el chat en Markdown, con una instrucción para la IA, y abren esa IA en una pestaña nueva o en la que ya está abierta, donde aparece un botón «Pegar aquí el chat» (no envía nada). Codex y Claude Code como «otro modo». Permisos opcionales nuevos (no desactivan la extensión al actualizar). | Pendiente de enviar |
 | 2.1.3 | 2026-12-13 | ChatGPT (modos Chat, Work y Codex): carga la conversación desde el principio (los primeros turnos tardan en llegar), ya no imprime la conversación anterior al cambiar de modo (ChatGPT la deja oculta en la página) y los bloques de código nuevos salen con formato y lenguaje. Nuevo: exportar a Markdown (descargar .md o copiar), con las mismas opciones que el PDF. Sin permisos nuevos. | Pendiente de enviar |
 | 2.1.2 (ficha) | 2026-12-07 | Rechazo «Keyword Stuffing» (01-12): «no más de 5 plataformas de IA en la descripción». La ficha del repo solo nombra ChatGPT, Claude y Gemini (más Copilot en la breve); se añade en todos los idiomas el enlace a la lista completa de webs (README). Hay que volver a pegar la descripción de **todos** los idiomas para que no quede ninguna con la lista antigua. | Pendiente de reenviar |
 | 2.1.2 | 2026-11-30 | Perplexity: la respuesta ya no sale repetida (la cabecera fija de las tablas cambiaba el texto al hacer scroll) e incluye la pregunta del usuario en la nueva web. Sin permisos nuevos. | Pendiente de enviar |

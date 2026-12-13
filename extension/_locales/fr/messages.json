@@ -189,5 +189,53 @@
   },
   "mdCredit": {
     "message": "Conversion depuis {ai} réalisée avec {name} de Gofio Design"
+  },
+  "sendTo": {
+    "message": "Envoyer à :"
+  },
+  "myAis": {
+    "message": "Mes IA"
+  },
+  "myAisHint": {
+    "message": "Cochez les IA que vous utilisez : elles apparaîtront comme boutons. Chrome demandera l’autorisation pour chaque site ; avec elle, l’extension trouve son onglet et ajoute un bouton « Coller le chat ici » dans la zone de texte."
+  },
+  "otherMode": {
+    "message": "Autre mode"
+  },
+  "reuseTab": {
+    "message": "Utiliser son onglet s’il est déjà ouvert"
+  },
+  "addHandoff": {
+    "message": "Ajouter une consigne pour l’IA"
+  },
+  "noTargets": {
+    "message": "Choisissez vos IA"
+  },
+  "handoffPrompt": {
+    "message": "Voici une conversation que j’ai eue avec {ai}, en Markdown. Lis-la en entier, résume en quelques lignes où nous en étions et attends ma prochaine consigne. Ne réponds pas aux anciens messages."
+  },
+  "handoffCode": {
+    "message": "Voici une conversation que j’ai eue avec {ai}, en Markdown. Utilise-la comme contexte et cahier des charges de la tâche : avant de modifier quoi que ce soit, résume ce qui a été convenu et propose les étapes."
+  },
+  "pasteHere": {
+    "message": "Coller le chat ici"
+  },
+  "pasteClose": {
+    "message": "Fermer"
+  },
+  "sentButton": {
+    "message": "Copié. Dans {ai}, cliquez sur « Coller le chat ici » (ou Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "Copié. Dans {ai}, collez avec Ctrl+V."
+  },
+  "optionsTitle": {
+    "message": "Options"
+  },
+  "step4Title": {
+    "message": "Choisissez vos IA"
+  },
+  "step4Text": {
+    "message": "Cochez les IA que vous utilisez pour leur envoyer un chat en un clic depuis la vue d’impression. Chrome demandera l’autorisation pour chaque site. Vous pouvez le modifier à tout moment dans les options de l’extension."
   }
 }

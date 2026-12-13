@@ -63,6 +63,24 @@ body {
 }
 .md-btn:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .md-btn.done { color: #fff; background: var(--accent); }
+/* Pasar a otra IA */
+.send-row {
+  max-width: 860px; margin: 0 auto; padding: 0 20px 8px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13px;
+}
+.send-label { color: var(--muted); font-weight: 600; }
+.send-buttons { display: contents; }
+.send-btn {
+  font: inherit; font-weight: 600; color: var(--text); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer;
+}
+.send-btn:hover { border-color: var(--accent); color: var(--accent); }
+.send-btn.mode { font-weight: 500; border-style: dashed; }
+.send-empty { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.ai-edit { font: inherit; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.ai-edit::before { content: '⚙ '; }
+.ai-edit:hover { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.send-status { color: var(--muted); font-size: 12px; }
 .hint .more { margin-left: 10px; color: var(--accent); text-decoration: none; font-weight: 600; }
 .hint .more:hover { text-decoration: underline; }
 .hint { max-width: 860px; margin: 0 auto; padding: 0 20px 8px; font-size: 12px; color: var(--muted); }

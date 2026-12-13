@@ -189,5 +189,53 @@
   },
   "mdCredit": {
     "message": "Omgezet vanuit {ai} met {name} van Gofio Design"
+  },
+  "sendTo": {
+    "message": "Sturen naar:"
+  },
+  "myAis": {
+    "message": "Mijn AI’s"
+  },
+  "myAisHint": {
+    "message": "Vink de AI’s aan die je gebruikt; ze verschijnen als knoppen. Chrome vraagt per website om toestemming: daarmee vindt de extensie het tabblad en zet een knop ‘Chat hier plakken’ in het tekstvak."
+  },
+  "otherMode": {
+    "message": "Andere modus"
+  },
+  "reuseTab": {
+    "message": "Open tabblad gebruiken als dat er is"
+  },
+  "addHandoff": {
+    "message": "Instructie voor de AI toevoegen"
+  },
+  "noTargets": {
+    "message": "Kies je AI’s"
+  },
+  "handoffPrompt": {
+    "message": "Hier is een gesprek dat ik met {ai} had, in Markdown. Lees het helemaal, vat in een paar regels samen waar we gebleven waren en wacht op mijn volgende instructie. Reageer niet op de oude berichten."
+  },
+  "handoffCode": {
+    "message": "Hier is een gesprek dat ik met {ai} had, in Markdown. Gebruik het als context en specificatie van de taak: vat vóór je iets wijzigt samen wat is afgesproken en stel de stappen voor."
+  },
+  "pasteHere": {
+    "message": "Chat hier plakken"
+  },
+  "pasteClose": {
+    "message": "Sluiten"
+  },
+  "sentButton": {
+    "message": "Gekopieerd. Klik in {ai} op ‘Chat hier plakken’ (of Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "Gekopieerd. Plak in {ai} met Ctrl+V."
+  },
+  "optionsTitle": {
+    "message": "Opties"
+  },
+  "step4Title": {
+    "message": "Kies je AI’s"
+  },
+  "step4Text": {
+    "message": "Vink de AI’s aan die je gebruikt om ze met één klik een chat te sturen vanuit de afdrukweergave. Chrome vraagt per website om toestemming. Je kunt dit altijd wijzigen in de opties van de extensie."
   }
 }

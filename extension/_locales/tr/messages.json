@@ -189,5 +189,53 @@
   },
   "mdCredit": {
     "message": "{ai} kaynağından Gofio Design’ın {name} uzantısıyla dönüştürüldü"
+  },
+  "sendTo": {
+    "message": "Gönder:"
+  },
+  "myAis": {
+    "message": "Yapay zekâlarım"
+  },
+  "myAisHint": {
+    "message": "Kullandığın yapay zekâları işaretle; düğme olarak görünürler. Chrome her site için izin ister: bu izinle uzantı sekmesini bulur ve metin kutusuna “Sohbeti buraya yapıştır” düğmesi ekler."
+  },
+  "otherMode": {
+    "message": "Diğer mod"
+  },
+  "reuseTab": {
+    "message": "Açıksa onun sekmesini kullan"
+  },
+  "addHandoff": {
+    "message": "Yapay zekâ için talimat ekle"
+  },
+  "noTargets": {
+    "message": "Yapay zekâlarını seç"
+  },
+  "handoffPrompt": {
+    "message": "{ai} ile yaptığım bir sohbeti Markdown olarak gönderiyorum. Tamamını oku, kaldığımız yeri birkaç satırda özetle ve bir sonraki talimatımı bekle. Eski mesajlara yanıt verme."
+  },
+  "handoffCode": {
+    "message": "{ai} ile yaptığım bir sohbeti Markdown olarak gönderiyorum. Bunu görevin bağlamı ve tanımı olarak kullan: bir şey değiştirmeden önce kararlaştırılanları özetle ve adımları öner."
+  },
+  "pasteHere": {
+    "message": "Sohbeti buraya yapıştır"
+  },
+  "pasteClose": {
+    "message": "Kapat"
+  },
+  "sentButton": {
+    "message": "Kopyalandı. {ai} içinde “Sohbeti buraya yapıştır”a tıkla (veya Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "Kopyalandı. {ai} içinde Ctrl+V ile yapıştır."
+  },
+  "optionsTitle": {
+    "message": "Seçenekler"
+  },
+  "step4Title": {
+    "message": "Yapay zekâlarını seç"
+  },
+  "step4Text": {
+    "message": "Yazdırma görünümünden tek tıkla sohbet göndermek için kullandığın yapay zekâları işaretle. Chrome her site için izin ister. Bunu istediğin zaman uzantı seçeneklerinden değiştirebilirsin."
   }
 }

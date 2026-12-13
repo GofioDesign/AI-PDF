@@ -338,6 +338,67 @@ function initMarkdown() {
   });
 }
 
+// ---------------------------------------------------------------------------
+// Pasar el chat a otra IA: botones de las IAs marcadas en «Mis IAs». Al pulsar
+// uno se copia el Markdown (con una instrucción para la IA) y se abre esa IA;
+// con el permiso de su web aparece allí un botón «Pegar aquí».
+// ---------------------------------------------------------------------------
+const SEND = { aiTargets: [], reuseTab: true, handoff: true };
+let sendOpts = { ...SEND };
+
+// La instrucción va aparte: si el chat es largo, la IA recibe el .md limpio
+// como adjunto y la instrucción escrita en su cuadro de texto
+function handoffPrompt(tg) {
+  return sendOpts.handoff ? t(tg.code ? 'handoffCode' : 'handoffPrompt').replace('{ai}', currentSite || 'IA') : '';
+}
+
+async function sendTo(tg) {
+  const status = document.getElementById('sendStatus');
+  const md = markdown();
+  const prompt = handoffPrompt(tg);
+  try { await navigator.clipboard.writeText(prompt ? `${prompt}\n\n${md}` : md); } catch (err) { console.warn(err); }
+  let res = 'error';
+  try {
+    res = await chrome.runtime.sendMessage({ type: 'transfer', target: tg.id, md, prompt, reuse: sendOpts.reuseTab, fileName: fileName() });
+  } catch (err) { console.warn(err); }
+  status.textContent = t(res === 'button' ? 'sentButton' : 'sentClipboard').replace('{ai}', tg.name);
+}
+
+function renderSendButtons() {
+  const box = document.getElementById('sendButtons');
+  box.replaceChildren();
+  const chosen = AI_TARGETS.filter((tg) => sendOpts.aiTargets.includes(tg.id));
+  for (const tg of chosen) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `send-btn${tg.mode ? ' mode' : ''}`;
+    b.textContent = tg.name;
+    b.addEventListener('click', () => sendTo(tg));
+    box.appendChild(b);
+  }
+  if (!chosen.length) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'send-empty';
+    b.textContent = t('noTargets');
+    b.addEventListener('click', () => chrome.runtime.openOptionsPage());
+    box.appendChild(b);
+  }
+}
+
+async function initSend() {
+  try { sendOpts = { ...SEND, ...(await chrome.storage.local.get(SEND)) }; } catch {}
+  // «Mis IAs» se eligen en las opciones de la extensión (y en la bienvenida)
+  const openOptions = () => chrome.runtime.openOptionsPage();
+  document.getElementById('aiEdit').addEventListener('click', openOptions);
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !Object.keys(SEND).some((k) => k in changes)) return;
+    for (const k of Object.keys(SEND)) if (k in changes) sendOpts[k] = changes[k].newValue ?? SEND[k];
+    renderSendButtons();
+  });
+  renderSendButtons();
+}
+
 function notFound() {
   document.getElementById('docTitle').textContent = '—';
   const p = document.createElement('p');
@@ -357,6 +418,7 @@ function notFound() {
   await initOpts();
   document.getElementById('printBtn').addEventListener('click', () => window.print());
   initMarkdown();
+  await initSend();
 
   const id = new URLSearchParams(location.search).get('id');
   try {
