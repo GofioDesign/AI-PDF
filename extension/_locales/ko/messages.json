@@ -205,6 +205,12 @@
   "branchHead": {
     "message": "분기 {n} (메시지 {from}부터)"
   },
+  "optThreads": {
+    "message": "스레드"
+  },
+  "threadsTitle": {
+    "message": "프로젝트 스레드"
+  },
   "sendTo": {
     "message": "보내기:"
   },

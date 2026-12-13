@@ -205,6 +205,12 @@
   "branchHead": {
     "message": "Rama {n} (desde el mensaje {from})"
   },
+  "optThreads": {
+    "message": "Hilos"
+  },
+  "threadsTitle": {
+    "message": "Hilos del proyecto"
+  },
   "sendTo": {
     "message": "Pasar a:"
   },

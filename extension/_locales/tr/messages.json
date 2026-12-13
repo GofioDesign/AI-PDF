@@ -205,6 +205,12 @@
   "branchHead": {
     "message": "Dal {n} ({from}. mesajdan itibaren)"
   },
+  "optThreads": {
+    "message": "Başlıklar"
+  },
+  "threadsTitle": {
+    "message": "Projenin başlıkları"
+  },
   "sendTo": {
     "message": "Gönder:"
   },

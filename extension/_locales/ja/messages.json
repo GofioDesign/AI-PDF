@@ -205,6 +205,12 @@
   "branchHead": {
     "message": "分岐 {n}（メッセージ {from} から）"
   },
+  "optThreads": {
+    "message": "スレッド"
+  },
+  "threadsTitle": {
+    "message": "プロジェクトのスレッド"
+  },
   "sendTo": {
     "message": "送信先："
   },

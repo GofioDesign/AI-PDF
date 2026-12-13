@@ -205,6 +205,12 @@
   "branchHead": {
     "message": "Ramo {n} (a partir da mensagem {from})"
   },
+  "optThreads": {
+    "message": "Threads"
+  },
+  "threadsTitle": {
+    "message": "Threads do projeto"
+  },
   "sendTo": {
     "message": "Enviar para:"
   },

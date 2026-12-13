@@ -63,12 +63,13 @@ function sanitize(html) {
 // ---------------------------------------------------------------------------
 // Opciones (se recuerdan entre usos)
 // ---------------------------------------------------------------------------
-const OPTS = { prompts: true, labels: true, branches: true, compact: false, dark: false, credit: true, font: 'normal' };
+const OPTS = { prompts: true, labels: true, branches: true, threads: true, compact: false, dark: false, credit: true, font: 'normal' };
 
 function applyOpts(o) {
   document.body.classList.toggle('no-prompts', !o.prompts);
   document.body.classList.toggle('no-labels', !o.labels);
   document.body.classList.toggle('no-branches', !o.branches);
+  document.body.classList.toggle('no-threads', !o.threads);
   document.body.classList.toggle('compact', o.compact);
   document.body.classList.toggle('dark', o.dark);
   document.body.classList.toggle('no-credit', !o.credit);
@@ -83,7 +84,7 @@ let currentSite = '';
 async function initOpts() {
   let o = { ...OPTS };
   try { o = { ...OPTS, ...(await chrome.storage.local.get(OPTS)) }; } catch {}
-  const map = { optPrompts: 'prompts', optLabels: 'labels', optCompact: 'compact', optDark: 'dark', optCredit: 'credit', optBranches: 'branches' };
+  const map = { optPrompts: 'prompts', optLabels: 'labels', optCompact: 'compact', optDark: 'dark', optCredit: 'credit', optBranches: 'branches', optThreads: 'threads' };
   for (const [id, key] of Object.entries(map)) {
     const el = document.getElementById(id);
     el.checked = o[key];
@@ -204,7 +205,8 @@ function render(data) {
 
   const box = document.getElementById('messages');
   const roleName = { user: t('roleUser'), assistant: data.site && data.mode === 'chat' ? data.site : t('roleAssistant'), content: t('roleContent') };
-  for (const m of data.messages) {
+  // Un mensaje: HTML ya limpio de la página, o Markdown (API: ramas, Claude Code)
+  const messageBox = (m, md2html) => {
     const wrap = document.createElement('section');
     wrap.className = `msg ${m.role}`;
     if (m.role !== 'content') {
@@ -215,41 +217,39 @@ function render(data) {
     }
     const body = document.createElement('div');
     body.className = 'body';
-    body.append(...sanitize(m.html || '').childNodes);
+    body.append(...sanitize(m.html ?? md2html(m.md)).childNodes);
     for (const b of m.boards || []) body.appendChild(renderBoard(b));
     for (const a of m.artifacts || []) body.appendChild(renderArtifact(a));
     wrap.appendChild(body);
-    box.appendChild(wrap);
-  }
-  // Ramas: las otras versiones del chat (al editar o regenerar), al final
-  if (data.branches?.length) {
+    return wrap;
+  };
+  const mdHtml = (md) => (window.marked ? marked.parse(md || '', { gfm: true })
+    .replace(/<pre><code class="language-([\w+#-]+)">/g, '<pre data-lang="$1"><code>') : '');
+  for (const m of data.messages) box.appendChild(messageBox(m, mdHtml));
+  // Hilos (proyectos de Claude Code) y ramas (al editar o regenerar), al final
+  const extra = (kind, title, groups) => {
     const sec = document.createElement('section');
-    sec.className = 'branches';
+    sec.className = `extra ${kind}`;
     const h = document.createElement('h2');
-    h.className = 'branches-title';
-    h.textContent = t('branchesTitle');
+    h.className = 'extra-title';
+    h.textContent = title;
     sec.appendChild(h);
-    data.branches.forEach((b, i) => {
+    for (const g of groups) {
       const head = document.createElement('h3');
-      head.className = 'branch-head';
-      head.textContent = t('branchHead').replace('{n}', String(i + 2)).replace('{from}', String(b.from));
+      head.className = 'extra-head';
+      head.textContent = g.head;
       sec.appendChild(head);
-      for (const m of b.messages) {
-        const wrap = document.createElement('section');
-        wrap.className = `msg ${m.role}`;
-        const who = document.createElement('div');
-        who.className = 'who';
-        who.textContent = roleName[m.role] || m.role;
-        const body = document.createElement('div');
-        body.className = 'body';
-        const html = window.marked ? marked.parse(m.md || '', { gfm: true })
-          .replace(/<pre><code class="language-([\w+#-]+)">/g, '<pre data-lang="$1"><code>') : '';
-        body.append(...sanitize(html).childNodes);
-        wrap.append(who, body);
-        sec.appendChild(wrap);
-      }
-    });
+      for (const m of g.messages) sec.appendChild(messageBox(m, mdHtml));
+    }
     box.appendChild(sec);
+  };
+  if (data.threads?.length) {
+    extra('threads', t('threadsTitle'), data.threads.map((th) => ({ head: th.title, messages: th.messages })));
+  } else document.getElementById('optThreads').closest('label').hidden = true;
+  if (data.branches?.length) {
+    extra('branches', t('branchesTitle'), data.branches.map((b, i) => ({
+      head: t('branchHead').replace('{n}', String(i + 2)).replace('{from}', String(b.from)), messages: b.messages
+    })));
   } else document.getElementById('optBranches').closest('label').hidden = true;
   if (data.mode !== 'chat') document.getElementById('optPrompts').closest('label').hidden = true;
   // Página propia de un diseño: en papel, solo sus páginas (sin cabecera)

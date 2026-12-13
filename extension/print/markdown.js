@@ -155,11 +155,12 @@
     if (title) out.push(`# ${esc(title)}`);
     const meta = doc.querySelector('.doc-head .meta');
     if (meta) out.push(`*${inline(meta).trim()}*`);
-    for (const msg of doc.querySelectorAll('section.msg, .branches-title, .branch-head')) {
-      // Ramas ocultas con la opción: fuera
-      if (msg.closest('.branches') && getComputedStyle(msg.closest('.branches')).display === 'none') continue;
+    for (const msg of doc.querySelectorAll('section.msg, .extra-title, .extra-head')) {
+      // Hilos o ramas ocultos con su opción: fuera
+      const extra = msg.closest('.extra');
+      if (extra && getComputedStyle(extra).display === 'none') continue;
       if (!msg.matches('section.msg')) {
-        out.push(`${msg.matches('.branches-title') ? '##' : '###'} ${esc(msg.textContent.trim())}`);
+        out.push(`${msg.matches('.extra-title') ? '##' : '###'} ${esc(msg.textContent.trim())}`);
         continue;
       }
       if (!prompts && msg.classList.contains('user')) continue;

@@ -205,6 +205,12 @@
   "branchHead": {
     "message": "Ветка {n} (с сообщения {from})"
   },
+  "optThreads": {
+    "message": "Ветки обсуждения"
+  },
+  "threadsTitle": {
+    "message": "Ветки обсуждения проекта"
+  },
   "sendTo": {
     "message": "Передать в:"
   },

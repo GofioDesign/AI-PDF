@@ -12,7 +12,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
-        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint', 'optBranches', 'branchesTitle', 'branchHead',
+        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint', 'optBranches', 'branchesTitle', 'branchHead', 'optThreads', 'threadsTitle',
         'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote', 'step3Send', 'stepAisPanel', 'openAisPanel', 'aisHere', 'panelDone', 'step2Typing']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
@@ -574,6 +574,19 @@ BRANCHES = {
 }
 for _lang, _t in BRANCHES.items():
     L[_lang].update(zip(['optBranches', 'branchesTitle', 'branchHead'], _t))
+
+# Hilos de un proyecto de Claude Code (2.2.7)
+THREADS = {
+  'es': ('Hilos', 'Hilos del proyecto'), 'en': ('Threads', 'Project threads'),
+  'fr': ('Fils', 'Fils du projet'), 'de': ('Threads', 'Threads des Projekts'),
+  'it': ('Thread', 'Thread del progetto'), 'pt_BR': ('Threads', 'Threads do projeto'),
+  'pt_PT': ('Threads', 'Threads do projeto'), 'nl': ('Threads', 'Threads van het project'),
+  'pl': ('Wątki', 'Wątki projektu'), 'tr': ('Başlıklar', 'Projenin başlıkları'),
+  'ru': ('Ветки обсуждения', 'Ветки обсуждения проекта'), 'ja': ('スレッド', 'プロジェクトのスレッド'),
+  'ko': ('스레드', '프로젝트 스레드'), 'zh_CN': ('线程', '项目线程'), 'zh_TW': ('討論串', '專案討論串'),
+}
+for _lang, _t in THREADS.items():
+    L[_lang].update(zip(['optThreads', 'threadsTitle'], _t))
 
 # Nota final del .md (con el crédito activado): {ai} = la IA o web de origen,
 # {name} = el nombre corto de la extensión (enlazado), para que cambie solo con él

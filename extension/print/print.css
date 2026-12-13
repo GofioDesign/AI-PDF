@@ -123,10 +123,10 @@ main#doc {
 
 body.no-prompts .msg.user { display: none; }
 body.no-labels .msg .who { display: none; }
-body.no-branches .branches { display: none; }
-.branches { margin-top: 36px; border-top: 2px solid var(--line, #d0d7de); padding-top: 8px; }
-.branches-title { font-size: 1.15em; margin: 12px 0 4px; }
-.branch-head { font-size: .95em; color: var(--muted, #57606a); margin: 22px 0 10px; }
+body.no-branches .branches, body.no-threads .threads { display: none; }
+.extra { margin-top: 36px; border-top: 2px solid var(--line, #d0d7de); padding-top: 8px; }
+.extra-title { font-size: 1.15em; margin: 12px 0 4px; }
+.extra-head { font-size: .95em; color: var(--muted, #57606a); margin: 22px 0 10px; }
 body.compact { --fs: 13px; }
 body.compact .msg { margin-bottom: 12px; }
 body.compact .body p { margin: .4em 0; }

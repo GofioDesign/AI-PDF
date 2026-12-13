@@ -205,6 +205,12 @@
   "branchHead": {
     "message": "分支 {n}（从第 {from} 条消息开始）"
   },
+  "optThreads": {
+    "message": "线程"
+  },
+  "threadsTitle": {
+    "message": "项目线程"
+  },
   "sendTo": {
     "message": "发送到："
   },

@@ -205,6 +205,12 @@
   "branchHead": {
     "message": "Vertakking {n} (vanaf bericht {from})"
   },
+  "optThreads": {
+    "message": "Threads"
+  },
+  "threadsTitle": {
+    "message": "Threads van het project"
+  },
   "sendTo": {
     "message": "Sturen naar:"
   },

@@ -579,6 +579,57 @@
     return withImages(branchesOf(nodes, data.current_node), resolve);
   }
 
+  // ---------------------------------------------------------------------------
+  // Proyectos de Claude Code (claude.ai/code/project/chan_…): el chat del
+  // proyecto y sus hilos. La página solo monta unas filas a la vez y los hilos
+  // se abren de uno en uno: se leen de la API de la propia web, con la sesión.
+  // timeline = chat del proyecto (lo más nuevo primero, por páginas);
+  // threads/<id> = un hilo entero, del más antiguo al más nuevo. Texto en Markdown.
+  // ---------------------------------------------------------------------------
+  async function claudeCodeProject() {
+    const chan = location.pathname.match(/\/code\/project\/(chan_[A-Za-z0-9]+)/)?.[1];
+    if (!chan) return null;
+    const base = `/v1/code/channels/${encodeURIComponent(chan)}`;
+    const api = async (p) => {
+      const r = await fetch(base + p, { credentials: 'include', headers: { 'anthropic-version': '2023-06-01', accept: 'application/json' } });
+      if (!r.ok) throw new Error(`${r.status} ${p}`);
+      return r.json();
+    };
+    const toMsg = (x) => {
+      let md = (x.body || '').trim();
+      for (const a of x.attachments || []) md += `\n\n*[${a.filename || 'archivo'}]*`;
+      for (const o of x.attached_outputs || []) {
+        md += /^https:/.test(o.href || '') ? `\n\n[${o.filename || o.path || 'archivo'}](${o.href})` : `\n\n*[${o.filename || o.path || 'archivo'}]*`;
+      }
+      md = md.trim();
+      return md && { role: x.author_account_id ? 'user' : 'assistant', md };
+    };
+    const info = await api('').catch(() => null);
+    const items = [];
+    let cursor = '';
+    for (let i = 0; i < 50; i++) {
+      const page = await api(`/timeline?limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
+      items.push(...(page.data || []));
+      cursor = page.next_cursor;
+      if (!cursor || !page.data?.length) break;
+    }
+    items.sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+    const messages = items.map(toMsg).filter(Boolean);
+    const threads = [];
+    for (const root of items.filter((x) => x.has_thread)) {
+      try {
+        const th = await api(`/threads/${encodeURIComponent(root.id)}`);
+        const msgs = (th.data || []).map(toMsg).filter(Boolean);
+        if (msgs.length < 2) continue;   // solo la pregunta: no hay hilo que contar
+        const first = (root.body || '').replace(/\s+/g, ' ').trim();
+        threads.push({ title: first.length > 90 ? `${first.slice(0, 88)}…` : first || '—', messages: msgs });
+      } catch (err) {
+        console.warn('[IA → PDF] hilo', err);
+      }
+    }
+    return { title: info?.channel?.name || document.title.replace(/\s*[-|–]\s*Claude Code\s*$/i, ''), messages, threads };
+  }
+
   async function claudeArtifacts() {
     const data = await claudeConversation();
     if (!data) return null;
@@ -672,6 +723,19 @@
     const html = cleanNode(wrap);
     wrap.remove();
     return { ...base, mode: 'selection', title: rawTitle, messages: [{ role: 'content', html }] };
+  }
+
+  // b') Proyecto de Claude Code: el chat del proyecto y sus hilos
+  if (adapter?.name === 'Claude' && /^\/code\/project\/chan_/.test(location.pathname)) {
+    try {
+      const p = await claudeCodeProject();
+      if (p?.messages.length) {
+        return { ...base, site: 'Claude Code', mode: 'chat', title: p.title, messages: p.messages,
+          ...(p.threads.length ? { threads: p.threads } : {}) };
+      }
+    } catch (err) {
+      console.warn('[IA → PDF] Claude Code', err);
+    }
   }
 
   // b) Chat de IA reconocido

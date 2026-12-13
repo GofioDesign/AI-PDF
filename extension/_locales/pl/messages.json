@@ -205,6 +205,12 @@
   "branchHead": {
     "message": "Gałąź {n} (od wiadomości {from})"
   },
+  "optThreads": {
+    "message": "Wątki"
+  },
+  "threadsTitle": {
+    "message": "Wątki projektu"
+  },
   "sendTo": {
     "message": "Wyślij do:"
   },

@@ -205,6 +205,12 @@
   "branchHead": {
     "message": "分支 {n}（從第 {from} 則訊息開始）"
   },
+  "optThreads": {
+    "message": "討論串"
+  },
+  "threadsTitle": {
+    "message": "專案討論串"
+  },
   "sendTo": {
     "message": "傳送到："
   },
