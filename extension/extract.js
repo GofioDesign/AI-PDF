@@ -33,6 +33,8 @@
       selector: '[data-user-message-bubble], [data-response-body], [data-message-author-role]',
       role: (el) =>
         el.matches('[data-user-message-bubble], [data-message-author-role="user"]') ? 'user' : 'assistant',
+      // Los turnos antiguos llegan con retraso al subir (modo Work, conversaciones largas)
+      settle: 4000,
       title: (t) => t.replace(/\s*[-|–]\s*ChatGPT\s*$/i, '').replace(/^ChatGPT\s*[-|–]\s*/i, '')
     },
     {
@@ -254,8 +256,12 @@
     return document.scrollingElement;
   }
 
+  // Lo que no se pinta (display:none…) no cuenta: ChatGPT deja montada, oculta,
+  // la conversación anterior al cambiar entre Chat, Work y Codex.
+  const rendered = (el) => el.checkVisibility?.() !== false;
+
   function currentItems() {
-    const all = [...document.querySelectorAll(adapter.selector)];
+    const all = [...document.querySelectorAll(adapter.selector)].filter(rendered);
     // quitar coincidencias anidadas
     return all.filter((el) => !all.some((o) => o !== el && o.contains(el)));
   }
@@ -289,14 +295,17 @@
     const scroller = scrollParent(first);
     const startTop = scroller.scrollTop;
 
-    // 1. Subir hasta arriba para que carguen los mensajes antiguos
-    let lastHeight = -1, stable = 0;
-    for (let i = 0; i < 40 && stable < 2; i++) {
+    // 1. Subir hasta arriba para que carguen los mensajes antiguos, hasta que
+    // nada cambie durante `settle` ms (ChatGPT tarda más de 2 s en cargar
+    // los primeros turnos)
+    const settle = adapter.settle || 1200;
+    let last = '', quiet = 0;
+    for (let i = 0; i < 60 && quiet < settle; i++) {
       scroller.scrollTop = 0;
-      await sleep(600);
-      const h = scroller.scrollHeight;
-      stable = h === lastHeight ? stable + 1 : 0;
-      lastHeight = h;
+      await sleep(500);
+      const now = `${scroller.scrollHeight}|${currentItems().length}`;
+      quiet = now === last ? quiet + 500 : 0;
+      last = now;
     }
 
     // 2. Bajar por tramos recogiendo los mensajes (por si se desmontan)
@@ -541,7 +550,7 @@
   }
 
   // c) Cualquier otra página: contenido principal
-  const main = document.querySelector('main article, article, main, [role="main"]') || document.body;
+  const main = [...document.querySelectorAll('main article, article, main, [role="main"]')].find(rendered) || document.body;
   const wrap = main.cloneNode(true);
   wrap.querySelectorAll('header, footer, aside, nav, [role="navigation"], [role="banner"], [role="contentinfo"]').forEach((n) => n.remove());
   document.body.appendChild(wrap);
