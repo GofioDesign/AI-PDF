@@ -338,6 +338,94 @@ function initMarkdown() {
   });
 }
 
+// ---------------------------------------------------------------------------
+// Pasar el chat a otra IA: botones de las IAs marcadas en «Mis IAs». Al pulsar
+// uno se copia el Markdown (con una instrucción para la IA) y se abre esa IA;
+// con el permiso de su web aparece allí un botón «Pegar aquí».
+// ---------------------------------------------------------------------------
+const SEND = { aiTargets: [], reuseTab: true, handoff: true };
+let sendOpts = { ...SEND };
+
+function handoffText(tg) {
+  const md = markdown();
+  if (!sendOpts.handoff) return md;
+  return `${t(tg.code ? 'handoffCode' : 'handoffPrompt').replace('{ai}', currentSite || 'IA')}\n\n${md}`;
+}
+
+async function sendTo(tg) {
+  const status = document.getElementById('sendStatus');
+  const text = handoffText(tg);
+  try { await navigator.clipboard.writeText(text); } catch (err) { console.warn(err); }
+  let res = 'error';
+  try {
+    res = await chrome.runtime.sendMessage({ type: 'transfer', target: tg.id, text, reuse: sendOpts.reuseTab, fileName: fileName() });
+  } catch (err) { console.warn(err); }
+  status.textContent = t(res === 'button' ? 'sentButton' : 'sentClipboard').replace('{ai}', tg.name);
+}
+
+function renderSendButtons() {
+  const box = document.getElementById('sendButtons');
+  box.replaceChildren();
+  const chosen = AI_TARGETS.filter((tg) => sendOpts.aiTargets.includes(tg.id));
+  for (const tg of chosen) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `send-btn${tg.mode ? ' mode' : ''}`;
+    b.textContent = tg.name;
+    b.addEventListener('click', () => sendTo(tg));
+    box.appendChild(b);
+  }
+  if (!chosen.length) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'send-empty';
+    b.textContent = t('noTargets');
+    b.addEventListener('click', () => { document.getElementById('aiMenu').open = true; });
+    box.appendChild(b);
+  }
+}
+
+async function saveSend() {
+  try { await chrome.storage.local.set(sendOpts); } catch {}
+}
+
+async function initSend() {
+  try { sendOpts = { ...SEND, ...(await chrome.storage.local.get(SEND)) }; } catch {}
+  for (const tg of AI_TARGETS) {
+    const label = document.createElement('label');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = sendOpts.aiTargets.includes(tg.id);
+    cb.addEventListener('change', async () => {
+      if (cb.checked) {
+        // Permiso solo para esa web; si se rechaza, sigue funcionando con Ctrl+V
+        try { await chrome.permissions.request({ origins: tg.origins }); } catch (err) { console.warn(err); }
+        sendOpts.aiTargets = [...new Set([...sendOpts.aiTargets, tg.id])];
+      } else {
+        sendOpts.aiTargets = sendOpts.aiTargets.filter((x) => x !== tg.id);
+        const still = AI_TARGETS.filter((x) => sendOpts.aiTargets.includes(x.id)).flatMap((x) => x.origins);
+        const drop = tg.origins.filter((o) => !still.includes(o));
+        if (drop.length) try { await chrome.permissions.remove({ origins: drop }); } catch (err) { console.warn(err); }
+      }
+      await saveSend();
+      renderSendButtons();
+    });
+    label.append(cb, ` ${tg.name}`);
+    document.getElementById(tg.mode ? 'aiModes' : 'aiList').appendChild(label);
+  }
+  for (const [id, key] of [['optReuse', 'reuseTab'], ['optHandoff', 'handoff']]) {
+    const el = document.getElementById(id);
+    el.checked = sendOpts[key];
+    el.addEventListener('change', () => { sendOpts[key] = el.checked; saveSend(); });
+  }
+  // Cerrar el menú al pulsar fuera
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('aiMenu');
+    if (menu.open && !menu.contains(e.target) && !e.target.closest('.send-empty')) menu.open = false;
+  });
+  renderSendButtons();
+}
+
 function notFound() {
   document.getElementById('docTitle').textContent = '—';
   const p = document.createElement('p');
@@ -357,6 +445,7 @@ function notFound() {
   await initOpts();
   document.getElementById('printBtn').addEventListener('click', () => window.print());
   initMarkdown();
+  await initSend();
 
   const id = new URLSearchParams(location.search).get('id');
   try {

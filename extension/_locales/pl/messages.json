@@ -189,5 +189,44 @@
   },
   "mdCredit": {
     "message": "Konwersja z {ai} za pomocą {name} od Gofio Design"
+  },
+  "sendTo": {
+    "message": "Wyślij do:"
+  },
+  "myAis": {
+    "message": "Moje AI"
+  },
+  "myAisHint": {
+    "message": "Zaznacz AI, z których korzystasz, a pojawią się jako przyciski. Chrome poprosi o zgodę dla każdej strony: dzięki niej rozszerzenie znajdzie kartę i doda w polu tekstowym przycisk „Wklej tutaj czat”."
+  },
+  "otherMode": {
+    "message": "Inny tryb"
+  },
+  "reuseTab": {
+    "message": "Użyj otwartej karty, jeśli jest"
+  },
+  "addHandoff": {
+    "message": "Dodaj instrukcję dla AI"
+  },
+  "noTargets": {
+    "message": "Wybierz swoje AI"
+  },
+  "handoffPrompt": {
+    "message": "Oto rozmowa, którą prowadziłem z {ai}, w Markdown. Przeczytaj ją całą, podsumuj w kilku zdaniach, na czym skończyliśmy, i poczekaj na moje następne polecenie. Nie odpowiadaj na stare wiadomości."
+  },
+  "handoffCode": {
+    "message": "Oto rozmowa, którą prowadziłem z {ai}, w Markdown. Użyj jej jako kontekstu i specyfikacji zadania: zanim cokolwiek zmienisz, podsumuj ustalenia i zaproponuj kroki."
+  },
+  "pasteHere": {
+    "message": "Wklej tutaj czat"
+  },
+  "pasteClose": {
+    "message": "Zamknij"
+  },
+  "sentButton": {
+    "message": "Skopiowano. W {ai} kliknij „Wklej tutaj czat” (lub Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "Skopiowano. W {ai} wklej przez Ctrl+V."
   }
 }

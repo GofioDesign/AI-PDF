@@ -189,5 +189,44 @@
   },
   "mdCredit": {
     "message": "Conversione da {ai} realizzata con {name} di Gofio Design"
+  },
+  "sendTo": {
+    "message": "Invia a:"
+  },
+  "myAis": {
+    "message": "Le mie IA"
+  },
+  "myAisHint": {
+    "message": "Spunta le IA che usi e appariranno come pulsanti. Chrome chiederà il permesso per ogni sito: con esso, l’estensione trova la sua scheda e aggiunge un pulsante «Incolla qui la chat» nella casella di testo."
+  },
+  "otherMode": {
+    "message": "Altra modalità"
+  },
+  "reuseTab": {
+    "message": "Usa la sua scheda se è già aperta"
+  },
+  "addHandoff": {
+    "message": "Aggiungi un’istruzione per l’IA"
+  },
+  "noTargets": {
+    "message": "Scegli le tue IA"
+  },
+  "handoffPrompt": {
+    "message": "Ecco una conversazione che ho avuto con {ai}, in Markdown. Leggila tutta, riassumi in poche righe a che punto eravamo e aspetta la mia prossima istruzione. Non rispondere ai vecchi messaggi."
+  },
+  "handoffCode": {
+    "message": "Ecco una conversazione che ho avuto con {ai}, in Markdown. Usala come contesto e specifica del compito: prima di modificare qualcosa, riassumi quanto concordato e proponi i passaggi."
+  },
+  "pasteHere": {
+    "message": "Incolla qui la chat"
+  },
+  "pasteClose": {
+    "message": "Chiudi"
+  },
+  "sentButton": {
+    "message": "Copiato. In {ai}, fai clic su «Incolla qui la chat» (o Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "Copiato. In {ai}, incolla con Ctrl+V."
   }
 }

@@ -12,7 +12,8 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
-        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit']
+        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit',
+        'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
 EXT_EN = 'https://gofiodesign.eu/extensions.html'
@@ -553,6 +554,106 @@ MD_CREDIT = {
 }
 for _lang, _t in MD_CREDIT.items():
     L[_lang]['mdCredit'] = _t
+
+# Pasar el chat a otra IA: fila «Pasar a:», menú «Mis IAs», instrucción para la
+# IA de destino ({ai} = IA de origen), botón que se pone en su cuadro de texto
+# y aviso tras pulsar ({ai} = IA de destino)
+SEND_KEYS = ['sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard']
+SEND = {
+  'es': ('Pasar a:', 'Mis IAs',
+         'Marca las IAs que usas y aparecerán como botones. Chrome te pedirá permiso para cada web: con él, la extensión encuentra su pestaña y pone un botón «Pegar aquí el chat» en el cuadro de texto.',
+         'Otro modo', 'Usar su pestaña si ya está abierta', 'Añadir una instrucción para la IA', 'Elige tus IAs',
+         'Te paso una conversación que tuve con {ai}, en Markdown. Léela entera, resume en pocas líneas dónde nos quedamos y espera mi siguiente instrucción. No respondas a los mensajes antiguos.',
+         'Te paso una conversación que tuve con {ai}, en Markdown. Úsala como contexto y especificación de la tarea: antes de cambiar nada, resume lo acordado y propón los pasos.',
+         'Pegar aquí el chat', 'Cerrar', 'Copiado. En {ai}, pulsa «Pegar aquí el chat» (o Ctrl+V).', 'Copiado. En {ai}, pega con Ctrl+V.'),
+  'en': ('Send to:', 'My AIs',
+         'Tick the AIs you use and they will appear as buttons. Chrome will ask for permission for each site: with it, the extension finds its tab and adds a “Paste chat here” button to the text box.',
+         'Other mode', 'Use its tab if already open', 'Add an instruction for the AI', 'Choose your AIs',
+         'Here is a conversation I had with {ai}, in Markdown. Read all of it, sum up in a few lines where we left off and wait for my next instruction. Do not reply to the old messages.',
+         'Here is a conversation I had with {ai}, in Markdown. Use it as context and as the spec for the task: before changing anything, sum up what was agreed and propose the steps.',
+         'Paste chat here', 'Close', 'Copied. In {ai}, click “Paste chat here” (or Ctrl+V).', 'Copied. In {ai}, paste with Ctrl+V.'),
+  'fr': ('Envoyer à :', 'Mes IA',
+         'Cochez les IA que vous utilisez : elles apparaîtront comme boutons. Chrome demandera l’autorisation pour chaque site ; avec elle, l’extension trouve son onglet et ajoute un bouton « Coller le chat ici » dans la zone de texte.',
+         'Autre mode', 'Utiliser son onglet s’il est déjà ouvert', 'Ajouter une consigne pour l’IA', 'Choisissez vos IA',
+         'Voici une conversation que j’ai eue avec {ai}, en Markdown. Lis-la en entier, résume en quelques lignes où nous en étions et attends ma prochaine consigne. Ne réponds pas aux anciens messages.',
+         'Voici une conversation que j’ai eue avec {ai}, en Markdown. Utilise-la comme contexte et cahier des charges de la tâche : avant de modifier quoi que ce soit, résume ce qui a été convenu et propose les étapes.',
+         'Coller le chat ici', 'Fermer', 'Copié. Dans {ai}, cliquez sur « Coller le chat ici » (ou Ctrl+V).', 'Copié. Dans {ai}, collez avec Ctrl+V.'),
+  'de': ('Senden an:', 'Meine KIs',
+         'Hake die KIs an, die du nutzt – sie erscheinen als Schaltflächen. Chrome fragt für jede Website nach einer Berechtigung: Damit findet die Erweiterung ihren Tab und fügt im Textfeld eine Schaltfläche „Chat hier einfügen“ hinzu.',
+         'Anderer Modus', 'Vorhandenen Tab verwenden, falls offen', 'Anweisung für die KI hinzufügen', 'KIs auswählen',
+         'Hier ist ein Gespräch, das ich mit {ai} geführt habe, in Markdown. Lies es ganz, fasse in wenigen Zeilen zusammen, wo wir stehengeblieben sind, und warte auf meine nächste Anweisung. Antworte nicht auf die alten Nachrichten.',
+         'Hier ist ein Gespräch, das ich mit {ai} geführt habe, in Markdown. Nutze es als Kontext und Vorgabe für die Aufgabe: Fasse vor jeder Änderung zusammen, was vereinbart wurde, und schlage die Schritte vor.',
+         'Chat hier einfügen', 'Schließen', 'Kopiert. Klicke in {ai} auf „Chat hier einfügen“ (oder Strg+V).', 'Kopiert. Füge es in {ai} mit Strg+V ein.'),
+  'it': ('Invia a:', 'Le mie IA',
+         'Spunta le IA che usi e appariranno come pulsanti. Chrome chiederà il permesso per ogni sito: con esso, l’estensione trova la sua scheda e aggiunge un pulsante «Incolla qui la chat» nella casella di testo.',
+         'Altra modalità', 'Usa la sua scheda se è già aperta', 'Aggiungi un’istruzione per l’IA', 'Scegli le tue IA',
+         'Ecco una conversazione che ho avuto con {ai}, in Markdown. Leggila tutta, riassumi in poche righe a che punto eravamo e aspetta la mia prossima istruzione. Non rispondere ai vecchi messaggi.',
+         'Ecco una conversazione che ho avuto con {ai}, in Markdown. Usala come contesto e specifica del compito: prima di modificare qualcosa, riassumi quanto concordato e proponi i passaggi.',
+         'Incolla qui la chat', 'Chiudi', 'Copiato. In {ai}, fai clic su «Incolla qui la chat» (o Ctrl+V).', 'Copiato. In {ai}, incolla con Ctrl+V.'),
+  'pt_BR': ('Enviar para:', 'Minhas IAs',
+         'Marque as IAs que você usa e elas aparecerão como botões. O Chrome pedirá permissão para cada site: com ela, a extensão encontra a aba e coloca um botão “Colar o chat aqui” na caixa de texto.',
+         'Outro modo', 'Usar a aba dela se já estiver aberta', 'Adicionar uma instrução para a IA', 'Escolha suas IAs',
+         'Esta é uma conversa que tive com {ai}, em Markdown. Leia tudo, resuma em poucas linhas onde paramos e aguarde minha próxima instrução. Não responda às mensagens antigas.',
+         'Esta é uma conversa que tive com {ai}, em Markdown. Use-a como contexto e especificação da tarefa: antes de mudar qualquer coisa, resuma o que foi combinado e proponha os passos.',
+         'Colar o chat aqui', 'Fechar', 'Copiado. No {ai}, clique em “Colar o chat aqui” (ou Ctrl+V).', 'Copiado. No {ai}, cole com Ctrl+V.'),
+  'pt_PT': ('Enviar para:', 'As minhas IAs',
+         'Assinale as IAs que utiliza e aparecerão como botões. O Chrome pedirá autorização para cada site: com ela, a extensão encontra o separador e coloca um botão “Colar o chat aqui” na caixa de texto.',
+         'Outro modo', 'Usar o separador dela se já estiver aberto', 'Adicionar uma instrução para a IA', 'Escolha as suas IAs',
+         'Esta é uma conversa que tive com {ai}, em Markdown. Lê-a toda, resume em poucas linhas onde ficámos e aguarda a minha próxima instrução. Não respondas às mensagens antigas.',
+         'Esta é uma conversa que tive com {ai}, em Markdown. Usa-a como contexto e especificação da tarefa: antes de alterar algo, resume o que foi combinado e propõe os passos.',
+         'Colar o chat aqui', 'Fechar', 'Copiado. No {ai}, clique em “Colar o chat aqui” (ou Ctrl+V).', 'Copiado. No {ai}, cole com Ctrl+V.'),
+  'nl': ('Sturen naar:', 'Mijn AI’s',
+         'Vink de AI’s aan die je gebruikt; ze verschijnen als knoppen. Chrome vraagt per website om toestemming: daarmee vindt de extensie het tabblad en zet een knop ‘Chat hier plakken’ in het tekstvak.',
+         'Andere modus', 'Open tabblad gebruiken als dat er is', 'Instructie voor de AI toevoegen', 'Kies je AI’s',
+         'Hier is een gesprek dat ik met {ai} had, in Markdown. Lees het helemaal, vat in een paar regels samen waar we gebleven waren en wacht op mijn volgende instructie. Reageer niet op de oude berichten.',
+         'Hier is een gesprek dat ik met {ai} had, in Markdown. Gebruik het als context en specificatie van de taak: vat vóór je iets wijzigt samen wat is afgesproken en stel de stappen voor.',
+         'Chat hier plakken', 'Sluiten', 'Gekopieerd. Klik in {ai} op ‘Chat hier plakken’ (of Ctrl+V).', 'Gekopieerd. Plak in {ai} met Ctrl+V.'),
+  'pl': ('Wyślij do:', 'Moje AI',
+         'Zaznacz AI, z których korzystasz, a pojawią się jako przyciski. Chrome poprosi o zgodę dla każdej strony: dzięki niej rozszerzenie znajdzie kartę i doda w polu tekstowym przycisk „Wklej tutaj czat”.',
+         'Inny tryb', 'Użyj otwartej karty, jeśli jest', 'Dodaj instrukcję dla AI', 'Wybierz swoje AI',
+         'Oto rozmowa, którą prowadziłem z {ai}, w Markdown. Przeczytaj ją całą, podsumuj w kilku zdaniach, na czym skończyliśmy, i poczekaj na moje następne polecenie. Nie odpowiadaj na stare wiadomości.',
+         'Oto rozmowa, którą prowadziłem z {ai}, w Markdown. Użyj jej jako kontekstu i specyfikacji zadania: zanim cokolwiek zmienisz, podsumuj ustalenia i zaproponuj kroki.',
+         'Wklej tutaj czat', 'Zamknij', 'Skopiowano. W {ai} kliknij „Wklej tutaj czat” (lub Ctrl+V).', 'Skopiowano. W {ai} wklej przez Ctrl+V.'),
+  'tr': ('Gönder:', 'Yapay zekâlarım',
+         'Kullandığın yapay zekâları işaretle; düğme olarak görünürler. Chrome her site için izin ister: bu izinle uzantı sekmesini bulur ve metin kutusuna “Sohbeti buraya yapıştır” düğmesi ekler.',
+         'Diğer mod', 'Açıksa onun sekmesini kullan', 'Yapay zekâ için talimat ekle', 'Yapay zekâlarını seç',
+         '{ai} ile yaptığım bir sohbeti Markdown olarak gönderiyorum. Tamamını oku, kaldığımız yeri birkaç satırda özetle ve bir sonraki talimatımı bekle. Eski mesajlara yanıt verme.',
+         '{ai} ile yaptığım bir sohbeti Markdown olarak gönderiyorum. Bunu görevin bağlamı ve tanımı olarak kullan: bir şey değiştirmeden önce kararlaştırılanları özetle ve adımları öner.',
+         'Sohbeti buraya yapıştır', 'Kapat', 'Kopyalandı. {ai} içinde “Sohbeti buraya yapıştır”a tıkla (veya Ctrl+V).', 'Kopyalandı. {ai} içinde Ctrl+V ile yapıştır.'),
+  'ru': ('Передать в:', 'Мои ИИ',
+         'Отметьте ИИ, которыми пользуетесь, — они появятся в виде кнопок. Chrome попросит разрешение для каждого сайта: с ним расширение найдёт вкладку и добавит в поле ввода кнопку «Вставить чат сюда».',
+         'Другой режим', 'Использовать открытую вкладку', 'Добавить инструкцию для ИИ', 'Выберите свои ИИ',
+         'Вот мой разговор с {ai} в формате Markdown. Прочитай его целиком, кратко опиши, на чём мы остановились, и жди моей следующей инструкции. Не отвечай на старые сообщения.',
+         'Вот мой разговор с {ai} в формате Markdown. Используй его как контекст и описание задачи: прежде чем что-то менять, кратко изложи договорённости и предложи шаги.',
+         'Вставить чат сюда', 'Закрыть', 'Скопировано. В {ai} нажмите «Вставить чат сюда» (или Ctrl+V).', 'Скопировано. В {ai} вставьте через Ctrl+V.'),
+  'ja': ('送信先：', 'マイ AI',
+         '使っている AI にチェックを入れるとボタンとして表示されます。サイトごとに Chrome が許可を求めます。許可すると、拡張機能がそのタブを見つけ、入力欄に「ここにチャットを貼り付け」ボタンを表示します。',
+         '別のモード', '開いているタブがあれば使う', 'AI への指示を追加', 'AI を選ぶ',
+         '{ai} との会話を Markdown で渡します。すべて読み、どこまで進んだかを数行で要約して、次の指示を待ってください。過去のメッセージには返答しないでください。',
+         '{ai} との会話を Markdown で渡します。タスクの背景と仕様として使ってください。何かを変更する前に、合意した内容を要約し、手順を提案してください。',
+         'ここにチャットを貼り付け', '閉じる', 'コピーしました。{ai} で「ここにチャットを貼り付け」を押してください（または Ctrl+V）。', 'コピーしました。{ai} で Ctrl+V で貼り付けてください。'),
+  'ko': ('보내기:', '내 AI',
+         '사용하는 AI를 선택하면 버튼으로 표시됩니다. 사이트마다 Chrome이 권한을 요청합니다. 허용하면 확장 프로그램이 해당 탭을 찾아 입력란에 “여기에 채팅 붙여넣기” 버튼을 추가합니다.',
+         '다른 모드', '열린 탭이 있으면 사용', 'AI용 안내 추가', 'AI 선택',
+         '{ai}와(과) 나눈 대화를 Markdown으로 전달합니다. 전부 읽고 어디까지 진행했는지 몇 줄로 요약한 뒤 다음 지시를 기다려 주세요. 이전 메시지에는 답하지 마세요.',
+         '{ai}와(과) 나눈 대화를 Markdown으로 전달합니다. 작업의 맥락과 명세로 사용하세요. 무엇이든 바꾸기 전에 합의한 내용을 요약하고 단계를 제안해 주세요.',
+         '여기에 채팅 붙여넣기', '닫기', '복사됨. {ai}에서 “여기에 채팅 붙여넣기”를 누르세요(또는 Ctrl+V).', '복사됨. {ai}에서 Ctrl+V로 붙여넣으세요.'),
+  'zh_CN': ('发送到：', '我的 AI',
+         '勾选你使用的 AI，它们会显示为按钮。Chrome 会为每个网站请求权限：获得权限后，扩展程序会找到其标签页，并在输入框中添加“在此粘贴聊天”按钮。',
+         '其他模式', '如已打开则使用其标签页', '为 AI 添加说明', '选择你的 AI',
+         '这是我与 {ai} 的一段对话，格式为 Markdown。请完整阅读，用几行概括我们进行到哪里，然后等待我的下一条指示。不要回复旧消息。',
+         '这是我与 {ai} 的一段对话，格式为 Markdown。请把它作为任务的背景和需求：在做任何修改之前，先概括已达成的共识并提出步骤。',
+         '在此粘贴聊天', '关闭', '已复制。在 {ai} 中点击“在此粘贴聊天”（或按 Ctrl+V）。', '已复制。在 {ai} 中按 Ctrl+V 粘贴。'),
+  'zh_TW': ('傳送到：', '我的 AI',
+         '勾選你使用的 AI，它們會顯示為按鈕。Chrome 會為每個網站要求權限：取得權限後，擴充功能會找到其分頁，並在輸入框中加入「在此貼上聊天」按鈕。',
+         '其他模式', '如已開啟則使用其分頁', '為 AI 加入說明', '選擇你的 AI',
+         '這是我與 {ai} 的一段對話，格式為 Markdown。請完整閱讀，用幾行概括我們進行到哪裡，然後等待我的下一個指示。不要回覆舊訊息。',
+         '這是我與 {ai} 的一段對話，格式為 Markdown。請把它當作任務的背景與規格：在做任何修改之前，先概括已達成的共識並提出步驟。',
+         '在此貼上聊天', '關閉', '已複製。在 {ai} 中點選「在此貼上聊天」（或按 Ctrl+V）。', '已複製。在 {ai} 中按 Ctrl+V 貼上。'),
+}
+for _lang, _t in SEND.items():
+    assert len(_t) == len(SEND_KEYS), _lang
+    L[_lang].update(zip(SEND_KEYS, _t))
 
 # Vista de impresión: «Más extensiones» en la línea de ayuda y «Apoya el
 # proyecto» bajo el botón de imprimir (las dos mitades de moreLink)

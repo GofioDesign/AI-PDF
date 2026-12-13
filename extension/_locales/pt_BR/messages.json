@@ -189,5 +189,44 @@
   },
   "mdCredit": {
     "message": "Conversão de {ai} feita com {name}, da Gofio Design"
+  },
+  "sendTo": {
+    "message": "Enviar para:"
+  },
+  "myAis": {
+    "message": "Minhas IAs"
+  },
+  "myAisHint": {
+    "message": "Marque as IAs que você usa e elas aparecerão como botões. O Chrome pedirá permissão para cada site: com ela, a extensão encontra a aba e coloca um botão “Colar o chat aqui” na caixa de texto."
+  },
+  "otherMode": {
+    "message": "Outro modo"
+  },
+  "reuseTab": {
+    "message": "Usar a aba dela se já estiver aberta"
+  },
+  "addHandoff": {
+    "message": "Adicionar uma instrução para a IA"
+  },
+  "noTargets": {
+    "message": "Escolha suas IAs"
+  },
+  "handoffPrompt": {
+    "message": "Esta é uma conversa que tive com {ai}, em Markdown. Leia tudo, resuma em poucas linhas onde paramos e aguarde minha próxima instrução. Não responda às mensagens antigas."
+  },
+  "handoffCode": {
+    "message": "Esta é uma conversa que tive com {ai}, em Markdown. Use-a como contexto e especificação da tarefa: antes de mudar qualquer coisa, resuma o que foi combinado e proponha os passos."
+  },
+  "pasteHere": {
+    "message": "Colar o chat aqui"
+  },
+  "pasteClose": {
+    "message": "Fechar"
+  },
+  "sentButton": {
+    "message": "Copiado. No {ai}, clique em “Colar o chat aqui” (ou Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "Copiado. No {ai}, cole com Ctrl+V."
   }
 }

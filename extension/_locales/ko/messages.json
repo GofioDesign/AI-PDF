@@ -189,5 +189,44 @@
   },
   "mdCredit": {
     "message": "Gofio Design의 {name}(으)로 {ai}에서 변환"
+  },
+  "sendTo": {
+    "message": "보내기:"
+  },
+  "myAis": {
+    "message": "내 AI"
+  },
+  "myAisHint": {
+    "message": "사용하는 AI를 선택하면 버튼으로 표시됩니다. 사이트마다 Chrome이 권한을 요청합니다. 허용하면 확장 프로그램이 해당 탭을 찾아 입력란에 “여기에 채팅 붙여넣기” 버튼을 추가합니다."
+  },
+  "otherMode": {
+    "message": "다른 모드"
+  },
+  "reuseTab": {
+    "message": "열린 탭이 있으면 사용"
+  },
+  "addHandoff": {
+    "message": "AI용 안내 추가"
+  },
+  "noTargets": {
+    "message": "AI 선택"
+  },
+  "handoffPrompt": {
+    "message": "{ai}와(과) 나눈 대화를 Markdown으로 전달합니다. 전부 읽고 어디까지 진행했는지 몇 줄로 요약한 뒤 다음 지시를 기다려 주세요. 이전 메시지에는 답하지 마세요."
+  },
+  "handoffCode": {
+    "message": "{ai}와(과) 나눈 대화를 Markdown으로 전달합니다. 작업의 맥락과 명세로 사용하세요. 무엇이든 바꾸기 전에 합의한 내용을 요약하고 단계를 제안해 주세요."
+  },
+  "pasteHere": {
+    "message": "여기에 채팅 붙여넣기"
+  },
+  "pasteClose": {
+    "message": "닫기"
+  },
+  "sentButton": {
+    "message": "복사됨. {ai}에서 “여기에 채팅 붙여넣기”를 누르세요(또는 Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "복사됨. {ai}에서 Ctrl+V로 붙여넣으세요."
   }
 }

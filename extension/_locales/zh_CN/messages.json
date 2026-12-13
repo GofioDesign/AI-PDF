@@ -189,5 +189,44 @@
   },
   "mdCredit": {
     "message": "由 Gofio Design 的 {name} 从 {ai} 转换"
+  },
+  "sendTo": {
+    "message": "发送到："
+  },
+  "myAis": {
+    "message": "我的 AI"
+  },
+  "myAisHint": {
+    "message": "勾选你使用的 AI，它们会显示为按钮。Chrome 会为每个网站请求权限：获得权限后，扩展程序会找到其标签页，并在输入框中添加“在此粘贴聊天”按钮。"
+  },
+  "otherMode": {
+    "message": "其他模式"
+  },
+  "reuseTab": {
+    "message": "如已打开则使用其标签页"
+  },
+  "addHandoff": {
+    "message": "为 AI 添加说明"
+  },
+  "noTargets": {
+    "message": "选择你的 AI"
+  },
+  "handoffPrompt": {
+    "message": "这是我与 {ai} 的一段对话，格式为 Markdown。请完整阅读，用几行概括我们进行到哪里，然后等待我的下一条指示。不要回复旧消息。"
+  },
+  "handoffCode": {
+    "message": "这是我与 {ai} 的一段对话，格式为 Markdown。请把它作为任务的背景和需求：在做任何修改之前，先概括已达成的共识并提出步骤。"
+  },
+  "pasteHere": {
+    "message": "在此粘贴聊天"
+  },
+  "pasteClose": {
+    "message": "关闭"
+  },
+  "sentButton": {
+    "message": "已复制。在 {ai} 中点击“在此粘贴聊天”（或按 Ctrl+V）。"
+  },
+  "sentClipboard": {
+    "message": "已复制。在 {ai} 中按 Ctrl+V 粘贴。"
   }
 }

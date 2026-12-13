@@ -189,5 +189,44 @@
   },
   "mdCredit": {
     "message": "Conversión desde {ai} facilitada por {name} de Gofio Design"
+  },
+  "sendTo": {
+    "message": "Pasar a:"
+  },
+  "myAis": {
+    "message": "Mis IAs"
+  },
+  "myAisHint": {
+    "message": "Marca las IAs que usas y aparecerán como botones. Chrome te pedirá permiso para cada web: con él, la extensión encuentra su pestaña y pone un botón «Pegar aquí el chat» en el cuadro de texto."
+  },
+  "otherMode": {
+    "message": "Otro modo"
+  },
+  "reuseTab": {
+    "message": "Usar su pestaña si ya está abierta"
+  },
+  "addHandoff": {
+    "message": "Añadir una instrucción para la IA"
+  },
+  "noTargets": {
+    "message": "Elige tus IAs"
+  },
+  "handoffPrompt": {
+    "message": "Te paso una conversación que tuve con {ai}, en Markdown. Léela entera, resume en pocas líneas dónde nos quedamos y espera mi siguiente instrucción. No respondas a los mensajes antiguos."
+  },
+  "handoffCode": {
+    "message": "Te paso una conversación que tuve con {ai}, en Markdown. Úsala como contexto y especificación de la tarea: antes de cambiar nada, resume lo acordado y propón los pasos."
+  },
+  "pasteHere": {
+    "message": "Pegar aquí el chat"
+  },
+  "pasteClose": {
+    "message": "Cerrar"
+  },
+  "sentButton": {
+    "message": "Copiado. En {ai}, pulsa «Pegar aquí el chat» (o Ctrl+V)."
+  },
+  "sentClipboard": {
+    "message": "Copiado. En {ai}, pega con Ctrl+V."
   }
 }

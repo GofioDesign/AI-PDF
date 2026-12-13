@@ -189,5 +189,44 @@
   },
   "mdCredit": {
     "message": "Konvertiert aus {ai} mit {name} von Gofio Design"
+  },
+  "sendTo": {
+    "message": "Senden an:"
+  },
+  "myAis": {
+    "message": "Meine KIs"
+  },
+  "myAisHint": {
+    "message": "Hake die KIs an, die du nutzt – sie erscheinen als Schaltflächen. Chrome fragt für jede Website nach einer Berechtigung: Damit findet die Erweiterung ihren Tab und fügt im Textfeld eine Schaltfläche „Chat hier einfügen“ hinzu."
+  },
+  "otherMode": {
+    "message": "Anderer Modus"
+  },
+  "reuseTab": {
+    "message": "Vorhandenen Tab verwenden, falls offen"
+  },
+  "addHandoff": {
+    "message": "Anweisung für die KI hinzufügen"
+  },
+  "noTargets": {
+    "message": "KIs auswählen"
+  },
+  "handoffPrompt": {
+    "message": "Hier ist ein Gespräch, das ich mit {ai} geführt habe, in Markdown. Lies es ganz, fasse in wenigen Zeilen zusammen, wo wir stehengeblieben sind, und warte auf meine nächste Anweisung. Antworte nicht auf die alten Nachrichten."
+  },
+  "handoffCode": {
+    "message": "Hier ist ein Gespräch, das ich mit {ai} geführt habe, in Markdown. Nutze es als Kontext und Vorgabe für die Aufgabe: Fasse vor jeder Änderung zusammen, was vereinbart wurde, und schlage die Schritte vor."
+  },
+  "pasteHere": {
+    "message": "Chat hier einfügen"
+  },
+  "pasteClose": {
+    "message": "Schließen"
+  },
+  "sentButton": {
+    "message": "Kopiert. Klicke in {ai} auf „Chat hier einfügen“ (oder Strg+V)."
+  },
+  "sentClipboard": {
+    "message": "Kopiert. Füge es in {ai} mit Strg+V ein."
   }
 }

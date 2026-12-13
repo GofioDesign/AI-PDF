@@ -189,5 +189,44 @@
   },
   "mdCredit": {
     "message": "{ai} から Gofio Design の {name} で変換"
+  },
+  "sendTo": {
+    "message": "送信先："
+  },
+  "myAis": {
+    "message": "マイ AI"
+  },
+  "myAisHint": {
+    "message": "使っている AI にチェックを入れるとボタンとして表示されます。サイトごとに Chrome が許可を求めます。許可すると、拡張機能がそのタブを見つけ、入力欄に「ここにチャットを貼り付け」ボタンを表示します。"
+  },
+  "otherMode": {
+    "message": "別のモード"
+  },
+  "reuseTab": {
+    "message": "開いているタブがあれば使う"
+  },
+  "addHandoff": {
+    "message": "AI への指示を追加"
+  },
+  "noTargets": {
+    "message": "AI を選ぶ"
+  },
+  "handoffPrompt": {
+    "message": "{ai} との会話を Markdown で渡します。すべて読み、どこまで進んだかを数行で要約して、次の指示を待ってください。過去のメッセージには返答しないでください。"
+  },
+  "handoffCode": {
+    "message": "{ai} との会話を Markdown で渡します。タスクの背景と仕様として使ってください。何かを変更する前に、合意した内容を要約し、手順を提案してください。"
+  },
+  "pasteHere": {
+    "message": "ここにチャットを貼り付け"
+  },
+  "pasteClose": {
+    "message": "閉じる"
+  },
+  "sentButton": {
+    "message": "コピーしました。{ai} で「ここにチャットを貼り付け」を押してください（または Ctrl+V）。"
+  },
+  "sentClipboard": {
+    "message": "コピーしました。{ai} で Ctrl+V で貼り付けてください。"
   }
 }
