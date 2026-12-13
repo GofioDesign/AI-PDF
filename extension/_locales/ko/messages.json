@@ -187,6 +187,9 @@
   "mdDesign": {
     "message": "[디자인]"
   },
+  "mdCredit": {
+    "message": "Gofio Design의 {name}(으)로 {ai}에서 변환"
+  },
   "newsKicker": {
     "message": "버전 {v}(으)로 업데이트됨"
   },

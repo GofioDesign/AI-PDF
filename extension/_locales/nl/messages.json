@@ -187,6 +187,9 @@
   "mdDesign": {
     "message": "[ontwerp]"
   },
+  "mdCredit": {
+    "message": "Omgezet vanuit {ai} met {name} van Gofio Design"
+  },
   "newsKicker": {
     "message": "Bijgewerkt naar versie {v}"
   },

@@ -187,6 +187,9 @@
   "mdDesign": {
     "message": "[projekt]"
   },
+  "mdCredit": {
+    "message": "Konwersja z {ai} za pomocą {name} od Gofio Design"
+  },
   "newsKicker": {
     "message": "Zaktualizowano do wersji {v}"
   },

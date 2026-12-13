@@ -187,6 +187,9 @@
   "mdDesign": {
     "message": "[デザイン]"
   },
+  "mdCredit": {
+    "message": "{ai} から Gofio Design の {name} で変換"
+  },
   "newsKicker": {
     "message": "バージョン {v} に更新しました"
   },

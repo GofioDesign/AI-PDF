@@ -12,7 +12,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
-        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign']
+        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
 EXT_EN = 'https://gofiodesign.eu/extensions.html'
@@ -531,6 +531,28 @@ MARKDOWN = {
 }
 for _lang, _t in MARKDOWN.items():
     L[_lang].update(zip(['mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign'], _t))
+
+# Nota final del .md (con el crédito activado): {ai} = la IA o web de origen,
+# {name} = el nombre corto de la extensión (enlazado), para que cambie solo con él
+MD_CREDIT = {
+  'es': 'Conversión desde {ai} facilitada por {name} de Gofio Design',
+  'en': 'Converted from {ai} with {name} by Gofio Design',
+  'fr': 'Conversion depuis {ai} réalisée avec {name} de Gofio Design',
+  'de': 'Konvertiert aus {ai} mit {name} von Gofio Design',
+  'it': 'Conversione da {ai} realizzata con {name} di Gofio Design',
+  'pt_BR': 'Conversão de {ai} feita com {name}, da Gofio Design',
+  'pt_PT': 'Conversão de {ai} feita com {name}, da Gofio Design',
+  'nl': 'Omgezet vanuit {ai} met {name} van Gofio Design',
+  'pl': 'Konwersja z {ai} za pomocą {name} od Gofio Design',
+  'tr': '{ai} kaynağından Gofio Design’ın {name} uzantısıyla dönüştürüldü',
+  'ru': 'Преобразовано из {ai} с помощью {name} от Gofio Design',
+  'ja': '{ai} から Gofio Design の {name} で変換',
+  'ko': 'Gofio Design의 {name}(으)로 {ai}에서 변환',
+  'zh_CN': '由 Gofio Design 的 {name} 从 {ai} 转换',
+  'zh_TW': '由 Gofio Design 的 {name} 從 {ai} 轉換',
+}
+for _lang, _t in MD_CREDIT.items():
+    L[_lang]['mdCredit'] = _t
 
 # Vista de impresión: «Más extensiones» en la línea de ayuda y «Apoya el
 # proyecto» bajo el botón de imprimir (las dos mitades de moreLink)
