@@ -79,6 +79,8 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 - **Beta** (2.2.8): etiqueta `.beta` (texto `beta`, aviso `betaHint`) en «Pasar a», «Descargar .zip» y los desplegables de hilos y ramas; en la tienda, «(en pruebas)» en esas funciones. Quitarla cuando se prueben en webs reales.
 
+- **Compártela** (2.2.9): `extension/share.js` + `share.css`, `renderShare(box, {big})` en la vista (junto a «Apoya el proyecto»), en el aviso de donación y en la pantalla final de la bienvenida. Enlaces de compartir de cada red con `shareText` y la ficha de la tienda (`STORE_URL`); «Más opciones…» con `navigator.share` si existe.
+
 ## Capturas de la tienda
 
 - `node tools/screens/shots.js [idiomas]` genera `store/chrome/vista/<idioma>/01-05.png` con la vista real (stub de `chrome.*`, chats de ejemplo en `T`: español para `es`, inglés para el resto). `python3 tools/screens/pages.py` genera el `README.md` de cada carpeta, la página «Ver capturas» enlazada desde cada descripción (`SHOTS_URL`). Repetir ambos si cambia la vista.

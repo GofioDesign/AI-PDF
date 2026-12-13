@@ -223,6 +223,27 @@
   "betaHint": {
     "message": "測試中：在某些網站上可能無法正常運作。如有問題，請告訴我們。"
   },
+  "shareButton": {
+    "message": "分享"
+  },
+  "shareLead": {
+    "message": "認識用得上的人嗎？分享給他們，這也是對專案的支持。"
+  },
+  "shareText": {
+    "message": "我用 {name} 把 AI 聊天儲存為 PDF 或 Markdown，還能交給另一個 AI。免費："
+  },
+  "shareCopy": {
+    "message": "複製連結"
+  },
+  "shareCopied": {
+    "message": "已複製連結 ✓"
+  },
+  "shareMail": {
+    "message": "電子郵件"
+  },
+  "shareMore": {
+    "message": "更多選項…"
+  },
   "sendTo": {
     "message": "傳送到："
   },
@@ -374,7 +395,10 @@
     "message": "在 GitHub 上查看所有變更"
   },
   "newsVersions": {
-    "message": "2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_9": {
+    "message": "「支持專案」旁新增 <strong>「分享」</strong> 按鈕：透過 WhatsApp、Telegram、X、LinkedIn、Facebook 或電子郵件傳送，或複製連結，分享給用得上的人。"
   },
   "news_2_2_7": {
     "message": "在 <strong>Claude Code 專案</strong>中，PDF、.md 和 .zip 會包含專案聊天及其所有<strong>討論串</strong>。\nChatGPT 和 Claude 的<strong>聊天分支</strong>：編輯訊息或重新產生回答產生的其他版本（「2/3」）會放在 PDF、.md 和 .zip 的末尾。可用「其他分支」隱藏。"

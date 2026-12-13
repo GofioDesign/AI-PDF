@@ -604,6 +604,8 @@ function notFound() {
   document.title = t('printTitle');
   document.getElementById('moreLink').href = t('moreUrl');
   document.getElementById('supportLink').href = 'https://paypal.me/gofiodesign';
+  renderShare(document.getElementById('shareBox'));
+  renderShare(document.getElementById('shareDonate'));
   const cl = document.getElementById('creditLink');
   cl.textContent = t('extShortName');
   cl.href = t('moreUrl');

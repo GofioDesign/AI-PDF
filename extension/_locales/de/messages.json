@@ -223,6 +223,27 @@
   "betaHint": {
     "message": "In der Testphase: funktioniert evtl. nicht auf allen Websites. Sag uns Bescheid, wenn etwas nicht klappt."
   },
+  "shareButton": {
+    "message": "Teilen"
+  },
+  "shareLead": {
+    "message": "Kennen Sie jemanden, dem sie helfen würde? Teilen Sie sie – auch so unterstützen Sie das Projekt."
+  },
+  "shareText": {
+    "message": "Ich speichere meine KI-Chats mit {name} als PDF oder Markdown und gebe sie an andere KIs weiter. Kostenlos:"
+  },
+  "shareCopy": {
+    "message": "Link kopieren"
+  },
+  "shareCopied": {
+    "message": "Link kopiert ✓"
+  },
+  "shareMail": {
+    "message": "E-Mail"
+  },
+  "shareMore": {
+    "message": "Weitere Optionen …"
+  },
   "sendTo": {
     "message": "Senden an:"
   },
@@ -374,7 +395,10 @@
     "message": "Alle Änderungen auf GitHub"
   },
   "newsVersions": {
-    "message": "2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_9": {
+    "message": "Neue Schaltfläche <strong>„Teilen“</strong> neben „Projekt unterstützen“: Schicken Sie die Erweiterung per WhatsApp, Telegram, X, LinkedIn, Facebook oder E-Mail – oder kopieren Sie den Link – an alle, denen sie helfen kann."
   },
   "news_2_2_7": {
     "message": "In einem <strong>Claude-Code-Projekt</strong> enthalten PDF, .md und .zip den Projekt-Chat und alle seine <strong>Threads</strong>.\n<strong>Chat-Zweige</strong> in ChatGPT und Claude: die anderen Versionen, die beim Bearbeiten einer Nachricht oder Neugenerieren entstehen („2/3“), stehen am Ende von PDF, .md und .zip. Mit „Andere Zweige“ ausblendbar."

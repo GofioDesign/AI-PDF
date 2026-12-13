@@ -1,0 +1,58 @@
+// «Compártela» (2.2.9): botón que despliega cómo compartir la extensión con quien le pueda servir.
+// renderShare(box, { big }) en la bienvenida (pantalla final), la vista de impresión y su aviso de donación.
+// Solo abre enlaces de compartir de cada red con el texto y la dirección de la tienda; no envía nada por su cuenta.
+const STORE_URL = 'https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap';
+
+function renderShare(box, opts = {}) {
+  const tr = (k, s) => chrome.i18n.getMessage(k, s) || k;
+  const text = tr('shareText').replace('{name}', tr('extName'));
+  const u = encodeURIComponent(STORE_URL);
+  const tx = encodeURIComponent(text);
+  const both = encodeURIComponent(`${text} ${STORE_URL}`);
+  const links = [
+    ['WhatsApp', `https://wa.me/?text=${both}`],
+    ['Telegram', `https://t.me/share/url?url=${u}&text=${tx}`],
+    ['X', `https://x.com/intent/post?text=${tx}&url=${u}`],
+    ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+    ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+    [tr('shareMail'), `mailto:?subject=${encodeURIComponent(tr('extName'))}&body=${both}`],
+  ];
+
+  const det = document.createElement('details');
+  det.className = 'share' + (opts.big ? ' share-big' : '');
+  const sum = document.createElement('summary');
+  sum.innerHTML = '<span class="share-heart" aria-hidden="true">♥</span> ';
+  sum.append(tr('shareButton'));
+  det.appendChild(sum);
+  const menu = document.createElement('div');
+  menu.className = 'share-menu';
+  for (const [name, href] of links) {
+    const a = document.createElement('a');
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = name;
+    a.addEventListener('click', () => { det.open = false; });
+    menu.appendChild(a);
+  }
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.textContent = tr('shareCopy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(`${text} ${STORE_URL}`); } catch {}
+    copy.textContent = tr('shareCopied');
+    setTimeout(() => { copy.textContent = tr('shareCopy'); }, 2000);
+  });
+  menu.appendChild(copy);
+  if (navigator.share) {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.textContent = tr('shareMore');
+    more.addEventListener('click', () => { navigator.share({ title: tr('extName'), text, url: STORE_URL }).catch(() => {}); det.open = false; });
+    menu.appendChild(more);
+  }
+  det.appendChild(menu);
+  document.addEventListener('click', (e) => { if (det.open && !det.contains(e.target)) det.open = false; });
+  box.appendChild(det);
+  return det;
+}

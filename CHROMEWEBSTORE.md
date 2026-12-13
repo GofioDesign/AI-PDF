@@ -1,6 +1,6 @@
 # Chrome Web Store — IA → PDF · MD · IA
 
-> Última actualización: 2026-12-13 · Versión 2.2.8
+> Última actualización: 2026-12-13 · Versión 2.2.9
 > Elemento existente: `debjfadjodahfmiabgdclllhgoggaiap` (antes «ChatGPT → Vista limpia + impresión», v1.5.1)
 
 **Cómo subirla:** en la consola de desarrollador abre el elemento existente → **Package → Upload new package** → el zip del [último release](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) (o `dist/ia-pdf-md-ia-<versión>.zip` de `./build.sh`). No crees un elemento nuevo, para conservar usuarios, valoraciones e ID.
@@ -173,6 +173,7 @@ https://github.com/GofioDesign/IA-PDF.MD.IA/blob/main/PRIVACY.md
 
 | Versión | Fecha | Cambios | Estado |
 |---|---|---|---|
+| 2.2.9 | 2026-12-13 | Botón «Compártela» (WhatsApp, Telegram, X, LinkedIn, Facebook, correo, copiar enlace y, si Chrome lo ofrece, el menú del sistema) junto a «Apoya el proyecto» en la vista, en el aviso de donación y en la pantalla final de la bienvenida; enlaza a la ficha de la tienda. No sale en el PDF. Nota de novedades. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.8 | 2026-12-13 | Etiqueta «beta» (con aviso al pasar el ratón) en lo que aún está en pruebas: «Pasar a» otra IA, «Descargar .zip» y los desplegables «Hilos» y «Otras ramas». Descripción breve y larga nuevas en 15 idiomas (Markdown, .zip, pasar a otra IA, ramas, hilos de Claude Code, «(en pruebas)»); propósito único y justificaciones de permisos nuevos; política de privacidad más precisa. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.7 | 2026-12-13 | Proyectos de Claude Code: el chat del proyecto y todos sus hilos (API de la web, con la sesión; opción «Hilos»). Ramas del chat (ChatGPT y Claude): las versiones al editar o regenerar se leen del árbol de la conversación en la API de cada web, con la sesión, y van al final de la vista, del .md y del .zip (opción «Otras ramas»). Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.6 | 2026-12-13 | Imágenes: extract.js las lee con la sesión de la web (ChatGPT y otras que no se ven fuera de ella) y viajan como data: reducidas (máx. 2000 px, 6 MB en total), así salen en el PDF. Nuevo botón «Descargar .zip»: el .md con imágenes, diseños (.html) y artefactos de Claude en archivos aparte. Sin permisos nuevos. | Pendiente de enviar |

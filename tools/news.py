@@ -47,6 +47,23 @@ PAGE = {
 # Notas por versión, de la más nueva a la más antigua. Cada elemento de la
 # lista es un punto; puede llevar <strong>.
 NOTES = {
+  '2.2.9': {
+    'es': ['Nuevo botón <strong>«Compártela»</strong> junto a «Apoya el proyecto»: envía la extensión por WhatsApp, Telegram, X, LinkedIn, Facebook o correo, o copia el enlace, a quien le pueda servir.'],
+    'en': ['New <strong>“Share it”</strong> button next to “Support the project”: send the extension by WhatsApp, Telegram, X, LinkedIn, Facebook or email, or copy the link, to anyone who might find it useful.'],
+    'fr': ['Nouveau bouton <strong>« Partagez-la »</strong> à côté de « Soutenir le projet » : envoyez l’extension par WhatsApp, Telegram, X, LinkedIn, Facebook ou e-mail, ou copiez le lien, à qui pourrait en avoir besoin.'],
+    'de': ['Neue Schaltfläche <strong>„Teilen“</strong> neben „Projekt unterstützen“: Schicken Sie die Erweiterung per WhatsApp, Telegram, X, LinkedIn, Facebook oder E-Mail – oder kopieren Sie den Link – an alle, denen sie helfen kann.'],
+    'it': ['Nuovo pulsante <strong>«Condividila»</strong> accanto a «Sostieni il progetto»: invia l’estensione via WhatsApp, Telegram, X, LinkedIn, Facebook o e-mail, o copia il link, a chi potrebbe servire.'],
+    'pt_BR': ['Novo botão <strong>«Compartilhe»</strong> ao lado de «Apoie o projeto»: envie a extensão por WhatsApp, Telegram, X, LinkedIn, Facebook ou e-mail, ou copie o link, para quem possa achar útil.'],
+    'pt_PT': ['Novo botão <strong>«Partilhe»</strong> ao lado de «Apoie o projeto»: envie a extensão por WhatsApp, Telegram, X, LinkedIn, Facebook ou e-mail, ou copie a ligação, a quem lhe possa dar jeito.'],
+    'nl': ['Nieuwe knop <strong>‘Delen’</strong> naast ‘Steun het project’: stuur de extensie via WhatsApp, Telegram, X, LinkedIn, Facebook of e-mail, of kopieer de link, naar wie er iets aan heeft.'],
+    'pl': ['Nowy przycisk <strong>„Udostępnij”</strong> obok „Wesprzyj projekt”: wyślij rozszerzenie przez WhatsApp, Telegram, X, LinkedIn, Facebook lub e-mail albo skopiuj link dla osób, którym może się przydać.'],
+    'tr': ['«Projeyi destekle» yanında yeni <strong>«Paylaş»</strong> düğmesi: uzantıyı işine yarayacak kişilere WhatsApp, Telegram, X, LinkedIn, Facebook veya e-postayla gönderin ya da bağlantıyı kopyalayın.'],
+    'ru': ['Новая кнопка <strong>«Поделиться»</strong> рядом с «Поддержать проект»: отправьте расширение через WhatsApp, Telegram, X, LinkedIn, Facebook или почту либо скопируйте ссылку для тех, кому оно пригодится.'],
+    'ja': ['「プロジェクトを応援」の横に <strong>「シェアする」</strong> ボタンを追加：WhatsApp、Telegram、X、LinkedIn、Facebook、メールで送るか、リンクをコピーして役立ちそうな人に紹介できます。'],
+    'ko': ['"프로젝트 응원" 옆에 <strong>"공유하기"</strong> 버튼 추가: WhatsApp, Telegram, X, LinkedIn, Facebook, 이메일로 보내거나 링크를 복사해 도움이 될 사람에게 알려 주세요.'],
+    'zh_CN': ['“支持项目”旁新增 <strong>“分享”</strong> 按钮：通过 WhatsApp、Telegram、X、LinkedIn、Facebook 或邮件发送，或复制链接，分享给用得上的人。'],
+    'zh_TW': ['「支持專案」旁新增 <strong>「分享」</strong> 按鈕：透過 WhatsApp、Telegram、X、LinkedIn、Facebook 或電子郵件傳送，或複製連結，分享給用得上的人。'],
+  },
   '2.2.7': {
     'es': ['En un <strong>proyecto de Claude Code</strong>, el PDF, el .md y el .zip llevan el chat del proyecto y todos sus <strong>hilos</strong>.', '<strong>Ramas del chat</strong> en ChatGPT y Claude: las otras versiones que salen al editar un mensaje o regenerar una respuesta (las «2/3») van al final del PDF, del .md y del .zip. Se pueden ocultar con «Otras ramas».'],
     'en': ['In a <strong>Claude Code project</strong>, the PDF, .md and .zip include the project chat and all its <strong>threads</strong>.', '<strong>Chat branches</strong> in ChatGPT and Claude: the other versions created when you edit a message or regenerate a reply (the “2/3”) go at the end of the PDF, .md and .zip. Hide them with “Other branches”.'],
