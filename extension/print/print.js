@@ -380,48 +380,20 @@ function renderSendButtons() {
     b.type = 'button';
     b.className = 'send-empty';
     b.textContent = t('noTargets');
-    b.addEventListener('click', () => { document.getElementById('aiMenu').open = true; });
+    b.addEventListener('click', () => chrome.runtime.openOptionsPage());
     box.appendChild(b);
   }
 }
 
-async function saveSend() {
-  try { await chrome.storage.local.set(sendOpts); } catch {}
-}
-
 async function initSend() {
   try { sendOpts = { ...SEND, ...(await chrome.storage.local.get(SEND)) }; } catch {}
-  for (const tg of AI_TARGETS) {
-    const label = document.createElement('label');
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.checked = sendOpts.aiTargets.includes(tg.id);
-    cb.addEventListener('change', async () => {
-      if (cb.checked) {
-        // Permiso solo para esa web; si se rechaza, sigue funcionando con Ctrl+V
-        try { await chrome.permissions.request({ origins: tg.origins }); } catch (err) { console.warn(err); }
-        sendOpts.aiTargets = [...new Set([...sendOpts.aiTargets, tg.id])];
-      } else {
-        sendOpts.aiTargets = sendOpts.aiTargets.filter((x) => x !== tg.id);
-        const still = AI_TARGETS.filter((x) => sendOpts.aiTargets.includes(x.id)).flatMap((x) => x.origins);
-        const drop = tg.origins.filter((o) => !still.includes(o));
-        if (drop.length) try { await chrome.permissions.remove({ origins: drop }); } catch (err) { console.warn(err); }
-      }
-      await saveSend();
-      renderSendButtons();
-    });
-    label.append(cb, ` ${tg.name}`);
-    document.getElementById(tg.mode ? 'aiModes' : 'aiList').appendChild(label);
-  }
-  for (const [id, key] of [['optReuse', 'reuseTab'], ['optHandoff', 'handoff']]) {
-    const el = document.getElementById(id);
-    el.checked = sendOpts[key];
-    el.addEventListener('change', () => { sendOpts[key] = el.checked; saveSend(); });
-  }
-  // Cerrar el menú al pulsar fuera
-  document.addEventListener('click', (e) => {
-    const menu = document.getElementById('aiMenu');
-    if (menu.open && !menu.contains(e.target) && !e.target.closest('.send-empty')) menu.open = false;
+  // «Mis IAs» se eligen en las opciones de la extensión (y en la bienvenida)
+  const openOptions = () => chrome.runtime.openOptionsPage();
+  document.getElementById('aiEdit').addEventListener('click', openOptions);
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !Object.keys(SEND).some((k) => k in changes)) return;
+    for (const k of Object.keys(SEND)) if (k in changes) sendOpts[k] = changes[k].newValue ?? SEND[k];
+    renderSendButtons();
   });
   renderSendButtons();
 }

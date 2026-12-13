@@ -228,5 +228,14 @@
   },
   "sentClipboard": {
     "message": "Gekopieerd. Plak in {ai} met Ctrl+V."
+  },
+  "optionsTitle": {
+    "message": "Opties"
+  },
+  "step4Title": {
+    "message": "Kies je AI’s"
+  },
+  "step4Text": {
+    "message": "Vink de AI’s aan die je gebruikt om ze met één klik een chat te sturen vanuit de afdrukweergave. Chrome vraagt per website om toestemming. Je kunt dit altijd wijzigen in de opties van de extensie."
   }
 }

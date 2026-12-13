@@ -228,5 +228,14 @@
   },
   "sentClipboard": {
     "message": "Copied. In {ai}, paste with Ctrl+V."
+  },
+  "optionsTitle": {
+    "message": "Options"
+  },
+  "step4Title": {
+    "message": "Choose your AIs"
+  },
+  "step4Text": {
+    "message": "Tick the AIs you use to send them a chat with one click from the print view. Chrome will ask for permission for each site. You can change this any time in the extension options."
   }
 }

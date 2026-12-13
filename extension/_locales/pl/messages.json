@@ -228,5 +228,14 @@
   },
   "sentClipboard": {
     "message": "Skopiowano. W {ai} wklej przez Ctrl+V."
+  },
+  "optionsTitle": {
+    "message": "Opcje"
+  },
+  "step4Title": {
+    "message": "Wybierz swoje AI"
+  },
+  "step4Text": {
+    "message": "Zaznacz AI, z których korzystasz, aby jednym kliknięciem przekazać im czat z widoku wydruku. Chrome poprosi o zgodę dla każdej strony. Możesz to zmienić w dowolnej chwili w opcjach rozszerzenia."
   }
 }

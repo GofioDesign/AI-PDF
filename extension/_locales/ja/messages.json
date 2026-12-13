@@ -228,5 +228,14 @@
   },
   "sentClipboard": {
     "message": "コピーしました。{ai} で Ctrl+V で貼り付けてください。"
+  },
+  "optionsTitle": {
+    "message": "オプション"
+  },
+  "step4Title": {
+    "message": "AI を選ぶ"
+  },
+  "step4Text": {
+    "message": "使っている AI にチェックを入れると、印刷ビューからワンクリックでチャットを渡せます。サイトごとに Chrome が許可を求めます。拡張機能のオプションでいつでも変更できます。"
   }
 }

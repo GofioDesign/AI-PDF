@@ -228,5 +228,14 @@
   },
   "sentClipboard": {
     "message": "Copiado. No {ai}, cole com Ctrl+V."
+  },
+  "optionsTitle": {
+    "message": "Opções"
+  },
+  "step4Title": {
+    "message": "Escolha as suas IAs"
+  },
+  "step4Text": {
+    "message": "Assinale as IAs que utiliza para lhes enviar um chat com um clique a partir da vista de impressão. O Chrome pedirá autorização para cada site. Pode alterar isto quando quiser nas opções da extensão."
   }
 }

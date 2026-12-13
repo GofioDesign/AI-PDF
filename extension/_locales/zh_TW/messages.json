@@ -228,5 +228,14 @@
   },
   "sentClipboard": {
     "message": "已複製。在 {ai} 中按 Ctrl+V 貼上。"
+  },
+  "optionsTitle": {
+    "message": "選項"
+  },
+  "step4Title": {
+    "message": "選擇你的 AI"
+  },
+  "step4Text": {
+    "message": "勾選你使用的 AI，即可在列印檢視中一鍵把聊天傳送給它們。Chrome 會為每個網站要求權限。你可以隨時在擴充功能的選項中變更。"
   }
 }

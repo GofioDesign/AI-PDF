@@ -228,5 +228,14 @@
   },
   "sentClipboard": {
     "message": "Kopyalandı. {ai} içinde Ctrl+V ile yapıştır."
+  },
+  "optionsTitle": {
+    "message": "Seçenekler"
+  },
+  "step4Title": {
+    "message": "Yapay zekâlarını seç"
+  },
+  "step4Text": {
+    "message": "Yazdırma görünümünden tek tıkla sohbet göndermek için kullandığın yapay zekâları işaretle. Chrome her site için izin ister. Bunu istediğin zaman uzantı seçeneklerinden değiştirebilirsin."
   }
 }

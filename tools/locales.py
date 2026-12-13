@@ -13,7 +13,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
         'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit',
-        'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard']
+        'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
 EXT_EN = 'https://gofiodesign.eu/extensions.html'
@@ -654,6 +654,27 @@ SEND = {
 for _lang, _t in SEND.items():
     assert len(_t) == len(SEND_KEYS), _lang
     L[_lang].update(zip(SEND_KEYS, _t))
+
+# Opciones de la extensión y paso 4 de la bienvenida: elegir «Mis IAs»
+OPTIONS = {
+  'es': ('Opciones', 'Elige tus IAs', 'Marca las IAs que usas para pasarles un chat con un clic desde la vista de impresión. Chrome te pedirá permiso para cada web. Puedes cambiarlo cuando quieras en las opciones de la extensión.'),
+  'en': ('Options', 'Choose your AIs', 'Tick the AIs you use to send them a chat with one click from the print view. Chrome will ask for permission for each site. You can change this any time in the extension options.'),
+  'fr': ('Options', 'Choisissez vos IA', 'Cochez les IA que vous utilisez pour leur envoyer un chat en un clic depuis la vue d’impression. Chrome demandera l’autorisation pour chaque site. Vous pouvez le modifier à tout moment dans les options de l’extension.'),
+  'de': ('Optionen', 'Wähle deine KIs', 'Hake die KIs an, die du nutzt, um ihnen einen Chat mit einem Klick aus der Druckansicht zu senden. Chrome fragt für jede Website nach einer Berechtigung. Du kannst das jederzeit in den Optionen der Erweiterung ändern.'),
+  'it': ('Opzioni', 'Scegli le tue IA', 'Spunta le IA che usi per inviare loro una chat con un clic dalla vista di stampa. Chrome chiederà il permesso per ogni sito. Puoi cambiarlo quando vuoi nelle opzioni dell’estensione.'),
+  'pt_BR': ('Opções', 'Escolha suas IAs', 'Marque as IAs que você usa para enviar um chat a elas com um clique na visualização de impressão. O Chrome pedirá permissão para cada site. Você pode mudar isso quando quiser nas opções da extensão.'),
+  'pt_PT': ('Opções', 'Escolha as suas IAs', 'Assinale as IAs que utiliza para lhes enviar um chat com um clique a partir da vista de impressão. O Chrome pedirá autorização para cada site. Pode alterar isto quando quiser nas opções da extensão.'),
+  'nl': ('Opties', 'Kies je AI’s', 'Vink de AI’s aan die je gebruikt om ze met één klik een chat te sturen vanuit de afdrukweergave. Chrome vraagt per website om toestemming. Je kunt dit altijd wijzigen in de opties van de extensie.'),
+  'pl': ('Opcje', 'Wybierz swoje AI', 'Zaznacz AI, z których korzystasz, aby jednym kliknięciem przekazać im czat z widoku wydruku. Chrome poprosi o zgodę dla każdej strony. Możesz to zmienić w dowolnej chwili w opcjach rozszerzenia.'),
+  'tr': ('Seçenekler', 'Yapay zekâlarını seç', 'Yazdırma görünümünden tek tıkla sohbet göndermek için kullandığın yapay zekâları işaretle. Chrome her site için izin ister. Bunu istediğin zaman uzantı seçeneklerinden değiştirebilirsin.'),
+  'ru': ('Настройки', 'Выберите свои ИИ', 'Отметьте ИИ, которыми пользуетесь, чтобы передавать им чат одним щелчком из режима печати. Chrome попросит разрешение для каждого сайта. Это можно изменить в любой момент в настройках расширения.'),
+  'ja': ('オプション', 'AI を選ぶ', '使っている AI にチェックを入れると、印刷ビューからワンクリックでチャットを渡せます。サイトごとに Chrome が許可を求めます。拡張機能のオプションでいつでも変更できます。'),
+  'ko': ('옵션', 'AI 선택', '사용하는 AI를 선택하면 인쇄 보기에서 클릭 한 번으로 채팅을 보낼 수 있습니다. 사이트마다 Chrome이 권한을 요청합니다. 확장 프로그램 옵션에서 언제든지 바꿀 수 있습니다.'),
+  'zh_CN': ('选项', '选择你的 AI', '勾选你使用的 AI，即可在打印视图中一键把聊天发送给它们。Chrome 会为每个网站请求权限。你可以随时在扩展程序的选项中更改。'),
+  'zh_TW': ('選項', '選擇你的 AI', '勾選你使用的 AI，即可在列印檢視中一鍵把聊天傳送給它們。Chrome 會為每個網站要求權限。你可以隨時在擴充功能的選項中變更。'),
+}
+for _lang, _t in OPTIONS.items():
+    L[_lang].update(zip(['optionsTitle', 'step4Title', 'step4Text'], _t))
 
 # Vista de impresión: «Más extensiones» en la línea de ayuda y «Apoya el
 # proyecto» bajo el botón de imprimir (las dos mitades de moreLink)
