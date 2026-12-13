@@ -20,7 +20,7 @@ extension/
   print/            vista de impresión: print.html|css|js (saneado propio del HTML, opciones, avisos)
                     y markdown.js: toMarkdown(main#doc, opts) → .md de lo que se ve (botones «Descargar .md» y «Copiar Markdown»)
   lib/              highlight.js (+ licencia) y su tema github
-  welcome/          bienvenida: cómo fijar el icono y usarlo
+  welcome/          bienvenida: 4 pasos (el 4.º, «Mis IAs»), trucos, «Lo próximo» (roadmap, textos ROADMAP en locales.py) y botón grande de donar
   _locales/         15 idiomas, GENERADOS por tools/locales.py
   icons/            «opción C» elegida por el usuario
 tools/

@@ -99,6 +99,22 @@ h1 { margin: 2px 0 0; font-size: 34px; line-height: 1.15; letter-spacing: -.5px;
 .tips li { margin: 4px 0; }
 kbd { font: 600 .85em ui-monospace, Consolas, monospace; background: #eef1f5; border: 1px solid #d5dbe3; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: var(--text); }
 
+.roadmap p { margin: 10px 0 0; font-size: 14px; }
+.roadmap a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.roadmap a:hover { text-decoration: underline; }
+.donate { margin-top: 28px; text-align: center; }
+.donate p { margin: 0 auto 14px; max-width: 560px; color: var(--muted); }
+.donate-btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 30px; border-radius: 999px;
+  background: var(--blue); color: #fff; font-size: 18px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 6px 18px rgba(26,115,232,.3); transition: transform .15s, box-shadow .15s;
+}
+.donate-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(26,115,232,.38); }
+.donate-btn .heart {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: #fff; color: var(--red); font-size: 18px; line-height: 1;
+}
+.heart-red { color: var(--red); }
 footer { margin-top: 28px; color: var(--muted); font-size: 14px; text-align: center; }
 footer p { margin: 4px 0; }
 footer a { color: var(--blue); text-decoration: none; }

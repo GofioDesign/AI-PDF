@@ -86,7 +86,7 @@
     "message": "Ya está instalada"
   },
   "welcomeLead": {
-    "message": "Guarda en PDF o imprime tus conversaciones con cualquier IA en una vista limpia, sin menús ni botones. Así se usa, en tres pasos:"
+    "message": "Guarda en PDF o en Markdown tus conversaciones con cualquier IA, en una vista limpia sin menús ni botones, o pásalas a otra IA para seguir allí. Así se usa, en cuatro pasos:"
   },
   "artExtensions": {
     "message": "Extensiones"
@@ -104,10 +104,10 @@
     "message": "Carga en la web de la IA la conversación que quieres guardar y pulsa el icono de la extensión. Recorrerá el chat completo, también si es largo."
   },
   "step3Title": {
-    "message": "Guarda el PDF"
+    "message": "Guarda el PDF o el Markdown"
   },
   "step3Text": {
-    "message": "Se abre una pestaña con la vista limpia. Ajusta lo que quieras (título, tamaño, mostrar u ocultar tus mensajes) y pulsa <strong>Imprimir / Guardar PDF</strong>. En el destino elige «Guardar como PDF»."
+    "message": "Se abre una pestaña con la vista limpia. Ajusta lo que quieras (título, tamaño, mostrar u ocultar tus mensajes) y pulsa <strong>Imprimir / Guardar PDF</strong> (en el destino elige «Guardar como PDF») o <strong>Descargar .md</strong>."
   },
   "tipsTitle": {
     "message": "Trucos"
@@ -122,7 +122,7 @@
     "message": "En webs que no son chats de IA, imprime el contenido principal de la página."
   },
   "welcomePrivacy": {
-    "message": "La extensión solo lee la pestaña cuando pulsas el icono. Todo se procesa en tu navegador y nada se envía a ningún servidor."
+    "message": "La extensión solo lee la pestaña cuando pulsas el icono. Todo se procesa en tu navegador y no se envía a ningún servidor; el chat solo llega a otra IA si tú pulsas su botón."
   },
   "welcomeRepo": {
     "message": "Código abierto en GitHub"
@@ -236,6 +236,24 @@
     "message": "Elige tus IAs"
   },
   "step4Text": {
-    "message": "Marca las IAs que usas para pasarles un chat con un clic desde la vista de impresión. Chrome te pedirá permiso para cada web. Puedes cambiarlo cuando quieras en las opciones de la extensión."
+    "message": "Marca las IAs que usas. En la vista limpia tendrás un botón para cada una: copia el chat, abre esa IA y pone allí un botón <strong>Pegar aquí el chat</strong>, que lo adjunta como archivo .md con una instrucción. Nunca se envía solo: lo revisas y lo envías tú. Chrome te pedirá permiso para cada web."
+  },
+  "tipOptions": {
+    "message": "Para cambiar tus IAs más tarde: clic derecho en el icono de la extensión → <strong>Opciones</strong>."
+  },
+  "roadmapTitle": {
+    "message": "Lo próximo"
+  },
+  "roadmap1": {
+    "message": "Elegir qué parte del chat pasar (por ejemplo, solo los últimos mensajes)."
+  },
+  "roadmap2": {
+    "message": "Pasar un resumen corto en vez del chat entero, para conversaciones muy largas."
+  },
+  "roadmap3": {
+    "message": "Devolver la respuesta a la IA de origen con un clic."
+  },
+  "roadmapIdeas": {
+    "message": "¿Tienes una idea? Cuéntanosla en GitHub"
   }
 }

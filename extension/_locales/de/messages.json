@@ -86,7 +86,7 @@
     "message": "Fertig installiert"
   },
   "welcomeLead": {
-    "message": "Speichern oder drucken Sie Ihre Gespräche mit jeder KI als PDF – in einer sauberen Ansicht ohne Menüs und Schaltflächen. So geht es, in drei Schritten:"
+    "message": "Speichere deine Gespräche mit jeder KI als PDF oder Markdown, in einer aufgeräumten Ansicht ohne Menüs und Schaltflächen, oder gib sie an eine andere KI weiter, um dort weiterzumachen. So geht’s in vier Schritten:"
   },
   "artExtensions": {
     "message": "Erweiterungen"
@@ -104,10 +104,10 @@
     "message": "Öffnen Sie auf der Website der KI das Gespräch, das Sie speichern möchten, und klicken Sie auf das Symbol. Der ganze Chat wird erfasst, auch lange."
   },
   "step3Title": {
-    "message": "PDF speichern"
+    "message": "PDF oder Markdown speichern"
   },
   "step3Text": {
-    "message": "Ein Tab mit der sauberen Ansicht öffnet sich. Passen Sie an, was Sie möchten (Titel, Größe, eigene Nachrichten zeigen oder ausblenden), und klicken Sie auf <strong>Drucken / Als PDF speichern</strong>. Als Ziel „Als PDF speichern“ wählen."
+    "message": "Es öffnet sich ein Tab mit der aufgeräumten Ansicht. Passe an, was du möchtest (Titel, Größe, eigene Nachrichten ein- oder ausblenden), und klicke auf <strong>Drucken / Als PDF speichern</strong> (als Ziel „Als PDF speichern“ wählen) oder <strong>.md herunterladen</strong>."
   },
   "tipsTitle": {
     "message": "Tipps"
@@ -122,7 +122,7 @@
     "message": "Auf Websites, die keine KI-Chats sind, wird der Hauptinhalt der Seite gedruckt."
   },
   "welcomePrivacy": {
-    "message": "Die Erweiterung liest den Tab nur, wenn Sie auf das Symbol klicken. Alles wird in Ihrem Browser verarbeitet, nichts wird an einen Server gesendet."
+    "message": "Die Erweiterung liest den Tab nur, wenn du auf das Symbol klickst. Alles wird in deinem Browser verarbeitet und nichts an einen Server gesendet; der Chat gelangt nur zu einer anderen KI, wenn du auf ihre Schaltfläche klickst."
   },
   "welcomeRepo": {
     "message": "Quellcode auf GitHub"
@@ -236,6 +236,24 @@
     "message": "Wähle deine KIs"
   },
   "step4Text": {
-    "message": "Hake die KIs an, die du nutzt, um ihnen einen Chat mit einem Klick aus der Druckansicht zu senden. Chrome fragt für jede Website nach einer Berechtigung. Du kannst das jederzeit in den Optionen der Erweiterung ändern."
+    "message": "Hake die KIs an, die du nutzt. In der aufgeräumten Ansicht gibt es für jede eine Schaltfläche: Sie kopiert den Chat, öffnet diese KI und fügt dort eine Schaltfläche <strong>Chat hier einfügen</strong> hinzu, die ihn als .md-Datei mit einer Anweisung anhängt. Nichts wird von selbst gesendet: Du prüfst und sendest. Chrome fragt für jede Website nach einer Berechtigung."
+  },
+  "tipOptions": {
+    "message": "Um deine KIs später zu ändern: Rechtsklick auf das Erweiterungssymbol → <strong>Optionen</strong>."
+  },
+  "roadmapTitle": {
+    "message": "Als Nächstes"
+  },
+  "roadmap1": {
+    "message": "Auswählen, welcher Teil des Chats weitergegeben wird (zum Beispiel nur die letzten Nachrichten)."
+  },
+  "roadmap2": {
+    "message": "Bei sehr langen Gesprächen eine kurze Zusammenfassung statt des ganzen Chats weitergeben."
+  },
+  "roadmap3": {
+    "message": "Die Antwort mit einem Klick an die ursprüngliche KI zurückgeben."
+  },
+  "roadmapIdeas": {
+    "message": "Eine Idee? Schreib uns auf GitHub"
   }
 }

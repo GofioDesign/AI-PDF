@@ -86,7 +86,7 @@
     "message": "Installed and ready"
   },
   "welcomeLead": {
-    "message": "Save as PDF or print your conversations with any AI in a clean view, without menus or buttons. Here is how, in three steps:"
+    "message": "Save your conversations with any AI as PDF or Markdown, in a clean view without menus or buttons, or pass them to another AI to carry on there. Here is how, in four steps:"
   },
   "artExtensions": {
     "message": "Extensions"
@@ -104,10 +104,10 @@
     "message": "Load the conversation you want to save on the AI's website and click the extension icon. It goes through the whole chat, even long ones."
   },
   "step3Title": {
-    "message": "Save the PDF"
+    "message": "Save the PDF or the Markdown"
   },
   "step3Text": {
-    "message": "A tab opens with the clean view. Adjust what you like (title, size, show or hide your messages) and click <strong>Print / Save PDF</strong>. As the destination choose “Save as PDF”."
+    "message": "A tab opens with the clean view. Adjust what you like (title, size, show or hide your messages) and click <strong>Print / Save PDF</strong> (choose “Save as PDF” as the destination) or <strong>Download .md</strong>."
   },
   "tipsTitle": {
     "message": "Tips"
@@ -122,7 +122,7 @@
     "message": "On websites that aren't AI chats, it prints the main content of the page."
   },
   "welcomePrivacy": {
-    "message": "The extension only reads the tab when you click the icon. Everything is processed in your browser and nothing is sent to any server."
+    "message": "The extension only reads the tab when you click the icon. Everything is processed in your browser and nothing is sent to any server; the chat only reaches another AI if you click its button."
   },
   "welcomeRepo": {
     "message": "Open source on GitHub"
@@ -236,6 +236,24 @@
     "message": "Choose your AIs"
   },
   "step4Text": {
-    "message": "Tick the AIs you use to send them a chat with one click from the print view. Chrome will ask for permission for each site. You can change this any time in the extension options."
+    "message": "Tick the AIs you use. The clean view will have a button for each one: it copies the chat, opens that AI and adds a <strong>Paste chat here</strong> button there, which attaches it as a .md file with an instruction. Nothing is ever sent on its own: you review it and send it. Chrome will ask for permission for each site."
+  },
+  "tipOptions": {
+    "message": "To change your AIs later: right-click the extension icon → <strong>Options</strong>."
+  },
+  "roadmapTitle": {
+    "message": "Coming next"
+  },
+  "roadmap1": {
+    "message": "Choose which part of the chat to pass on (for example, only the latest messages)."
+  },
+  "roadmap2": {
+    "message": "Pass a short summary instead of the whole chat, for very long conversations."
+  },
+  "roadmap3": {
+    "message": "Send the answer back to the original AI with one click."
+  },
+  "roadmapIdeas": {
+    "message": "Have an idea? Tell us on GitHub"
   }
 }

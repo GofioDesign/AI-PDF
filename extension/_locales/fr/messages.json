@@ -86,7 +86,7 @@
     "message": "C’est installé"
   },
   "welcomeLead": {
-    "message": "Enregistrez en PDF ou imprimez vos conversations avec n’importe quelle IA dans une vue épurée, sans menus ni boutons. Voici comment, en trois étapes :"
+    "message": "Enregistrez en PDF ou en Markdown vos conversations avec n’importe quelle IA, dans une vue épurée sans menus ni boutons, ou passez-les à une autre IA pour continuer là-bas. Voici comment, en quatre étapes :"
   },
   "artExtensions": {
     "message": "Extensions"
@@ -104,10 +104,10 @@
     "message": "Affichez sur le site de l’IA la conversation à enregistrer et cliquez sur l’icône de l’extension. Elle parcourt tout le chat, même long."
   },
   "step3Title": {
-    "message": "Enregistrez le PDF"
+    "message": "Enregistrez le PDF ou le Markdown"
   },
   "step3Text": {
-    "message": "Un onglet s’ouvre avec la vue épurée. Ajustez ce que vous voulez (titre, taille, afficher ou masquer vos messages) et cliquez sur <strong>Imprimer / Enregistrer en PDF</strong>. Comme destination, choisissez « Enregistrer au format PDF »."
+    "message": "Un onglet s’ouvre avec la vue épurée. Réglez ce que vous voulez (titre, taille, afficher ou masquer vos messages) et cliquez sur <strong>Imprimer / Enregistrer en PDF</strong> (choisissez « Enregistrer au format PDF » comme destination) ou <strong>Télécharger .md</strong>."
   },
   "tipsTitle": {
     "message": "Astuces"
@@ -122,7 +122,7 @@
     "message": "Sur les sites qui ne sont pas des chats d’IA, elle imprime le contenu principal de la page."
   },
   "welcomePrivacy": {
-    "message": "L’extension ne lit l’onglet que lorsque vous cliquez sur l’icône. Tout est traité dans votre navigateur et rien n’est envoyé à un serveur."
+    "message": "L’extension ne lit l’onglet que lorsque vous cliquez sur l’icône. Tout est traité dans votre navigateur et rien n’est envoyé à un serveur ; le chat n’arrive à une autre IA que si vous cliquez sur son bouton."
   },
   "welcomeRepo": {
     "message": "Code source sur GitHub"
@@ -236,6 +236,24 @@
     "message": "Choisissez vos IA"
   },
   "step4Text": {
-    "message": "Cochez les IA que vous utilisez pour leur envoyer un chat en un clic depuis la vue d’impression. Chrome demandera l’autorisation pour chaque site. Vous pouvez le modifier à tout moment dans les options de l’extension."
+    "message": "Cochez les IA que vous utilisez. La vue épurée aura un bouton pour chacune : il copie le chat, ouvre cette IA et y ajoute un bouton <strong>Coller le chat ici</strong>, qui le joint en fichier .md avec une consigne. Rien n’est jamais envoyé tout seul : vous vérifiez et vous envoyez. Chrome demandera l’autorisation pour chaque site."
+  },
+  "tipOptions": {
+    "message": "Pour changer vos IA plus tard : clic droit sur l’icône de l’extension → <strong>Options</strong>."
+  },
+  "roadmapTitle": {
+    "message": "Prochainement"
+  },
+  "roadmap1": {
+    "message": "Choisir quelle partie du chat transmettre (par exemple, seulement les derniers messages)."
+  },
+  "roadmap2": {
+    "message": "Transmettre un court résumé au lieu du chat entier, pour les très longues conversations."
+  },
+  "roadmap3": {
+    "message": "Renvoyer la réponse à l’IA d’origine en un clic."
+  },
+  "roadmapIdeas": {
+    "message": "Une idée ? Dites-le-nous sur GitHub"
   }
 }

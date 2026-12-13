@@ -86,7 +86,7 @@
     "message": "Zainstalowano"
   },
   "welcomeLead": {
-    "message": "Zapisuj do PDF lub drukuj rozmowy z dowolną AI w przejrzystym widoku, bez menu i przycisków. Oto jak, w trzech krokach:"
+    "message": "Zapisuj rozmowy z dowolną AI jako PDF lub Markdown, w czystym widoku bez menu i przycisków, albo przekaż je innej AI, by tam kontynuować. Oto jak, w czterech krokach:"
   },
   "artExtensions": {
     "message": "Rozszerzenia"
@@ -104,10 +104,10 @@
     "message": "Otwórz na stronie AI rozmowę, którą chcesz zapisać, i kliknij ikonę rozszerzenia. Przejdzie przez cały czat, także długi."
   },
   "step3Title": {
-    "message": "Zapisz PDF"
+    "message": "Zapisz PDF lub Markdown"
   },
   "step3Text": {
-    "message": "Otworzy się karta z przejrzystym widokiem. Dostosuj, co chcesz (tytuł, rozmiar, pokaż lub ukryj swoje wiadomości), i kliknij <strong>Drukuj / Zapisz PDF</strong>. Jako miejsce docelowe wybierz „Zapisz jako PDF”."
+    "message": "Otworzy się karta z czystym widokiem. Dostosuj, co chcesz (tytuł, rozmiar, pokazywanie lub ukrywanie swoich wiadomości), i kliknij <strong>Drukuj / Zapisz PDF</strong> (jako miejsce docelowe wybierz „Zapisz jako PDF”) lub <strong>Pobierz .md</strong>."
   },
   "tipsTitle": {
     "message": "Wskazówki"
@@ -122,7 +122,7 @@
     "message": "Na stronach, które nie są czatami AI, drukuje główną treść strony."
   },
   "welcomePrivacy": {
-    "message": "Rozszerzenie odczytuje kartę tylko po kliknięciu ikony. Wszystko jest przetwarzane w przeglądarce i nic nie jest wysyłane na serwer."
+    "message": "Rozszerzenie odczytuje kartę tylko po kliknięciu ikony. Wszystko jest przetwarzane w przeglądarce i nic nie trafia na żaden serwer; czat trafia do innej AI tylko wtedy, gdy klikniesz jej przycisk."
   },
   "welcomeRepo": {
     "message": "Otwarty kod na GitHubie"
@@ -236,6 +236,24 @@
     "message": "Wybierz swoje AI"
   },
   "step4Text": {
-    "message": "Zaznacz AI, z których korzystasz, aby jednym kliknięciem przekazać im czat z widoku wydruku. Chrome poprosi o zgodę dla każdej strony. Możesz to zmienić w dowolnej chwili w opcjach rozszerzenia."
+    "message": "Zaznacz AI, z których korzystasz. W czystym widoku pojawi się przycisk dla każdej z nich: kopiuje czat, otwiera tę AI i dodaje tam przycisk <strong>Wklej tutaj czat</strong>, który dołącza go jako plik .md z instrukcją. Nic nie wysyła się samo: sprawdzasz i wysyłasz sam. Chrome poprosi o zgodę dla każdej strony."
+  },
+  "tipOptions": {
+    "message": "Aby później zmienić swoje AI: kliknij prawym przyciskiem ikonę rozszerzenia → <strong>Opcje</strong>."
+  },
+  "roadmapTitle": {
+    "message": "Wkrótce"
+  },
+  "roadmap1": {
+    "message": "Wybór, którą część czatu przekazać (na przykład tylko ostatnie wiadomości)."
+  },
+  "roadmap2": {
+    "message": "Przy bardzo długich rozmowach krótkie podsumowanie zamiast całego czatu."
+  },
+  "roadmap3": {
+    "message": "Odesłanie odpowiedzi do pierwotnej AI jednym kliknięciem."
+  },
+  "roadmapIdeas": {
+    "message": "Masz pomysł? Napisz do nas na GitHubie"
   }
 }

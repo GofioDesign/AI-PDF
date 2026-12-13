@@ -86,7 +86,7 @@
     "message": "安装完成"
   },
   "welcomeLead": {
-    "message": "将你与任何 AI 的对话以简洁视图保存为 PDF 或打印，没有菜单和按钮。只需三步："
+    "message": "将你与任何 AI 的对话以简洁视图（无菜单、无按钮）保存为 PDF 或 Markdown，或交给另一个 AI 继续。只需四步："
   },
   "artExtensions": {
     "message": "扩展程序"
@@ -104,10 +104,10 @@
     "message": "在 AI 网站上打开要保存的对话，然后点击扩展程序图标。即使对话很长，也会完整读取。"
   },
   "step3Title": {
-    "message": "保存 PDF"
+    "message": "保存 PDF 或 Markdown"
   },
   "step3Text": {
-    "message": "会打开一个显示简洁视图的标签页。按需调整（标题、字号、显示或隐藏你的消息），然后点击<strong>打印 / 保存 PDF</strong>。目标打印机选择“另存为 PDF”。"
+    "message": "会打开一个简洁视图的标签页。按需调整（标题、字号、显示或隐藏你的消息），然后点击<strong>打印 / 保存为 PDF</strong>（目标打印机选择“另存为 PDF”）或<strong>下载 .md</strong>。"
   },
   "tipsTitle": {
     "message": "小提示"
@@ -122,7 +122,7 @@
     "message": "在非 AI 聊天的网站上，会打印页面的主要内容。"
   },
   "welcomePrivacy": {
-    "message": "只有在你点击图标时，扩展程序才会读取标签页。所有处理都在浏览器中完成，不会向任何服务器发送数据。"
+    "message": "扩展程序只在你点击图标时读取标签页。所有处理都在你的浏览器中完成，不会发送到任何服务器；只有你点击某个 AI 的按钮时，聊天才会交给它。"
   },
   "welcomeRepo": {
     "message": "GitHub 开源代码"
@@ -236,6 +236,24 @@
     "message": "选择你的 AI"
   },
   "step4Text": {
-    "message": "勾选你使用的 AI，即可在打印视图中一键把聊天发送给它们。Chrome 会为每个网站请求权限。你可以随时在扩展程序的选项中更改。"
+    "message": "勾选你使用的 AI。简洁视图中会为每个 AI 显示一个按钮：它会复制聊天、打开该 AI，并在那里显示<strong>在此粘贴聊天</strong>按钮，把聊天作为附带说明的 .md 文件附上。绝不会自动发送：由你检查后发送。Chrome 会为每个网站请求权限。"
+  },
+  "tipOptions": {
+    "message": "以后要更改你的 AI：右键点击扩展程序图标 → <strong>选项</strong>。"
+  },
+  "roadmapTitle": {
+    "message": "即将推出"
+  },
+  "roadmap1": {
+    "message": "选择要传递聊天的哪一部分（例如只传最近的消息）。"
+  },
+  "roadmap2": {
+    "message": "对于很长的对话，传递简短摘要而不是整个聊天。"
+  },
+  "roadmap3": {
+    "message": "一键把回答送回原来的 AI。"
+  },
+  "roadmapIdeas": {
+    "message": "有想法？在 GitHub 上告诉我们"
   }
 }
