@@ -47,6 +47,23 @@ PAGE = {
 # Notas por versión, de la más nueva a la más antigua. Cada elemento de la
 # lista es un punto; puede llevar <strong>.
 NOTES = {
+  '2.2.6': {
+    'es': ['Las <strong>imágenes de ChatGPT</strong> (y de otras webs que solo las muestran con tu sesión) ya salen en el PDF. Nuevo botón <strong>«Descargar .zip»</strong>: el .md con las imágenes, los diseños y los artefactos de Claude en archivos aparte.'],
+    'en': ['<strong>ChatGPT images</strong> (and those of other sites that only show them with your session) now appear in the PDF. New <strong>“Download .zip”</strong> button: the .md with images, designs and Claude artifacts as separate files.'],
+    'fr': ['Les <strong>images de ChatGPT</strong> (et d’autres sites qui ne les affichent qu’avec votre session) apparaissent maintenant dans le PDF. Nouveau bouton <strong>« Télécharger .zip »</strong> : le .md avec les images, les maquettes et les artefacts de Claude dans des fichiers séparés.'],
+    'de': ['<strong>Bilder aus ChatGPT</strong> (und anderen Websites, die sie nur mit Ihrer Sitzung zeigen) erscheinen jetzt im PDF. Neue Schaltfläche <strong>„.zip herunterladen“</strong>: die .md mit Bildern, Designs und Claude-Artefakten als eigene Dateien.'],
+    'it': ['Le <strong>immagini di ChatGPT</strong> (e di altri siti che le mostrano solo con la tua sessione) ora compaiono nel PDF. Nuovo pulsante <strong>«Scarica .zip»</strong>: il .md con immagini, design e artefatti di Claude in file separati.'],
+    'pt_BR': ['As <strong>imagens do ChatGPT</strong> (e de outros sites que só as mostram com sua sessão) agora aparecem no PDF. Novo botão <strong>“Baixar .zip”</strong>: o .md com imagens, designs e artefatos do Claude em arquivos separados.'],
+    'pt_PT': ['As <strong>imagens do ChatGPT</strong> (e de outros sites que só as mostram com a sua sessão) já aparecem no PDF. Novo botão <strong>«Transferir .zip»</strong>: o .md com imagens, designs e artefactos do Claude em ficheiros separados.'],
+    'nl': ['<strong>Afbeeldingen uit ChatGPT</strong> (en andere sites die ze alleen met je sessie tonen) staan nu in de PDF. Nieuwe knop <strong>‘.zip downloaden’</strong>: de .md met afbeeldingen, ontwerpen en artefacten van Claude als losse bestanden.'],
+    'pl': ['<strong>Obrazy z ChatGPT</strong> (i innych stron, które pokazują je tylko w Twojej sesji) są teraz w PDF. Nowy przycisk <strong>„Pobierz .zip”</strong>: plik .md z obrazami, projektami i artefaktami Claude’a w osobnych plikach.'],
+    'tr': ['<strong>ChatGPT görselleri</strong> (ve görselleri yalnızca oturumunuzla gösteren diğer siteler) artık PDF’de çıkıyor. Yeni <strong>“.zip indir”</strong> düğmesi: görseller, tasarımlar ve Claude Artifact’leri ayrı dosyalarda, .md ile birlikte.'],
+    'ru': ['<strong>Изображения из ChatGPT</strong> (и других сайтов, которые показывают их только в вашей сессии) теперь попадают в PDF. Новая кнопка <strong>«Скачать .zip»</strong>: файл .md с изображениями, макетами и артефактами Claude в отдельных файлах.'],
+    'ja': ['<strong>ChatGPT の画像</strong>（ログイン中にしか表示されない他のサイトの画像も）が PDF に入るようになりました。新しい<strong>「.zip をダウンロード」</strong>ボタン：.md と、画像・デザイン・Claude のアーティファクトを別ファイルで保存します。'],
+    'ko': ['<strong>ChatGPT 이미지</strong>(로그인 상태에서만 보이는 다른 사이트의 이미지 포함)가 이제 PDF에 나옵니다. 새 <strong>".zip 다운로드"</strong> 버튼: .md와 이미지, 디자인, Claude 아티팩트를 별도 파일로 저장합니다.'],
+    'zh_CN': ['<strong>ChatGPT 的图片</strong>（以及其他只在登录后显示图片的网站）现在会出现在 PDF 中。新增<strong>“下载 .zip”</strong>按钮：.md 以及单独保存的图片、设计和 Claude Artifacts。'],
+    'zh_TW': ['<strong>ChatGPT 的圖片</strong>（以及其他只在登入後顯示圖片的網站）現在會出現在 PDF 中。新增<strong>「下載 .zip」</strong>按鈕：.md 以及另存的圖片、設計和 Claude Artifacts。'],
+  },
   '2.2.5': {
     'es': ['Nuevo nombre: <strong>IA → PDF · MD · IA</strong>, porque ya guarda en PDF y en Markdown y pasa el chat a otra IA. Al pulsar el icono en una página que Chrome no deja leer se abre un panel lateral con «Mis IAs».'],
     'en': ['New name: <strong>AI → PDF · MD · AI</strong>, because it now saves to PDF and Markdown and passes the chat to another AI. Clicking the icon on a page Chrome won’t let it read opens a side panel with “My AIs”.'],

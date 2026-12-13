@@ -190,6 +190,12 @@
   "mdCredit": {
     "message": "Converted from {ai} with {name} by Gofio Design"
   },
+  "zipDownload": {
+    "message": "Download .zip"
+  },
+  "zipHint": {
+    "message": "The .md with images, designs and artifacts as separate files"
+  },
   "sendTo": {
     "message": "Send to:"
   },
@@ -341,7 +347,10 @@
     "message": "All changes on GitHub"
   },
   "newsVersions": {
-    "message": "2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_6": {
+    "message": "<strong>ChatGPT images</strong> (and those of other sites that only show them with your session) now appear in the PDF. New <strong>“Download .zip”</strong> button: the .md with images, designs and Claude artifacts as separate files."
   },
   "news_2_2_5": {
     "message": "New name: <strong>AI → PDF · MD · AI</strong>, because it now saves to PDF and Markdown and passes the chat to another AI. Clicking the icon on a page Chrome won’t let it read opens a side panel with “My AIs”."

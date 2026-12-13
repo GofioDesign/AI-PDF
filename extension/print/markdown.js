@@ -5,6 +5,8 @@
 //   opts.labels   cabecera por turno («Tú:», «ChatGPT:»…)
 //   opts.credit   nota final (opts.creditNote, Markdown ya montado)
 //   opts.image / opts.design   notas en lugar de imágenes no públicas y diseños
+//   opts.asset(el)  (para el .zip) ruta del archivo de una imagen o de un diseño
+//                   (.board) dentro del zip, o null si no va como archivo
 'use strict';
 
 (() => {
@@ -19,6 +21,7 @@
     .replace(/^(\s*\d+)\.(?=\s)/gm, '$1\\.');
   const url = (u) => u.replace(/[()\s]/g, (c) => ({ '(': '%28', ')': '%29' })[c] || encodeURIComponent(c));
   let words = { image: '[imagen]', design: '[diseño]' };
+  let asset = null;
 
   function fence(text) {
     const runs = text.match(/`{3,}/g) || [];
@@ -39,8 +42,11 @@
   }
 
   function image(el) {
-    const src = el.getAttribute('src') || '';
     const alt = (el.getAttribute('alt') || '').replace(/[[\]]/g, '');
+    const file = asset?.(el);
+    if (file) return `![${alt}](${url(file)})`;
+    // Leída con la sesión de la web (data:): enlazar su dirección original
+    const src = /^data:/i.test(el.getAttribute('src') || '') && el.getAttribute('data-orig') || el.getAttribute('src') || '';
     if (!/^https?:/i.test(src)) return alt ? `${words.image.replace(/\]$/, '')}: ${alt}]` : words.image;
     return `![${alt}](${url(src)})`;
   }
@@ -129,7 +135,10 @@
       else if (tag === 'table') parts.push(table(n));
       else if (tag === 'hr') parts.push('---');
       else if (tag === 'math') parts.push(mathText(n).trim());
-      else if (n.classList.contains('board')) parts.push(words.design);
+      else if (n.classList.contains('board')) {
+        const file = asset?.(n);
+        parts.push(file ? `[${words.design.replace(/^\[|\]$/g, '')}](${url(file)})` : words.design);
+      }
       else if (n.classList.contains('artifact-title')) parts.push(`**${esc(n.textContent.trim())}**`);
       else { const s = blocks(n, depth).trim(); if (s) parts.push(s); }
     }
@@ -140,6 +149,7 @@
   function toMarkdown(doc, opts = {}) {
     const { prompts = true, labels = true, credit = false } = opts;
     words = { image: opts.image || '[imagen]', design: opts.design || '[diseño]' };
+    asset = opts.asset || null;
     const out = [];
     const title = doc.querySelector('.doc-head h1')?.textContent.trim();
     if (title) out.push(`# ${esc(title)}`);
