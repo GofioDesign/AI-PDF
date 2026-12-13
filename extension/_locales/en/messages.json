@@ -277,6 +277,21 @@
   "history200": {
     "message": "Works with any AI and any website, in 15 languages."
   },
+  "navBack": {
+    "message": "Back"
+  },
+  "navNext": {
+    "message": "Next"
+  },
+  "navFinish": {
+    "message": "Finish"
+  },
+  "doneTitle": {
+    "message": "All set!"
+  },
+  "doneLead": {
+    "message": "You can now save any chat as PDF or Markdown, or pass it to another AI."
+  },
   "newsKicker": {
     "message": "Updated to version {v}"
   },

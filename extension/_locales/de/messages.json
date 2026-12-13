@@ -277,6 +277,21 @@
   "history200": {
     "message": "Funktioniert mit jeder KI und jeder Website, in 15 Sprachen."
   },
+  "navBack": {
+    "message": "Zurück"
+  },
+  "navNext": {
+    "message": "Weiter"
+  },
+  "navFinish": {
+    "message": "Fertig"
+  },
+  "doneTitle": {
+    "message": "Alles bereit!"
+  },
+  "doneLead": {
+    "message": "Du kannst jetzt jeden Chat als PDF oder Markdown speichern oder an eine andere KI weitergeben."
+  },
   "newsKicker": {
     "message": "Auf Version {v} aktualisiert"
   },

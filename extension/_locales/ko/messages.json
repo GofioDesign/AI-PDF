@@ -277,6 +277,21 @@
   "history200": {
     "message": "모든 AI와 웹사이트 지원, 15개 언어."
   },
+  "navBack": {
+    "message": "이전"
+  },
+  "navNext": {
+    "message": "다음"
+  },
+  "navFinish": {
+    "message": "완료"
+  },
+  "doneTitle": {
+    "message": "모두 준비됐어요!"
+  },
+  "doneLead": {
+    "message": "이제 어떤 채팅이든 PDF나 Markdown으로 저장하거나 다른 AI로 넘길 수 있습니다."
+  },
   "newsKicker": {
     "message": "버전 {v}(으)로 업데이트됨"
   },

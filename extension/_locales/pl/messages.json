@@ -277,6 +277,21 @@
   "history200": {
     "message": "Działa z każdą AI i każdą stroną, w 15 językach."
   },
+  "navBack": {
+    "message": "Wstecz"
+  },
+  "navNext": {
+    "message": "Dalej"
+  },
+  "navFinish": {
+    "message": "Zakończ"
+  },
+  "doneTitle": {
+    "message": "Gotowe!"
+  },
+  "doneLead": {
+    "message": "Teraz możesz zapisać dowolny czat jako PDF lub Markdown albo przekazać go innej AI."
+  },
   "newsKicker": {
     "message": "Zaktualizowano do wersji {v}"
   },

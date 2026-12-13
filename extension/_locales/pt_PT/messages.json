@@ -277,6 +277,21 @@
   "history200": {
     "message": "Funciona com qualquer IA e qualquer site, em 15 idiomas."
   },
+  "navBack": {
+    "message": "Voltar"
+  },
+  "navNext": {
+    "message": "Seguinte"
+  },
+  "navFinish": {
+    "message": "Concluir"
+  },
+  "doneTitle": {
+    "message": "Tudo pronto!"
+  },
+  "doneLead": {
+    "message": "Já pode guardar qualquer chat em PDF ou Markdown, ou passá-lo para outra IA."
+  },
   "newsKicker": {
     "message": "Atualizada para a versão {v}"
   },

@@ -277,6 +277,21 @@
   "history200": {
     "message": "あらゆる AI とウェブサイトに対応、15 言語。"
   },
+  "navBack": {
+    "message": "戻る"
+  },
+  "navNext": {
+    "message": "次へ"
+  },
+  "navFinish": {
+    "message": "完了"
+  },
+  "doneTitle": {
+    "message": "準備完了！"
+  },
+  "doneLead": {
+    "message": "どのチャットも PDF や Markdown で保存したり、別の AI に渡したりできます。"
+  },
   "newsKicker": {
     "message": "バージョン {v} に更新しました"
   },

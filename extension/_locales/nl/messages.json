@@ -277,6 +277,21 @@
   "history200": {
     "message": "Werkt met elke AI en elke website, in 15 talen."
   },
+  "navBack": {
+    "message": "Terug"
+  },
+  "navNext": {
+    "message": "Volgende"
+  },
+  "navFinish": {
+    "message": "Voltooien"
+  },
+  "doneTitle": {
+    "message": "Helemaal klaar!"
+  },
+  "doneLead": {
+    "message": "Je kunt nu elke chat als PDF of Markdown bewaren, of doorgeven aan een andere AI."
+  },
   "newsKicker": {
     "message": "Bijgewerkt naar versie {v}"
   },
