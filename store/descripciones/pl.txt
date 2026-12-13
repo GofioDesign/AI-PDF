@@ -1,6 +1,6 @@
 Zapisuj do PDF lub drukuj rozmowy z dowolną AI w przejrzystym, czytelnym widoku: bez menu, przycisków i pasków bocznych.
 
-Wcześniej działało tylko z ChatGPT; od wersji 2.0 działa z najważniejszymi AI i z każdą stroną internetową.
+Także w Markdown, w pliku .zip z obrazami albo przekaż ją innej AI, by tam kontynuować rozmowę.
 
 DZIAŁA Z
 • Najważniejszymi asystentami AI, takimi jak ChatGPT, Claude czy Gemini.
@@ -15,6 +15,14 @@ CO OTRZYMUJESZ
 • Pełne rozmowy, także długie, które strona wczytuje partiami.
 • Otwarte artefakty Claude’a: dokumenty, strony i projekty.
 • Zawsze jasny i czytelny PDF, nawet jeśli używasz ciemnego motywu.
+
+WIĘCEJ NIŻ PDF
+• Markdown: pobierz plik .md lub go skopiuj, z tymi samymi opcjami co PDF.
+• Plik .zip z .md, obrazami, projektami i artefaktami Claude’a w osobnych plikach (w fazie testów).
+• Przekaż czat innej AI: wybierz swoje AI w „Moje AI”, kliknij wybraną i wklej czat przyciskiem „Wklej tutaj czat”. Nic nie zostanie wysłane bez Ciebie (w fazie testów).
+• Inne gałęzie czatu: wersje powstałe po edycji wiadomości lub ponownym wygenerowaniu odpowiedzi (w fazie testów).
+• Projekty Claude Code: czat projektu i jego wątki; wybierasz, które dołączyć: wszystkie, żadne lub pojedynczo (w fazie testów).
+Zobacz zrzuty ekranu: https://github.com/GofioDesign/IA-PDF.MD.IA/tree/main/store/chrome/vista/pl
 
 USTAWIENIA PRZED DRUKOWANIEM
 • Edytuj tytuł dokumentu.
@@ -40,7 +48,7 @@ ZASTOSOWANIA
 • Udostępnianie przejrzystego PDF klientom lub zespołowi.
 
 PRYWATNOŚĆ
-Rozszerzenie odczytuje kartę tylko po kliknięciu ikony. Wszystko jest przetwarzane w przeglądarce: rozmowy nie są wysyłane na żaden serwer, bez statystyk i usług zewnętrznych. W przeglądarce zapisuje tylko Twoje ustawienia i licznik użyć, aby od czasu do czasu zaprosić Cię do oceny lub darowizny (zawsze dobrowolnie).
+Rozszerzenie odczytuje kartę tylko po kliknięciu ikony. Wszystko jest przetwarzane w przeglądarce: rozmowy nie są wysyłane na żaden serwer, bez statystyk i usług zewnętrznych. W przeglądarce zapisuje tylko Twoje ustawienia i licznik użyć, aby od czasu do czasu zaprosić Cię do oceny lub darowizny (zawsze dobrowolnie). Gdy przekazujesz czat innej AI, trafia on tylko na wybraną przez Ciebie stronę i nie zostaje wysłany, dopóki sam go nie wyślesz.
 
 OTWARTY KOD
 https://github.com/GofioDesign/IA-PDF.MD.IA

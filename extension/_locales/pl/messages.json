@@ -6,7 +6,7 @@
     "message": "AI → PDF · MD · AI"
   },
   "extDescription": {
-    "message": "Drukuj lub zapisuj do PDF czaty z ChatGPT, Claude, Gemini, Copilot i innych AI w przejrzystym widoku z podświetlonym kodem."
+    "message": "Zapisuj czaty z ChatGPT, Claude lub Gemini do PDF albo Markdown, z kodem i obrazami, lub przekaż je innej AI, by kontynuować."
   },
   "actionTitle": {
     "message": "Drukuj tę rozmowę (Alt+Shift+P)"
@@ -216,6 +216,12 @@
   },
   "pickNone": {
     "message": "Żadne"
+  },
+  "beta": {
+    "message": "beta"
+  },
+  "betaHint": {
+    "message": "W fazie testów: na niektórych stronach może nie działać. Jeśli coś pójdzie nie tak, daj nam znać."
   },
   "sendTo": {
     "message": "Wyślij do:"

@@ -1,6 +1,6 @@
 Salva in PDF o stampa le tue conversazioni con qualsiasi IA in una vista pulita e facile da leggere: senza menu, pulsanti né barre laterali.
 
-Prima funzionava solo con ChatGPT; dalla versione 2.0 funziona con le principali IA e con qualsiasi pagina web.
+Anche in Markdown, in un .zip con le immagini, o passala a un’altra IA per continuare lì la conversazione.
 
 FUNZIONA CON
 • I principali assistenti di IA, come ChatGPT, Claude o Gemini.
@@ -15,6 +15,14 @@ COSA OTTIENI
 • Conversazioni complete, anche quelle lunghe che il sito carica a pezzi.
 • Gli artefatti di Claude che hai aperti: documenti, pagine e design.
 • Un PDF sempre chiaro e leggibile, anche se usi il tema scuro.
+
+PIÙ DI UN PDF
+• Markdown: scarica il .md o copialo, con le stesse opzioni del PDF.
+• Un .zip con il .md, le immagini, i design e gli artefatti di Claude in file separati (in prova).
+• Passa la chat a un’altra IA: scegli le tue IA in «Le mie IA», fai clic su quella che vuoi e incolla la chat con il pulsante «Incolla qui la chat». Non viene mai inviato nulla senza di te (in prova).
+• Altri rami della chat: le versioni create quando modifichi un messaggio o rigeneri una risposta (in prova).
+• Progetti di Claude Code: la chat del progetto e i suoi thread, scegliendo quali includere: tutti, nessuno o uno per uno (in prova).
+Vedi gli screenshot: https://github.com/GofioDesign/IA-PDF.MD.IA/tree/main/store/chrome/vista/it
 
 IMPOSTAZIONI PRIMA DI STAMPARE
 • Modifica il titolo del documento.
@@ -40,7 +48,7 @@ CASI D’USO
 • Condividere un PDF pulito con clienti o colleghi.
 
 PRIVACY
-L’estensione legge la scheda solo quando fai clic sull’icona. Tutto viene elaborato nel tuo browser: le conversazioni non vengono inviate a nessun server, senza statistiche né servizi di terzi. Salva nel tuo browser solo le tue preferenze e un contatore di utilizzi, per invitarti ogni tanto a valutarla o a fare una donazione (sempre facoltativo).
+L’estensione legge la scheda solo quando fai clic sull’icona. Tutto viene elaborato nel tuo browser: le conversazioni non vengono inviate a nessun server, senza statistiche né servizi di terzi. Salva nel tuo browser solo le tue preferenze e un contatore di utilizzi, per invitarti ogni tanto a valutarla o a fare una donazione (sempre facoltativo). Quando passi una chat a un’altra IA, va solo sul sito che scegli e non viene inviata finché non la invii tu.
 
 CODICE APERTO
 https://github.com/GofioDesign/IA-PDF.MD.IA

@@ -1,14 +1,15 @@
 # Chrome Web Store — IA → PDF · MD · IA
 
-> Última actualización: 2026-12-07 · Versión 2.1.2
+> Última actualización: 2026-12-13 · Versión 2.2.8
 > Elemento existente: `debjfadjodahfmiabgdclllhgoggaiap` (antes «ChatGPT → Vista limpia + impresión», v1.5.1)
 
-**Cómo subirla:** en la consola de desarrollador abre el elemento existente → **Package → Upload new package** → el zip del [último release](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) (o `dist/ai-pdf-<versión>.zip` de `./build.sh`). No crees un elemento nuevo, para conservar usuarios, valoraciones e ID.
+**Cómo subirla:** en la consola de desarrollador abre el elemento existente → **Package → Upload new package** → el zip del [último release](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) (o `dist/ia-pdf-md-ia-<versión>.zip` de `./build.sh`). No crees un elemento nuevo, para conservar usuarios, valoraciones e ID.
 
-**Al subir la 2.1.x, en la consola:**
-- *Store listing → Description*: volver a pegar cada idioma (`store/descripciones/<idioma>.txt` o `store/descripciones.html`); desde la 2.1.0 llevan una viñeta sobre los artefactos de Claude.
-- *Privacy practices → Host permissions*: pegar las justificaciones de abajo (permisos opcionales `*.claudeusercontent.com` y webs de IA de «Mis IAs»).
-- La descripción breve, el nombre, las capturas y el resto de campos no cambian.
+**Al subir la 2.2.8, en la consola (todo cambia desde la 2.1.x):**
+- *Store listing → Description*: pegar **cada uno de los 15 idiomas** (`store/descripciones/<idioma>.txt` o `store/descripciones.html`). Llevan el bloque nuevo «Más que un PDF» con «(en pruebas)» en lo que aún se está probando.
+- *Store listing → imágenes*: promo, marquesina y 5 capturas por idioma (ver «Imágenes» abajo y `store/chrome/LEEME.md`).
+- *Privacy practices*: pegar el propósito único y **todas** las justificaciones de abajo (nuevas en la 2.2.8; incluyen `sidePanel`).
+- El nombre y la descripción breve salen del manifest (ya traducidos en el zip).
 
 ---
 
@@ -19,9 +20,9 @@
 IA → PDF · MD · IA
 ```
 
-**Descripción breve** (sale del manifest)
+**Descripción breve** (sale del manifest; ≤ 132 caracteres en cada idioma, lo comprueba `tools/locales.py`)
 ```
-Imprime o guarda en PDF tus chats de ChatGPT, Claude, Gemini, Copilot y otras IAs en una vista limpia, con código resaltado.
+Guarda tus chats de ChatGPT, Claude o Gemini en PDF o Markdown, con código e imágenes, o pásalos a otra IA para seguir allí.
 ```
 
 **Descripción** — usar `store/descripcion-combinada.txt` (todos los idiomas) o `store/descripciones/<idioma>.txt`. No volver a poner listas de nombres de IAs: Google lo considera keyword stuffing (rechazo «Yellow Argon»). Texto antiguo, solo como referencia:
@@ -105,7 +106,8 @@ Independent project, not affiliated with OpenAI, Anthropic, Google, Microsoft or
 - Icono 128×128 → `extension/icons/icon-128.png`
 - Imagen promocional pequeña 440×280 (universal) → `store/chrome/promo-440x280.png` (copia en `store/promo-tile-440x280.png`)
 - Marquesina 1400×560 (opcional, universal) → `store/chrome/marquesina-1400x560.png`
-- Capturas 1280×800, PNG de 24 bits sin alfa (2.2.5, hechas por el usuario el 13-12-2026; ver `store/chrome/LEEME.md`):
+- Capturas 1280×800 de la 2.2.8, vista real en los 15 idiomas: `store/chrome/vista/<idioma>/` (qué 5 subir: `store/chrome/LEEME.md`). Cada idioma tiene su página «Ver capturas» en GitHub, enlazada desde su descripción.
+- Capturas 1280×800, PNG de 24 bits sin alfa anteriores (2.2.5, hechas por el usuario el 13-12-2026; ver `store/chrome/LEEME.md`):
   - interfaz real: `store/chrome/interfaz/es/` y `store/chrome/interfaz/en/` (01 vista, 02 Mis IAs, 03 oscuro, 04 destino, 05 pegar)
   - ilustraciones localizadas, una carpeta por idioma: `store/chrome/capturas/<idioma>/01-05.png`
   - sin texto: `store/chrome/ilustraciones/universal/`
@@ -118,41 +120,47 @@ Independent project, not affiliated with OpenAI, Anthropic, Google, Microsoft or
 
 ## 2. Privacy practices
 
+Textos revisados el 13-12-2026 a partir de la propuesta del PDF del usuario (`/mnt/project-files/ai-pdf/tienda/Generar-imagenes-para-Chrome.pdf`), ajustados a lo que hace el código de la 2.2.8.
+
 **Single purpose**
 ```
-Creates a clean, printable view of the AI chat conversation (or other page content) in the current tab so the user can print it or save it as PDF.
+Lets users export and reuse their AI conversations (or other page content) in a clean, portable format. The user reviews and customizes the extracted content, then prints it, saves it as PDF, downloads or copies it as Markdown or a .zip, or passes it to another AI assistant of their choice to continue the conversation. Every operation is started by the user.
 ```
 
 **activeTab justification**
 ```
-Gives temporary access to the current tab only when the user clicks the extension icon or presses the keyboard shortcut, so the extension can read the conversation shown on that page and build the print view. It never accesses tabs without that explicit user action.
+Gives temporary access to the current tab only when the user clicks the extension icon or presses the keyboard shortcut, so the extension can read the AI conversation, the selected text or the main page content and build the clean, editable export view. The extension never monitors browsing and never accesses tabs without that explicit user action.
 ```
 
 **scripting justification**
 ```
-Used together with activeTab to run the extraction script in the current tab after the user clicks the icon. The script collects the conversation's text, code blocks, tables and images, removes buttons and menus, and returns it to open the clean print view. All code is packaged in the extension; no remote code is executed.
-```
-
-**sidePanel justification**
-```
-When the user clicks the extension icon on a page that Chrome does not let extensions read (chrome:// pages, extension pages, the Chrome Web Store), the extension opens its side panel with a short explanation of where it works and the "My AIs" settings, instead of failing silently. The side panel only shows the extension's own page; it reads nothing from any website.
+Runs scripts packaged in the extension: after the user clicks the icon, the extraction script collects the conversation's text, code blocks, tables, images and math, removes buttons and menus and returns the result for the export view. When the user passes a chat to an AI they enabled in "My AIs" (optional host permission), it also adds a temporary "Paste chat here" button next to that site's text box. No remotely hosted code is used.
 ```
 
 **storage justification**
 ```
-Stores locally the user's print-view preferences (font size, compact mode, footer credit, show/hide prompts and labels), the install date and a local usage counter (used only to occasionally show an optional rating invitation and, at most once a year, an optional donation invitation; never transmitted), and temporarily holds the extracted conversation in session storage while the print view tab opens. Session data is cleared automatically when the browser closes.
+Stores locally the user's preferences (font size, compact mode, theme, show/hide prompts and labels, footer credit), the AIs chosen in "My AIs", the install date, a local usage counter (only to occasionally show an optional rating invitation and, at most once a year, an optional donation invitation; never transmitted) and the "don't show what's new again" setting. The extracted conversation is held temporarily in Chrome session storage while the export view opens and is cleared when the browser closes. Nothing is stored on any developer server.
 ```
 
-**Host permissions** (desde la 2.1.0, solo **opcional**: no se pide al instalar ni al actualizar, y no desactiva la extensión)
+**sidePanel justification**
 ```
-Optional permission for https://*.claudeusercontent.com/*, requested only when the user clicks "Include the artifact" in the print view. Claude shows its artifacts (documents, pages, code) inside frames served from that domain, which activeTab does not cover. With this permission the extension reads the artifact that is open in the current tab, only after the user clicks the icon, to include it in the print view. Nothing is sent anywhere; everything stays in the browser.
+When the user clicks the extension icon on a page that Chrome does not let extensions read (chrome:// pages, extension pages, the Chrome Web Store), the extension opens its side panel with a short explanation and the "My AIs" settings instead of failing silently. The welcome page also opens it so users can choose their AIs. The side panel only shows the extension's own page; it reads nothing from the restricted page.
+```
 
-Optional permissions for the AI chat sites (chatgpt.com, claude.ai, gemini.google.com, copilot.microsoft.com / copilot.com, perplexity.ai, grok.com, chat.mistral.ai, chat.deepseek.com). Each one is requested only when the user ticks that AI in "My AIs" (extension options or welcome page), to pass a conversation to it. With it the extension finds the tab of that AI that is already open and, after the user clicks the AI's button, adds a "Paste chat here" button next to its text box. The text is inserted only when the user clicks that button, and it is never sent: the user reviews it and sends it. Nothing is read from those sites and nothing is sent to any server.
+**Host permissions** (todos **opcionales**: no se piden al instalar ni al actualizar y no desactivan la extensión)
+```
+All host permissions are optional and requested only after a user action.
+
+https://*.claudeusercontent.com/* is requested only when the user clicks "Include the artifact" in the export view. Claude shows its artifacts (documents, pages, designs, code) in frames on that domain, which activeTab does not cover. With it, and only after the user clicks the icon, the extension reads the artifact open in the current tab to include it in the export.
+
+Permissions for the supported AI sites (chatgpt.com, claude.ai, gemini.google.com, copilot.microsoft.com / copilot.com, perplexity.ai, grok.com, chat.mistral.ai, chat.deepseek.com) are requested one by one, only when the user ticks that AI in "My AIs", to pass a conversation to it. They let the extension find that AI's tab if it is already open and add a temporary "Paste chat here" button next to its text box. The chat is inserted only when the user clicks that button, as a Markdown attachment or text, and the extension never submits it. Users can revoke these permissions at any time.
+
+No conversation content is sent to the developer or to any third party by the extension.
 ```
 
 **Remote code:** No, I am not using remote code.
 
-**Data usage:** no marcar ninguna categoría · marcar las tres certificaciones.
+**Data usage:** no marcar ninguna categoría · marcar las tres certificaciones. (Google lo aprobó así en la 2.0.0: la extensión no transmite datos a nadie; el traspaso a otra IA lo hace el usuario, a la web que elige. El PDF del usuario sugería marcar «Personal communications» y «Website content»: decidirlo antes de enviar.)
 
 **Privacy policy URL**
 ```
@@ -165,6 +173,7 @@ https://github.com/GofioDesign/IA-PDF.MD.IA/blob/main/PRIVACY.md
 
 | Versión | Fecha | Cambios | Estado |
 |---|---|---|---|
+| 2.2.8 | 2026-12-13 | Etiqueta «beta» (con aviso al pasar el ratón) en lo que aún está en pruebas: «Pasar a» otra IA, «Descargar .zip» y los desplegables «Hilos» y «Otras ramas». Descripción breve y larga nuevas en 15 idiomas (Markdown, .zip, pasar a otra IA, ramas, hilos de Claude Code, «(en pruebas)»); propósito único y justificaciones de permisos nuevos; política de privacidad más precisa. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.7 | 2026-12-13 | Proyectos de Claude Code: el chat del proyecto y todos sus hilos (API de la web, con la sesión; opción «Hilos»). Ramas del chat (ChatGPT y Claude): las versiones al editar o regenerar se leen del árbol de la conversación en la API de cada web, con la sesión, y van al final de la vista, del .md y del .zip (opción «Otras ramas»). Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.6 | 2026-12-13 | Imágenes: extract.js las lee con la sesión de la web (ChatGPT y otras que no se ven fuera de ella) y viajan como data: reducidas (máx. 2000 px, 6 MB en total), así salen en el PDF. Nuevo botón «Descargar .zip»: el .md con imágenes, diseños (.html) y artefactos de Claude en archivos aparte. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.5 | 2026-12-13 | **Nuevo nombre «IA → PDF · MD · IA»** (15 idiomas; sin `short_name`). Bienvenida, paso 2: botón «Abrir el panel de IAs» que abre «Mis IAs» en el panel lateral; su «Confirmar» pasa a la pantalla siguiente (lista en la página como respaldo). Nota de novedades. | Pendiente de enviar |

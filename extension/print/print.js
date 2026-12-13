@@ -193,7 +193,12 @@ function picker(label, names, items, section) {
     const on = boxes.filter((b) => b.checked).length;
     boxes.forEach((b, i) => { items[i].hidden = !b.checked; });
     section.hidden = !on;
-    sum.textContent = `${label} (${on}/${boxes.length})`;
+    sum.textContent = `${label} (${on}/${boxes.length}) `;
+    const beta = document.createElement('span');
+    beta.className = 'beta';
+    beta.textContent = t('beta');
+    beta.title = t('betaHint');
+    sum.appendChild(beta);
   };
   for (const [key, val] of [['pickAll', true], ['pickNone', false]]) {
     const b = document.createElement('button');

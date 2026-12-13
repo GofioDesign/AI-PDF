@@ -1,6 +1,6 @@
 Herhangi bir yapay zekâyla yaptığınız sohbetleri temiz ve okunaklı bir görünümde PDF olarak kaydedin veya yazdırın: menü, düğme ve kenar çubuğu olmadan.
 
-Önceden yalnızca ChatGPT ile çalışıyordu; 2.0 sürümünden beri başlıca yapay zekâlarla ve her web sayfasıyla çalışır.
+Ayrıca Markdown olarak, görselleriyle birlikte .zip içinde ya da sohbete orada devam etmek için başka bir yapay zekâya aktararak.
 
 ŞUNLARLA ÇALIŞIR
 • ChatGPT, Claude veya Gemini gibi başlıca yapay zekâ asistanları.
@@ -15,6 +15,14 @@ NE ELDE EDERSİNİZ
 • Sitenin parça parça yüklediği uzun sohbetler dâhil eksiksiz sohbetler.
 • Claude’da açık olan Artifact’ler: belgeler, sayfalar ve tasarımlar.
 • Koyu tema kullansanız bile her zaman açık ve okunaklı bir PDF.
+
+PDF’TEN FAZLASI
+• Markdown: .md dosyasını indirin veya kopyalayın; PDF ile aynı seçenekler geçerlidir.
+• .md, görseller, tasarımlar ve Claude Artifact’leri ayrı dosyalar hâlinde bir .zip içinde (test aşamasında).
+• Sohbeti başka bir yapay zekâya aktarın: «Yapay zekâlarım» bölümünden seçin, istediğinize tıklayın ve sohbeti «Sohbeti buraya yapıştır» düğmesiyle yapıştırın. Siz olmadan hiçbir şey gönderilmez (test aşamasında).
+• Sohbetin diğer dalları: bir mesajı düzenlediğinizde veya yanıtı yeniden oluşturduğunuzda çıkan sürümler (test aşamasında).
+• Claude Code projeleri: projenin sohbeti ve başlıkları; hangilerinin ekleneceğini siz seçersiniz: tümü, hiçbiri veya tek tek (test aşamasında).
+Ekran görüntülerine bak: https://github.com/GofioDesign/IA-PDF.MD.IA/tree/main/store/chrome/vista/tr
 
 YAZDIRMADAN ÖNCE AYARLAR
 • Belge başlığını düzenleyin.
@@ -40,7 +48,7 @@ KULLANIM ÖRNEKLERİ
 • Müşterilerle veya ekiple temiz bir PDF paylaşın.
 
 GİZLİLİK
-Uzantı sekmeyi yalnızca simgeye tıkladığınızda okur. Her şey tarayıcınızda işlenir: sohbetleriniz hiçbir sunucuya gönderilmez, analiz veya üçüncü taraf hizmeti yoktur. Tarayıcınızda yalnızca tercihlerinizi ve bir kullanım sayacını saklar; bunu ara sıra sizi değerlendirmeye veya bağışa davet etmek için kullanır (her zaman isteğe bağlı).
+Uzantı sekmeyi yalnızca simgeye tıkladığınızda okur. Her şey tarayıcınızda işlenir: sohbetleriniz hiçbir sunucuya gönderilmez, analiz veya üçüncü taraf hizmeti yoktur. Tarayıcınızda yalnızca tercihlerinizi ve bir kullanım sayacını saklar; bunu ara sıra sizi değerlendirmeye veya bağışa davet etmek için kullanır (her zaman isteğe bağlı). Bir sohbeti başka bir yapay zekâya aktardığınızda yalnızca seçtiğiniz siteye gider ve siz gönderene kadar gönderilmez.
 
 AÇIK KAYNAK
 https://github.com/GofioDesign/IA-PDF.MD.IA

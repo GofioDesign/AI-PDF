@@ -6,7 +6,7 @@
     "message": "AI → PDF · MD · AI"
   },
   "extDescription": {
-    "message": "以简洁视图打印或保存 ChatGPT、Claude、Gemini、Copilot 等 AI 聊天为 PDF，代码高亮显示。"
+    "message": "将 ChatGPT、Claude 或 Gemini 的聊天连同代码和图片保存为 PDF 或 Markdown，或交给另一个 AI 继续。"
   },
   "actionTitle": {
     "message": "打印此对话（Alt+Shift+P）"
@@ -216,6 +216,12 @@
   },
   "pickNone": {
     "message": "无"
+  },
+  "beta": {
+    "message": "测试版"
+  },
+  "betaHint": {
+    "message": "测试中：在某些网站上可能无法正常工作。如有问题，请告诉我们。"
   },
   "sendTo": {
     "message": "发送到："

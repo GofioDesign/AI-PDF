@@ -10,20 +10,23 @@ Todas en PNG de 24 bits sin canal alfa, como pide la tienda. Las hizo el usuario
 | `capturas/<idioma>/01-05.png` | 1280×800 | Ilustraciones con titular localizado en los 15 idiomas (01 traspaso, 02 PDF, 03 Markdown, 04 selección, 05 artefactos de Claude). |
 | `ilustraciones/universal/` | 1280×800 | Las mismas ilustraciones sin texto. |
 | `ilustraciones/es/` | 1280×800 | Versión anterior de las ilustraciones en español. |
+| `vista/<idioma>/01-05.png` | 1280×800 | **2.2.8.** Vista real de la extensión en cada uno de los 15 idiomas (`node tools/screens/shots.js`): 01 vista limpia, 02 tema oscuro con código, 03 «Mis IAs», 04 hilos de Claude Code, 05 otras ramas. Cada carpeta tiene su `README.md`, que es la página «Ver capturas» enlazada desde la descripción de ese idioma (`python3 tools/screens/pages.py`). |
 | `fuentes/` | — | Capturas de partida (p. ej. el chat del modo oscuro). |
 
 La tienda admite hasta 5 capturas por idioma. Las del idioma predeterminado (español) se usan en los idiomas que no tengan las suyas.
 
 ## Qué subir (5 capturas por idioma + promo y marquesina)
 
-Propuesta (mezcla de ilustración localizada e interfaz real). En español, la interfaz de `interfaz/es/`; en los otros 14 idiomas, la de `interfaz/en/`:
+Propuesta para la 2.2.8: todas en el idioma de la ficha, con la interfaz real.
 
 | Orden | Archivo |
 |---|---|
-| 1 | `capturas/<idioma>/01.png` — continúa el chat en otra IA |
-| 2 | `interfaz/es/01-Tenerife.png` · `interfaz/en/01.png` — vista limpia |
-| 3 | `interfaz/es/02-Mis-IAs.png` · `interfaz/en/02.png` — «Mis IAs» |
-| 4 | `interfaz/es/05-Pegar.png` · `interfaz/en/05.png` — «Pegar aquí el chat» |
-| 5 | `capturas/<idioma>/02.png` — guarda en PDF |
+| 1 | `capturas/<idioma>/01.png`: continúa el chat en otra IA (ilustración) |
+| 2 | `vista/<idioma>/01-vista.png`: vista limpia con PDF, .md y .zip |
+| 3 | `vista/<idioma>/03-mis-ias.png`: «Mis IAs» y «Pasar a» |
+| 4 | `vista/<idioma>/04-hilos.png`: hilos de Claude Code |
+| 5 | `vista/<idioma>/02-oscuro.png`: tema oscuro con código |
 
-Más `promo-440x280.png` (obligatoria) y `marquesina-1400x560.png` (opcional), iguales en todos los idiomas.
+`vista/<idioma>/05-ramas.png` y el resto quedan en la página «Ver capturas» de cada idioma. Más `promo-440x280.png` (obligatoria) y `marquesina-1400x560.png` (opcional), iguales en todos los idiomas.
+
+La propuesta anterior (2.2.5) usaba `interfaz/es/` en español y `interfaz/en/` en los otros 14 idiomas.

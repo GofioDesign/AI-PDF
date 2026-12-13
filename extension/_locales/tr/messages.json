@@ -6,7 +6,7 @@
     "message": "YZ → PDF · MD · YZ"
   },
   "extDescription": {
-    "message": "ChatGPT, Claude, Gemini, Copilot ve diğer yapay zekâ sohbetlerinizi vurgulu kodla temiz bir görünümde yazdırın veya PDF kaydedin."
+    "message": "ChatGPT, Claude veya Gemini sohbetlerini kod ve görsellerle PDF ya da Markdown olarak kaydedin veya başka bir yapay zekâya aktarın."
   },
   "actionTitle": {
     "message": "Bu sohbeti yazdır (Alt+Shift+P)"
@@ -216,6 +216,12 @@
   },
   "pickNone": {
     "message": "Hiçbiri"
+  },
+  "beta": {
+    "message": "beta"
+  },
+  "betaHint": {
+    "message": "Test aşamasında: bazı sitelerde çalışmayabilir. Bir sorun olursa bize bildirin."
   },
   "sendTo": {
     "message": "Gönder:"

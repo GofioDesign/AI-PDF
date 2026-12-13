@@ -77,6 +77,12 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
   - Donación: modal como mucho una vez al año desde la instalación.
   - Nunca los dos avisos a la vez.
 
+- **Beta** (2.2.8): etiqueta `.beta` (texto `beta`, aviso `betaHint`) en «Pasar a», «Descargar .zip» y los desplegables de hilos y ramas; en la tienda, «(en pruebas)» en esas funciones. Quitarla cuando se prueben en webs reales.
+
+## Capturas de la tienda
+
+- `node tools/screens/shots.js [idiomas]` genera `store/chrome/vista/<idioma>/01-05.png` con la vista real (stub de `chrome.*`, chats de ejemplo en `T`: español para `es`, inglés para el resto). `python3 tools/screens/pages.py` genera el `README.md` de cada carpeta, la página «Ver capturas» enlazada desde cada descripción (`SHOTS_URL`). Repetir ambos si cambia la vista.
+
 ## Novedades al actualizar
 
 - `onInstalled` con `reason: 'update'` (salvo desde la 1.x, que ve la bienvenida) abre `whatsnew/whatsnew.html?from=<anterior>` **en segundo plano** solo si alguna versión posterior a la instalada tiene notas en `tools/news.py`. Un parche sin notas no abre nada.

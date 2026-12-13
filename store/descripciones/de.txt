@@ -1,6 +1,6 @@
 Speichern oder drucken Sie Ihre Gespräche mit jeder KI als PDF – in einer sauberen, gut lesbaren Ansicht ohne Menüs, Schaltflächen und Seitenleisten.
 
-Früher funktionierte sie nur mit ChatGPT; seit Version 2.0 funktioniert sie mit den wichtigsten KIs und mit jeder Webseite.
+Auch als Markdown, als .zip mit den Bildern – oder geben Sie es an eine andere KI weiter, um das Gespräch dort fortzusetzen.
 
 FUNKTIONIERT MIT
 • Den wichtigsten KI-Assistenten, etwa ChatGPT, Claude oder Gemini.
@@ -15,6 +15,14 @@ DAS BEKOMMEN SIE
 • Vollständige Gespräche, auch lange, die die Website stückweise lädt.
 • Geöffnete Artefakte von Claude: Dokumente, Seiten und Designs.
 • Ein immer klares, gut lesbares PDF, auch wenn Sie das dunkle Design nutzen.
+
+MEHR ALS EIN PDF
+• Markdown: Laden Sie die .md herunter oder kopieren Sie sie, mit denselben Optionen wie beim PDF.
+• Eine .zip mit der .md, den Bildern, den Designs und den Artefakten von Claude als eigene Dateien (in der Testphase).
+• Geben Sie den Chat an eine andere KI weiter: Wählen Sie Ihre KIs unter „Meine KIs“, klicken Sie auf die gewünschte und fügen Sie den Chat mit der Schaltfläche „Chat hier einfügen“ ein. Ohne Sie wird nie etwas gesendet (in der Testphase).
+• Weitere Zweige des Chats: die Versionen, die beim Bearbeiten einer Nachricht oder beim Neugenerieren einer Antwort entstehen (in der Testphase).
+• Claude-Code-Projekte: der Projekt-Chat und seine Threads, und Sie wählen, welche hinein sollen: alle, keine oder einzeln (in der Testphase).
+Screenshots ansehen: https://github.com/GofioDesign/IA-PDF.MD.IA/tree/main/store/chrome/vista/de
 
 EINSTELLUNGEN VOR DEM DRUCKEN
 • Titel des Dokuments bearbeiten.
@@ -40,7 +48,7 @@ ANWENDUNGSFÄLLE
 • Ein sauberes PDF mit Kunden oder im Team teilen.
 
 DATENSCHUTZ
-Die Erweiterung liest den Tab nur, wenn Sie auf das Symbol klicken. Alles wird in Ihrem Browser verarbeitet: Ihre Gespräche werden an keinen Server gesendet, ohne Analysen oder Drittanbieterdienste. Sie speichert nur in Ihrem Browser Ihre Einstellungen und einen Nutzungszähler, um Sie gelegentlich um eine Bewertung oder eine Spende zu bitten (immer freiwillig).
+Die Erweiterung liest den Tab nur, wenn Sie auf das Symbol klicken. Alles wird in Ihrem Browser verarbeitet: Ihre Gespräche werden an keinen Server gesendet, ohne Analysen oder Drittanbieterdienste. Sie speichert nur in Ihrem Browser Ihre Einstellungen und einen Nutzungszähler, um Sie gelegentlich um eine Bewertung oder eine Spende zu bitten (immer freiwillig). Wenn Sie einen Chat an eine andere KI weitergeben, landet er nur auf der Website, die Sie wählen, und wird erst gesendet, wenn Sie ihn senden.
 
 OPEN SOURCE
 https://github.com/GofioDesign/IA-PDF.MD.IA

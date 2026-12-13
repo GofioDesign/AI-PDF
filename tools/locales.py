@@ -12,7 +12,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
-        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint', 'optBranches', 'branchesTitle', 'branchHead', 'optThreads', 'threadsTitle', 'pickAll', 'pickNone',
+        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint', 'optBranches', 'branchesTitle', 'branchHead', 'optThreads', 'threadsTitle', 'pickAll', 'pickNone', 'beta', 'betaHint',
         'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote', 'step3Send', 'stepAisPanel', 'openAisPanel', 'aisHere', 'panelDone', 'step2Typing']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
@@ -24,7 +24,7 @@ L = {}
 
 L['es'] = dict(
   extName='IA → PDF · MD · IA', extShortName='IA → PDF · MD · IA',
-  extDescription='Imprime o guarda en PDF tus chats de ChatGPT, Claude, Gemini, Copilot y otras IAs en una vista limpia, con código resaltado.',
+  extDescription='Guarda tus chats de ChatGPT, Claude o Gemini en PDF o Markdown, con código e imágenes, o pásalos a otra IA para seguir allí.',
   actionTitle='Imprimir esta conversación (Alt+Shift+P)', badgeError='No se puede imprimir esta página',
   printTitle='Vista de impresión', printButton='Imprimir / Guardar PDF',
   optPrompts='Mostrar mis mensajes', optLabels='Mostrar quién habla', optCompact='Compacto', optDark='Tema oscuro en pantalla',
@@ -56,7 +56,7 @@ L['es'] = dict(
 
 L['en'] = dict(
   extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
-  extDescription='Print or save as PDF your ChatGPT, Claude, Gemini, Copilot and other AI chats in a clean view with highlighted code.',
+  extDescription='Save your ChatGPT, Claude or Gemini chats as PDF or Markdown, with code and images, or pass them to another AI to carry on.',
   actionTitle='Print this conversation (Alt+Shift+P)', badgeError="This page can't be printed",
   printTitle='Print view', printButton='Print / Save PDF',
   optPrompts='Show my messages', optLabels='Show who is speaking', optCompact='Compact', optDark='Dark theme on screen',
@@ -88,7 +88,7 @@ L['en'] = dict(
 
 L['fr'] = dict(
   extName='IA → PDF · MD · IA', extShortName='IA → PDF · MD · IA',
-  extDescription='Imprimez ou enregistrez en PDF vos chats ChatGPT, Claude, Gemini, Copilot et autres IA dans une vue épurée, code coloré.',
+  extDescription='Enregistrez vos chats ChatGPT, Claude ou Gemini en PDF ou Markdown, code et images inclus, ou passez-les à une autre IA.',
   actionTitle='Imprimer cette conversation (Alt+Maj+P)', badgeError='Impossible d’imprimer cette page',
   printTitle='Aperçu avant impression', printButton='Imprimer / Enregistrer en PDF',
   optPrompts='Afficher mes messages', optLabels='Afficher qui parle', optCompact='Compact', optDark='Thème sombre à l’écran',
@@ -120,7 +120,7 @@ L['fr'] = dict(
 
 L['de'] = dict(
   extName='KI → PDF · MD · KI', extShortName='KI → PDF · MD · KI',
-  extDescription='Drucken oder speichern Sie Chats aus ChatGPT, Claude, Gemini, Copilot und anderen KIs als PDF – sauber und mit Code-Hervorhebung.',
+  extDescription='Chats aus ChatGPT, Claude oder Gemini als PDF oder Markdown speichern, mit Code und Bildern, oder an eine andere KI weitergeben.',
   actionTitle='Dieses Gespräch drucken (Alt+Umschalt+P)', badgeError='Diese Seite kann nicht gedruckt werden',
   printTitle='Druckansicht', printButton='Drucken / Als PDF speichern',
   optPrompts='Meine Nachrichten zeigen', optLabels='Sprecher zeigen', optCompact='Kompakt', optDark='Dunkles Design am Bildschirm',
@@ -152,7 +152,7 @@ L['de'] = dict(
 
 L['it'] = dict(
   extName='IA → PDF · MD · IA', extShortName='IA → PDF · MD · IA',
-  extDescription='Stampa o salva in PDF le chat di ChatGPT, Claude, Gemini, Copilot e altre IA in una vista pulita, con codice evidenziato.',
+  extDescription='Salva le chat di ChatGPT, Claude o Gemini in PDF o Markdown, con codice e immagini, o passale a un’altra IA per continuare.',
   actionTitle='Stampa questa conversazione (Alt+Maiusc+P)', badgeError='Impossibile stampare questa pagina',
   printTitle='Anteprima di stampa', printButton='Stampa / Salva PDF',
   optPrompts='Mostra i miei messaggi', optLabels='Mostra chi parla', optCompact='Compatto', optDark='Tema scuro a schermo',
@@ -184,7 +184,7 @@ L['it'] = dict(
 
 L['pt_BR'] = dict(
   extName='IA → PDF · MD · IA', extShortName='IA → PDF · MD · IA',
-  extDescription='Imprima ou salve em PDF seus chats do ChatGPT, Claude, Gemini, Copilot e outras IAs em uma visão limpa, com código destacado.',
+  extDescription='Salve seus chats do ChatGPT, Claude ou Gemini em PDF ou Markdown, com código e imagens, ou passe para outra IA e continue.',
   actionTitle='Imprimir esta conversa (Alt+Shift+P)', badgeError='Não é possível imprimir esta página',
   printTitle='Visualização de impressão', printButton='Imprimir / Salvar PDF',
   optPrompts='Mostrar minhas mensagens', optLabels='Mostrar quem fala', optCompact='Compacto', optDark='Tema escuro na tela',
@@ -215,7 +215,7 @@ L['pt_BR'] = dict(
   donateButton='Apoiar com uma doação', donateLater='Agora não')
 
 L['pt_PT'] = dict(L['pt_BR'],
-  extDescription='Imprima ou guarde em PDF os seus chats do ChatGPT, Claude, Gemini, Copilot e outras IA numa vista limpa, com código realçado.',
+  extDescription='Guarde os seus chats do ChatGPT, Claude ou Gemini em PDF ou Markdown, com código e imagens, ou passe-os para outra IA.',
   actionTitle='Imprimir esta conversa (Alt+Shift+P)', printTitle='Pré-visualização de impressão', printButton='Imprimir / Guardar PDF',
   optPrompts='Mostrar as minhas mensagens', optDark='Tema escuro no ecrã', optCredit='Crédito no rodapé',
   roleUser='Você', notFound='Conversa não encontrada. Clique novamente no ícone da extensão no separador do chat.',
@@ -236,7 +236,7 @@ L['pt_PT'] = dict(L['pt_BR'],
 
 L['nl'] = dict(
   extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
-  extDescription='Druk chats uit ChatGPT, Claude, Gemini, Copilot en andere AI’s af of sla ze op als pdf, strak en met gemarkeerde code.',
+  extDescription='Sla chats uit ChatGPT, Claude of Gemini op als pdf of Markdown, met code en afbeeldingen, of geef ze door aan een andere AI.',
   actionTitle='Dit gesprek afdrukken (Alt+Shift+P)', badgeError='Deze pagina kan niet worden afgedrukt',
   printTitle='Afdrukvoorbeeld', printButton='Afdrukken / Pdf opslaan',
   optPrompts='Mijn berichten tonen', optLabels='Tonen wie spreekt', optCompact='Compact', optDark='Donker thema op scherm',
@@ -268,7 +268,7 @@ L['nl'] = dict(
 
 L['pl'] = dict(
   extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
-  extDescription='Drukuj lub zapisuj do PDF czaty z ChatGPT, Claude, Gemini, Copilot i innych AI w przejrzystym widoku z podświetlonym kodem.',
+  extDescription='Zapisuj czaty z ChatGPT, Claude lub Gemini do PDF albo Markdown, z kodem i obrazami, lub przekaż je innej AI, by kontynuować.',
   actionTitle='Drukuj tę rozmowę (Alt+Shift+P)', badgeError='Nie można wydrukować tej strony',
   printTitle='Podgląd wydruku', printButton='Drukuj / Zapisz PDF',
   optPrompts='Pokaż moje wiadomości', optLabels='Pokaż, kto mówi', optCompact='Kompaktowo', optDark='Ciemny motyw na ekranie',
@@ -300,7 +300,7 @@ L['pl'] = dict(
 
 L['tr'] = dict(
   extName='YZ → PDF · MD · YZ', extShortName='YZ → PDF · MD · YZ',
-  extDescription='ChatGPT, Claude, Gemini, Copilot ve diğer yapay zekâ sohbetlerinizi vurgulu kodla temiz bir görünümde yazdırın veya PDF kaydedin.',
+  extDescription='ChatGPT, Claude veya Gemini sohbetlerini kod ve görsellerle PDF ya da Markdown olarak kaydedin veya başka bir yapay zekâya aktarın.',
   actionTitle='Bu sohbeti yazdır (Alt+Shift+P)', badgeError='Bu sayfa yazdırılamıyor',
   printTitle='Baskı önizleme', printButton='Yazdır / PDF kaydet',
   optPrompts='Mesajlarımı göster', optLabels='Kimin konuştuğunu göster', optCompact='Sıkı', optDark='Ekranda koyu tema',
@@ -332,7 +332,7 @@ L['tr'] = dict(
 
 L['ru'] = dict(
   extName='ИИ → PDF · MD · ИИ', extShortName='ИИ → PDF · MD · ИИ',
-  extDescription='Печатайте или сохраняйте в PDF чаты ChatGPT, Claude, Gemini, Copilot и других ИИ в чистом виде с подсветкой кода.',
+  extDescription='Сохраняйте чаты ChatGPT, Claude или Gemini в PDF или Markdown с кодом и изображениями или передайте их другому ИИ.',
   actionTitle='Распечатать этот диалог (Alt+Shift+P)', badgeError='Эту страницу нельзя распечатать',
   printTitle='Предпросмотр печати', printButton='Печать / Сохранить PDF',
   optPrompts='Показывать мои сообщения', optLabels='Показывать, кто говорит', optCompact='Компактно', optDark='Тёмная тема на экране',
@@ -364,7 +364,7 @@ L['ru'] = dict(
 
 L['ja'] = dict(
   extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
-  extDescription='ChatGPT、Claude、Gemini、Copilot などの AI チャットを、コードを色分けしたすっきりした表示で印刷・PDF 保存。',
+  extDescription='ChatGPT、Claude、Gemini のチャットを、コードや画像ごと PDF・Markdown に保存。別の AI に渡して続きも。',
   actionTitle='この会話を印刷（Alt+Shift+P）', badgeError='このページは印刷できません',
   printTitle='印刷プレビュー', printButton='印刷 / PDF 保存',
   optPrompts='自分のメッセージを表示', optLabels='発言者を表示', optCompact='コンパクト', optDark='画面ではダークテーマ',
@@ -396,7 +396,7 @@ L['ja'] = dict(
 
 L['ko'] = dict(
   extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
-  extDescription='ChatGPT, Claude, Gemini, Copilot 등 AI 채팅을 코드 강조가 적용된 깔끔한 화면으로 인쇄하거나 PDF로 저장하세요.',
+  extDescription='ChatGPT, Claude, Gemini 채팅을 코드와 이미지까지 PDF나 Markdown으로 저장하거나 다른 AI로 넘겨 이어 가세요.',
   actionTitle='이 대화 인쇄(Alt+Shift+P)', badgeError='이 페이지는 인쇄할 수 없습니다',
   printTitle='인쇄 미리보기', printButton='인쇄 / PDF 저장',
   optPrompts='내 메시지 표시', optLabels='화자 표시', optCompact='간결하게', optDark='화면에서 어두운 테마',
@@ -428,7 +428,7 @@ L['ko'] = dict(
 
 L['zh_CN'] = dict(
   extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
-  extDescription='以简洁视图打印或保存 ChatGPT、Claude、Gemini、Copilot 等 AI 聊天为 PDF，代码高亮显示。',
+  extDescription='将 ChatGPT、Claude 或 Gemini 的聊天连同代码和图片保存为 PDF 或 Markdown，或交给另一个 AI 继续。',
   actionTitle='打印此对话（Alt+Shift+P）', badgeError='无法打印此页面',
   printTitle='打印预览', printButton='打印 / 保存 PDF',
   optPrompts='显示我的消息', optLabels='显示发言者', optCompact='紧凑', optDark='屏幕深色主题',
@@ -460,7 +460,7 @@ L['zh_CN'] = dict(
 
 L['zh_TW'] = dict(
   extName='AI → PDF · MD · AI', extShortName='AI → PDF · MD · AI',
-  extDescription='以簡潔檢視列印或儲存 ChatGPT、Claude、Gemini、Copilot 等 AI 聊天為 PDF，程式碼醒目顯示。',
+  extDescription='將 ChatGPT、Claude 或 Gemini 的聊天連同程式碼和圖片儲存為 PDF 或 Markdown，或交給另一個 AI 繼續。',
   actionTitle='列印這段對話（Alt+Shift+P）', badgeError='無法列印此頁面',
   printTitle='預覽列印', printButton='列印 / 儲存 PDF',
   optPrompts='顯示我的訊息', optLabels='顯示發言者', optCompact='緊湊', optDark='螢幕深色主題',
@@ -597,6 +597,27 @@ PICK = {
 }
 for _lang, _t in PICK.items():
     L[_lang].update(zip(['pickAll', 'pickNone'], _t))
+
+# Etiqueta «beta» en lo que aún está en pruebas (2.2.8)
+BETA = {
+  'es': ('beta', 'En pruebas: puede fallar en algunas webs. Si algo no sale bien, avísanos.'),
+  'en': ('beta', 'In testing: it may not work on some sites. If something goes wrong, let us know.'),
+  'fr': ('bêta', 'En test : peut ne pas fonctionner sur certains sites. Si quelque chose ne va pas, dites-le-nous.'),
+  'de': ('Beta', 'In der Testphase: funktioniert evtl. nicht auf allen Websites. Sag uns Bescheid, wenn etwas nicht klappt.'),
+  'it': ('beta', 'In prova: potrebbe non funzionare su alcuni siti. Se qualcosa non va, faccelo sapere.'),
+  'pt_BR': ('beta', 'Em testes: pode falhar em alguns sites. Se algo der errado, avise a gente.'),
+  'pt_PT': ('beta', 'Em testes: pode falhar em alguns sites. Se algo correr mal, avise-nos.'),
+  'nl': ('bèta', 'In de testfase: werkt mogelijk niet op elke site. Laat het ons weten als er iets misgaat.'),
+  'pl': ('beta', 'W fazie testów: na niektórych stronach może nie działać. Jeśli coś pójdzie nie tak, daj nam znać.'),
+  'tr': ('beta', 'Test aşamasında: bazı sitelerde çalışmayabilir. Bir sorun olursa bize bildirin.'),
+  'ru': ('бета', 'В тестировании: на некоторых сайтах может не работать. Если что-то не так, сообщите нам.'),
+  'ja': ('ベータ', 'テスト中: 一部のサイトでは動作しない場合があります。うまくいかないときはお知らせください。'),
+  'ko': ('베타', '테스트 중: 일부 사이트에서는 작동하지 않을 수 있습니다. 문제가 있으면 알려 주세요.'),
+  'zh_CN': ('测试版', '测试中：在某些网站上可能无法正常工作。如有问题，请告诉我们。'),
+  'zh_TW': ('測試版', '測試中：在某些網站上可能無法正常運作。如有問題，請告訴我們。'),
+}
+for _lang, _t in BETA.items():
+    L[_lang].update(zip(['beta', 'betaHint'], _t))
 
 # Nota final del .md (con el crédito activado): {ai} = la IA o web de origen,
 # {name} = el nombre corto de la extensión (enlazado), para que cambie solo con él

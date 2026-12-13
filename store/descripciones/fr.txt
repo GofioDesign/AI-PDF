@@ -1,6 +1,6 @@
 Enregistrez en PDF ou imprimez vos conversations avec n’importe quelle IA dans une vue épurée et facile à lire : sans menus, boutons ni barres latérales.
 
-Auparavant elle ne fonctionnait qu’avec ChatGPT ; depuis la version 2.0, elle fonctionne avec les principales IA et avec n’importe quelle page web.
+Aussi en Markdown, en .zip avec ses images, ou transmettez-la à une autre IA pour y poursuivre la conversation.
 
 FONCTIONNE AVEC
 • Les principaux assistants d’IA, comme ChatGPT, Claude ou Gemini.
@@ -15,6 +15,14 @@ CE QUE VOUS OBTENEZ
 • Les conversations complètes, même les longues que le site charge par morceaux.
 • Les artefacts de Claude ouverts à l’écran : documents, pages et designs.
 • Un PDF toujours clair et lisible, même si vous utilisez le thème sombre.
+
+BIEN PLUS QU’UN PDF
+• Markdown : téléchargez le .md ou copiez-le, avec les mêmes options que le PDF.
+• Un .zip avec le .md, les images, les designs et les artefacts de Claude dans des fichiers séparés (en test).
+• Transmettez le chat à une autre IA : choisissez vos IA dans « Mes IA », cliquez sur celle que vous voulez et collez le chat avec le bouton « Coller le chat ici ». Rien n’est jamais envoyé sans vous (en test).
+• Autres branches du chat : les versions créées quand vous modifiez un message ou régénérez une réponse (en test).
+• Projets Claude Code : le chat du projet et ses fils, en choisissant lesquels inclure : tous, aucun ou un par un (en test).
+Voir les captures: https://github.com/GofioDesign/IA-PDF.MD.IA/tree/main/store/chrome/vista/fr
 
 RÉGLAGES AVANT D’IMPRIMER
 • Modifiez le titre du document.
@@ -40,7 +48,7 @@ CAS D’USAGE
 • Partager un PDF épuré avec des clients ou des collègues.
 
 CONFIDENTIALITÉ
-L’extension ne lit l’onglet que lorsque vous cliquez sur l’icône. Tout est traité dans votre navigateur : vos conversations ne sont envoyées à aucun serveur, sans statistiques ni services tiers. Elle enregistre seulement dans votre navigateur vos préférences et un compteur d’utilisation, pour vous inviter de temps en temps à la noter ou à faire un don (toujours facultatif).
+L’extension ne lit l’onglet que lorsque vous cliquez sur l’icône. Tout est traité dans votre navigateur : vos conversations ne sont envoyées à aucun serveur, sans statistiques ni services tiers. Elle enregistre seulement dans votre navigateur vos préférences et un compteur d’utilisation, pour vous inviter de temps en temps à la noter ou à faire un don (toujours facultatif). Quand vous transmettez un chat à une autre IA, il ne va que sur le site que vous choisissez et n’est envoyé que lorsque vous l’envoyez.
 
 CODE OUVERT
 https://github.com/GofioDesign/IA-PDF.MD.IA
