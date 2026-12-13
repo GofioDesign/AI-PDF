@@ -365,7 +365,7 @@
     "message": "2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
   },
   "news_2_2_7": {
-    "message": "<strong>Ramos do chat</strong> no ChatGPT e no Claude: as outras versões criadas ao editar uma mensagem ou regenerar uma resposta (os “2/3”) vão no final do PDF, do .md e do .zip. Oculte-as com “Outros ramos”."
+    "message": "Num <strong>projeto do Claude Code</strong>, o PDF, o .md e o .zip incluem o chat do projeto e todas as suas <strong>threads</strong>.\n<strong>Ramos do chat</strong> no ChatGPT e no Claude: as outras versões criadas ao editar uma mensagem ou regenerar uma resposta (os “2/3”) vão no final do PDF, do .md e do .zip. Oculte-as com “Outros ramos”."
   },
   "news_2_2_6": {
     "message": "As <strong>imagens do ChatGPT</strong> (e de outros sites que só as mostram com sua sessão) agora aparecem no PDF. Novo botão <strong>“Baixar .zip”</strong>: o .md com imagens, designs e artefatos do Claude em arquivos separados."

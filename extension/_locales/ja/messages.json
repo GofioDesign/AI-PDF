@@ -365,7 +365,7 @@
     "message": "2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
   },
   "news_2_2_7": {
-    "message": "ChatGPT と Claude の<strong>チャットの分岐</strong>：メッセージを編集したり回答を再生成したりしてできる別のバージョン（「2/3」）が、PDF・.md・.zip の最後に入ります。「ほかの分岐」で非表示にできます。"
+    "message": "<strong>Claude Code のプロジェクト</strong>では、PDF・.md・.zip にプロジェクトのチャットとすべての<strong>スレッド</strong>が入ります。\nChatGPT と Claude の<strong>チャットの分岐</strong>：メッセージを編集したり回答を再生成したりしてできる別のバージョン（「2/3」）が、PDF・.md・.zip の最後に入ります。「ほかの分岐」で非表示にできます。"
   },
   "news_2_2_6": {
     "message": "<strong>ChatGPT の画像</strong>（ログイン中にしか表示されない他のサイトの画像も）が PDF に入るようになりました。新しい<strong>「.zip をダウンロード」</strong>ボタン：.md と、画像・デザイン・Claude のアーティファクトを別ファイルで保存します。"
