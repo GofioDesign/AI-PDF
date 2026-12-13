@@ -186,5 +186,8 @@
   },
   "mdDesign": {
     "message": "[maquette]"
+  },
+  "mdCredit": {
+    "message": "Conversion depuis {ai} réalisée avec {name} de Gofio Design"
   }
 }

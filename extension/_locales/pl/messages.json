@@ -186,5 +186,8 @@
   },
   "mdDesign": {
     "message": "[projekt]"
+  },
+  "mdCredit": {
+    "message": "Konwersja z {ai} za pomocą {name} od Gofio Design"
   }
 }

@@ -186,5 +186,8 @@
   },
   "mdDesign": {
     "message": "[設計]"
+  },
+  "mdCredit": {
+    "message": "由 Gofio Design 的 {name} 從 {ai} 轉換"
   }
 }

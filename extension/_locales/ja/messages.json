@@ -186,5 +186,8 @@
   },
   "mdDesign": {
     "message": "[デザイン]"
+  },
+  "mdCredit": {
+    "message": "{ai} から Gofio Design の {name} で変換"
   }
 }

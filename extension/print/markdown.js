@@ -3,7 +3,7 @@
 // título (editado o no), línea de datos y un <section class="msg …"> por turno.
 //   opts.prompts  incluir los mensajes del usuario
 //   opts.labels   cabecera por turno («Tú:», «ChatGPT:»…)
-//   opts.credit   línea final con el crédito del pie
+//   opts.credit   nota final (opts.creditNote, Markdown ya montado)
 //   opts.image / opts.design   notas en lugar de imágenes no públicas y diseños
 'use strict';
 
@@ -155,8 +155,7 @@
       if (labels && who) out.push(`**${esc(who)}:**`);
       out.push(text);
     }
-    const foot = credit && doc.querySelector('.credit');
-    if (foot) out.push('---', `*${inline(foot).replace(/\s+/g, ' ').trim()}*`);
+    if (credit && opts.creditNote) out.push('---', `*${opts.creditNote}*`);
     return `${out.join('\n\n').replace(/\n{3,}/g, '\n\n')}\n`;
   }
 

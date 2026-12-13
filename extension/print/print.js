@@ -77,6 +77,7 @@ function applyOpts(o) {
 
 // Estado actual de las opciones (también para la exportación a Markdown)
 let currentOpts = { ...OPTS };
+let currentSite = '';
 
 async function initOpts() {
   let o = { ...OPTS };
@@ -177,6 +178,7 @@ function renderArtifact(a) {
 // Render
 // ---------------------------------------------------------------------------
 function render(data) {
+  currentSite = data.site || '';
   const lang = (chrome.i18n.getUILanguage() || 'es').split('-')[0];
   document.documentElement.lang = data.lang || lang;
 
@@ -299,9 +301,11 @@ async function maybeAsk() {
 // ---------------------------------------------------------------------------
 function markdown() {
   const { prompts, labels, credit } = currentOpts;
+  const name = `[${t('extShortName')}](${t('moreUrl')})`;
+  const creditNote = t('mdCredit').replace('{ai}', currentSite || 'IA').replace('{name}', name);
   return toMarkdown(document.getElementById('doc'), {
     prompts: prompts || document.getElementById('optPrompts').closest('label').hidden,
-    labels, credit, image: t('mdImage'), design: t('mdDesign')
+    labels, credit, creditNote, image: t('mdImage'), design: t('mdDesign')
   });
 }
 

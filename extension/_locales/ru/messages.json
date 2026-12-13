@@ -186,5 +186,8 @@
   },
   "mdDesign": {
     "message": "[макет]"
+  },
+  "mdCredit": {
+    "message": "Преобразовано из {ai} с помощью {name} от Gofio Design"
   }
 }

@@ -186,5 +186,8 @@
   },
   "mdDesign": {
     "message": "[tasarım]"
+  },
+  "mdCredit": {
+    "message": "{ai} kaynağından Gofio Design’ın {name} uzantısıyla dönüştürüldü"
   }
 }
