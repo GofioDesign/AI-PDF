@@ -233,7 +233,7 @@
     "message": "Opções"
   },
   "step4Title": {
-    "message": "Escolha suas IAs"
+    "message": "Configure as IAs que você usa"
   },
   "step4Text": {
     "message": "Marque as IAs que você usa. Na visualização limpa haverá um botão para cada uma: ele copia o chat, abre essa IA e coloca lá um botão <strong>Colar o chat aqui</strong>, que o anexa como arquivo .md com uma instrução. Nada é enviado sozinho: você revisa e envia. O Chrome pedirá permissão para cada site."
@@ -306,6 +306,12 @@
   },
   "permNote": {
     "message": "Ao marcar uma IA, o Chrome vai perguntar se a extensão pode “ler e alterar seus dados” nesse site. Clique em “Permitir”: o Chrome deixa “Negar” em destaque, mas sem a permissão o botão “Colar o chat aqui” não aparece (fica só o Ctrl+V). A extensão só usa o site quando você clica em “Enviar para”."
+  },
+  "stepAisIcon": {
+    "message": "Mais prático? Clique agora no ícone da extensão na barra: o painel lateral abre com “Minhas IAs”."
+  },
+  "step3Send": {
+    "message": "Ou passe-o para outra IA com os botões <strong>Enviar para</strong>."
   },
   "newsKicker": {
     "message": "Atualizada para a versão {v}"

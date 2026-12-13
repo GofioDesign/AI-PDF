@@ -233,7 +233,7 @@
     "message": "Opties"
   },
   "step4Title": {
-    "message": "Kies je AI’s"
+    "message": "Stel de AI’s in die je gebruikt"
   },
   "step4Text": {
     "message": "Vink de AI’s aan die je gebruikt. In de overzichtelijke weergave krijg je voor elk een knop: die kopieert de chat, opent die AI en zet daar een knop <strong>Chat hier plakken</strong>, die hem als .md-bestand met een instructie bijvoegt. Er wordt nooit iets vanzelf verstuurd: jij controleert en verstuurt. Chrome vraagt per website om toestemming."
@@ -306,6 +306,12 @@
   },
   "permNote": {
     "message": "Als je een AI aanvinkt, vraagt Chrome of de extensie ‘je gegevens op die site mag lezen en wijzigen’. Klik op ‘Toestaan’: Chrome markeert ‘Weigeren’, maar zonder toestemming verschijnt de knop ‘Chat hier plakken’ niet (alleen Ctrl+V blijft). De extensie gebruikt de site alleen als je op ‘Sturen naar’ klikt."
+  },
+  "stepAisIcon": {
+    "message": "Makkelijker? Klik nu op het extensiepictogram in de balk: het zijpaneel opent met ‘Mijn AI’s’."
+  },
+  "step3Send": {
+    "message": "Of geef hem door aan een andere AI met de knoppen <strong>Sturen naar</strong>."
   },
   "newsKicker": {
     "message": "Bijgewerkt naar versie {v}"

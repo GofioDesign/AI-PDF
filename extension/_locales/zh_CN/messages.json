@@ -233,7 +233,7 @@
     "message": "选项"
   },
   "step4Title": {
-    "message": "选择你的 AI"
+    "message": "设置你使用的 AI"
   },
   "step4Text": {
     "message": "勾选你使用的 AI。简洁视图中会为每个 AI 显示一个按钮：它会复制聊天、打开该 AI，并在那里显示<strong>在此粘贴聊天</strong>按钮，把聊天作为附带说明的 .md 文件附上。绝不会自动发送：由你检查后发送。Chrome 会为每个网站请求权限。"
@@ -306,6 +306,12 @@
   },
   "permNote": {
     "message": "勾选某个 AI 时，Chrome 会询问是否允许扩展程序“读取和更改你在该网站上的数据”。请点击“允许”：Chrome 会突出显示“拒绝”，但没有该权限，“在此粘贴聊天”按钮就不会出现（只能用 Ctrl+V）。扩展程序只在你点击“发送到”按钮时使用该网站。"
+  },
+  "stepAisIcon": {
+    "message": "更方便的方式：现在点击工具栏上的扩展程序图标，侧边栏会打开“我的 AI”。"
+  },
+  "step3Send": {
+    "message": "或者用<strong>发送到</strong>按钮交给另一个 AI。"
   },
   "newsKicker": {
     "message": "已更新到 {v} 版"

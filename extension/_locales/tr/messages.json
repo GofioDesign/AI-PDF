@@ -233,7 +233,7 @@
     "message": "Seçenekler"
   },
   "step4Title": {
-    "message": "Yapay zekâlarını seç"
+    "message": "Kullandığın yapay zekâları ayarla"
   },
   "step4Text": {
     "message": "Kullandığın yapay zekâları işaretle. Temiz görünümde her biri için bir düğme olur: sohbeti kopyalar, o yapay zekâyı açar ve oraya bir <strong>Sohbeti buraya yapıştır</strong> düğmesi ekler; bu düğme sohbeti bir talimatla birlikte .md dosyası olarak ekler. Hiçbir şey kendiliğinden gönderilmez: sen kontrol edip gönderirsin. Chrome her site için izin ister."
@@ -305,7 +305,13 @@
     "message": "Gizliliğin"
   },
   "permNote": {
-    "message": "Bir yapay zekâyı işaretlediğinde Chrome, uzantının o sitede “verilerini okuyup değiştirebilmesine” izin verip vermediğini sorar. “İzin ver”e tıkla: Chrome “Reddet”i öne çıkarır, ama izin olmadan “Sohbeti buraya yapıştır” düğmesi görünmez (yalnızca Ctrl+V kalır). Uzantı siteyi yalnızca “Şuraya gönder” düğmesine bastığında kullanır."
+    "message": "Bir yapay zekâyı işaretlediğinde Chrome, uzantının o sitede “verilerini okuyup değiştirebilmesine” izin verip vermediğini sorar. “İzin ver”e tıkla: Chrome “Reddet”i öne çıkarır, ama izin olmadan “Sohbeti buraya yapıştır” düğmesi görünmez (yalnızca Ctrl+V kalır). Uzantı siteyi yalnızca “Gönder” düğmesine bastığında kullanır."
+  },
+  "stepAisIcon": {
+    "message": "Daha kolay mı? Şimdi araç çubuğundaki uzantı simgesine tıkla: “Yapay zekâlarım” ile yan panel açılır."
+  },
+  "step3Send": {
+    "message": "Ya da <strong>Gönder</strong> düğmeleriyle başka bir yapay zekâya aktar."
   },
   "newsKicker": {
     "message": "{v} sürümüne güncellendi"

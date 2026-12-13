@@ -233,7 +233,7 @@
     "message": "Opcje"
   },
   "step4Title": {
-    "message": "Wybierz swoje AI"
+    "message": "Skonfiguruj AI, z których korzystasz"
   },
   "step4Text": {
     "message": "Zaznacz AI, z których korzystasz. W czystym widoku pojawi się przycisk dla każdej z nich: kopiuje czat, otwiera tę AI i dodaje tam przycisk <strong>Wklej tutaj czat</strong>, który dołącza go jako plik .md z instrukcją. Nic nie wysyła się samo: sprawdzasz i wysyłasz sam. Chrome poprosi o zgodę dla każdej strony."
@@ -306,6 +306,12 @@
   },
   "permNote": {
     "message": "Gdy zaznaczysz AI, Chrome zapyta, czy rozszerzenie może „odczytywać i zmieniać Twoje dane” na tej stronie. Kliknij „Zezwól”: Chrome wyróżnia „Odmów”, ale bez uprawnienia nie pojawi się przycisk „Wklej tu czat” (zostaje Ctrl+V). Rozszerzenie używa strony tylko po kliknięciu „Wyślij do”."
+  },
+  "stepAisIcon": {
+    "message": "Wygodniej? Kliknij teraz ikonę rozszerzenia na pasku: otworzy się panel boczny z „Moje AI”."
+  },
+  "step3Send": {
+    "message": "Albo przekaż go innej AI przyciskami <strong>Wyślij do</strong>."
   },
   "newsKicker": {
     "message": "Zaktualizowano do wersji {v}"

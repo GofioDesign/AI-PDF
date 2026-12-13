@@ -233,7 +233,7 @@
     "message": "Options"
   },
   "step4Title": {
-    "message": "Choose your AIs"
+    "message": "Set up the AIs you use"
   },
   "step4Text": {
     "message": "Tick the AIs you use. The clean view will have a button for each one: it copies the chat, opens that AI and adds a <strong>Paste chat here</strong> button there, which attaches it as a .md file with an instruction. Nothing is ever sent on its own: you review it and send it. Chrome will ask for permission for each site."
@@ -306,6 +306,12 @@
   },
   "permNote": {
     "message": "When you tick an AI, Chrome will ask whether the extension can “read and change your data” on that site. Click “Allow”: Chrome highlights “Deny”, but without the permission the “Paste chat here” button won’t appear (only Ctrl+V is left). The extension only uses the site when you click a “Send to” button."
+  },
+  "stepAisIcon": {
+    "message": "Prefer it? Click the extension icon in the toolbar now: the side panel opens with “My AIs”."
+  },
+  "step3Send": {
+    "message": "Or pass it to another AI with the <strong>Send to</strong> buttons."
   },
   "newsKicker": {
     "message": "Updated to version {v}"

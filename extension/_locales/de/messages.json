@@ -233,7 +233,7 @@
     "message": "Optionen"
   },
   "step4Title": {
-    "message": "Wähle deine KIs"
+    "message": "Richte deine KIs ein"
   },
   "step4Text": {
     "message": "Hake die KIs an, die du nutzt. In der aufgeräumten Ansicht gibt es für jede eine Schaltfläche: Sie kopiert den Chat, öffnet diese KI und fügt dort eine Schaltfläche <strong>Chat hier einfügen</strong> hinzu, die ihn als .md-Datei mit einer Anweisung anhängt. Nichts wird von selbst gesendet: Du prüfst und sendest. Chrome fragt für jede Website nach einer Berechtigung."
@@ -306,6 +306,12 @@
   },
   "permNote": {
     "message": "Wenn du eine KI anhakst, fragt Chrome, ob die Erweiterung „deine Daten auf dieser Website lesen und ändern“ darf. Klicke auf „Zulassen“: Chrome hebt „Ablehnen“ hervor, aber ohne die Berechtigung erscheint die Schaltfläche „Chat hier einfügen“ nicht (es bleibt Strg+V). Die Erweiterung nutzt die Website nur, wenn du auf „Senden an“ klickst."
+  },
+  "stepAisIcon": {
+    "message": "Bequemer? Klicke jetzt auf das Erweiterungssymbol in der Leiste: Die Seitenleiste öffnet sich mit „Meine KIs“."
+  },
+  "step3Send": {
+    "message": "Oder gib ihn mit den Schaltflächen <strong>Senden an</strong> an eine andere KI weiter."
   },
   "newsKicker": {
     "message": "Auf Version {v} aktualisiert"

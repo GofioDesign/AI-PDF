@@ -233,7 +233,7 @@
     "message": "Options"
   },
   "step4Title": {
-    "message": "Choisissez vos IA"
+    "message": "Configurez les IA que vous utilisez"
   },
   "step4Text": {
     "message": "Cochez les IA que vous utilisez. La vue épurée aura un bouton pour chacune : il copie le chat, ouvre cette IA et y ajoute un bouton <strong>Coller le chat ici</strong>, qui le joint en fichier .md avec une consigne. Rien n’est jamais envoyé tout seul : vous vérifiez et vous envoyez. Chrome demandera l’autorisation pour chaque site."
@@ -306,6 +306,12 @@
   },
   "permNote": {
     "message": "Quand vous cochez une IA, Chrome demande si l’extension peut « lire et modifier vos données » sur ce site. Cliquez sur « Autoriser » : Chrome met « Refuser » en avant, mais sans l’autorisation le bouton « Coller le chat ici » n’apparaît pas (il reste Ctrl+V). L’extension n’utilise le site que lorsque vous cliquez sur « Envoyer à »."
+  },
+  "stepAisIcon": {
+    "message": "Plus pratique ? Cliquez maintenant sur l’icône de l’extension dans la barre : le panneau latéral s’ouvre avec « Mes IA »."
+  },
+  "step3Send": {
+    "message": "Ou passez-le à une autre IA avec les boutons <strong>Envoyer à</strong>."
   },
   "newsKicker": {
     "message": "Mise à jour vers la version {v}"

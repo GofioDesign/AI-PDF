@@ -13,7 +13,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
         'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit',
-        'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote']
+        'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote', 'stepAisIcon', 'step3Send']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
 EXT_EN = 'https://gofiodesign.eu/extensions.html'
@@ -719,15 +719,39 @@ PERM_NOTE = {
   'pt_PT': 'Ao marcar uma IA, o Chrome vai perguntar se a extensão pode “ler e alterar os seus dados” nesse site. Clique em “Permitir”: o Chrome deixa “Recusar” em destaque, mas sem a permissão o botão “Colar o chat aqui” não aparece (fica só o Ctrl+V). A extensão só usa o site quando clica em “Enviar para”.',
   'nl': 'Als je een AI aanvinkt, vraagt Chrome of de extensie ‘je gegevens op die site mag lezen en wijzigen’. Klik op ‘Toestaan’: Chrome markeert ‘Weigeren’, maar zonder toestemming verschijnt de knop ‘Chat hier plakken’ niet (alleen Ctrl+V blijft). De extensie gebruikt de site alleen als je op ‘Sturen naar’ klikt.',
   'pl': 'Gdy zaznaczysz AI, Chrome zapyta, czy rozszerzenie może „odczytywać i zmieniać Twoje dane” na tej stronie. Kliknij „Zezwól”: Chrome wyróżnia „Odmów”, ale bez uprawnienia nie pojawi się przycisk „Wklej tu czat” (zostaje Ctrl+V). Rozszerzenie używa strony tylko po kliknięciu „Wyślij do”.',
-  'tr': 'Bir yapay zekâyı işaretlediğinde Chrome, uzantının o sitede “verilerini okuyup değiştirebilmesine” izin verip vermediğini sorar. “İzin ver”e tıkla: Chrome “Reddet”i öne çıkarır, ama izin olmadan “Sohbeti buraya yapıştır” düğmesi görünmez (yalnızca Ctrl+V kalır). Uzantı siteyi yalnızca “Şuraya gönder” düğmesine bastığında kullanır.',
-  'ru': 'Когда вы отмечаете ИИ, Chrome спросит, может ли расширение «просматривать и изменять ваши данные» на этом сайте. Нажмите «Разрешить»: Chrome выделяет «Отклонить», но без разрешения кнопка «Вставить чат сюда» не появится (останется Ctrl+V). Расширение использует сайт, только когда вы нажимаете «Отправить в».',
+  'tr': 'Bir yapay zekâyı işaretlediğinde Chrome, uzantının o sitede “verilerini okuyup değiştirebilmesine” izin verip vermediğini sorar. “İzin ver”e tıkla: Chrome “Reddet”i öne çıkarır, ama izin olmadan “Sohbeti buraya yapıştır” düğmesi görünmez (yalnızca Ctrl+V kalır). Uzantı siteyi yalnızca “Gönder” düğmesine bastığında kullanır.',
+  'ru': 'Когда вы отмечаете ИИ, Chrome спросит, может ли расширение «просматривать и изменять ваши данные» на этом сайте. Нажмите «Разрешить»: Chrome выделяет «Отклонить», но без разрешения кнопка «Вставить чат сюда» не появится (останется Ctrl+V). Расширение использует сайт, только когда вы нажимаете «Передать в».',
   'ja': 'AI にチェックを入れると、Chrome がそのサイトで拡張機能が「データの読み取りと変更」をしてよいか尋ねます。「許可」を押してください。Chrome は「拒否」を強調表示しますが、許可しないと「ここにチャットを貼り付け」ボタンは表示されません（Ctrl+V のみ）。拡張機能がサイトを使うのは「送信先」ボタンを押したときだけです。',
   'ko': 'AI를 선택하면 Chrome이 확장 프로그램이 해당 사이트에서 "데이터를 읽고 변경"해도 되는지 묻습니다. "허용"을 누르세요. Chrome은 "거부"를 강조하지만, 권한이 없으면 "여기에 채팅 붙여넣기" 버튼이 나타나지 않습니다(Ctrl+V만 가능). 확장 프로그램은 "보내기" 버튼을 누를 때만 사이트를 사용합니다.',
   'zh_CN': '勾选某个 AI 时，Chrome 会询问是否允许扩展程序“读取和更改你在该网站上的数据”。请点击“允许”：Chrome 会突出显示“拒绝”，但没有该权限，“在此粘贴聊天”按钮就不会出现（只能用 Ctrl+V）。扩展程序只在你点击“发送到”按钮时使用该网站。',
-  'zh_TW': '勾選某個 AI 時，Chrome 會詢問是否允許擴充功能「讀取及變更你在該網站上的資料」。請點選「允許」：Chrome 會突顯「拒絕」，但沒有這項權限，「在此貼上聊天」按鈕就不會出現（只能用 Ctrl+V）。擴充功能只在你點選「傳送至」按鈕時使用該網站。',
+  'zh_TW': '勾選某個 AI 時，Chrome 會詢問是否允許擴充功能「讀取及變更你在該網站上的資料」。請點選「允許」：Chrome 會突顯「拒絕」，但沒有這項權限，「在此貼上聊天」按鈕就不會出現（只能用 Ctrl+V）。擴充功能只在你點選「傳送到」按鈕時使用該網站。',
 }
 for _lang, _t in PERM_NOTE.items():
     L[_lang]['permNote'] = _t
+
+# Bienvenida (2.2.4): paso 2 = «Mis IAs» (se puede abrir con el icono: panel lateral)
+# y el paso de guardar menciona «Pasar a». Sustituye el título step4Title.
+WELCOME_224 = {
+  'es': ('Configura las IAs que usas', '¿Más cómodo? Pulsa ahora el icono de la extensión en la barra: se abre el panel lateral con «Mis IAs».', 'O pásalo a otra IA con los botones de <strong>Pasar a</strong>.'),
+  'en': ('Set up the AIs you use', 'Prefer it? Click the extension icon in the toolbar now: the side panel opens with “My AIs”.', 'Or pass it to another AI with the <strong>Send to</strong> buttons.'),
+  'fr': ('Configurez les IA que vous utilisez', 'Plus pratique ? Cliquez maintenant sur l’icône de l’extension dans la barre : le panneau latéral s’ouvre avec « Mes IA ».', 'Ou passez-le à une autre IA avec les boutons <strong>Envoyer à</strong>.'),
+  'de': ('Richte deine KIs ein', 'Bequemer? Klicke jetzt auf das Erweiterungssymbol in der Leiste: Die Seitenleiste öffnet sich mit „Meine KIs“.', 'Oder gib ihn mit den Schaltflächen <strong>Senden an</strong> an eine andere KI weiter.'),
+  'it': ('Configura le IA che usi', 'Più comodo? Premi ora l’icona dell’estensione nella barra: si apre il pannello laterale con «Le mie IA».', 'Oppure passala a un’altra IA con i pulsanti <strong>Invia a</strong>.'),
+  'pt_BR': ('Configure as IAs que você usa', 'Mais prático? Clique agora no ícone da extensão na barra: o painel lateral abre com “Minhas IAs”.', 'Ou passe-o para outra IA com os botões <strong>Enviar para</strong>.'),
+  'pt_PT': ('Configure as IAs que utiliza', 'Mais prático? Clique agora no ícone da extensão na barra: o painel lateral abre com “As minhas IAs”.', 'Ou passe-o para outra IA com os botões <strong>Enviar para</strong>.'),
+  'nl': ('Stel de AI’s in die je gebruikt', 'Makkelijker? Klik nu op het extensiepictogram in de balk: het zijpaneel opent met ‘Mijn AI’s’.', 'Of geef hem door aan een andere AI met de knoppen <strong>Sturen naar</strong>.'),
+  'pl': ('Skonfiguruj AI, z których korzystasz', 'Wygodniej? Kliknij teraz ikonę rozszerzenia na pasku: otworzy się panel boczny z „Moje AI”.', 'Albo przekaż go innej AI przyciskami <strong>Wyślij do</strong>.'),
+  'tr': ('Kullandığın yapay zekâları ayarla', 'Daha kolay mı? Şimdi araç çubuğundaki uzantı simgesine tıkla: “Yapay zekâlarım” ile yan panel açılır.', 'Ya da <strong>Gönder</strong> düğmeleriyle başka bir yapay zekâya aktar.'),
+  'ru': ('Настройте свои ИИ', 'Так удобнее? Нажмите сейчас на значок расширения на панели: откроется боковая панель «Мои ИИ».', 'Или передайте его другому ИИ кнопками <strong>Передать в</strong>.'),
+  'ja': ('使う AI を設定', 'こちらが便利なら：今ツールバーの拡張機能アイコンを押すと、「マイ AI」のサイドパネルが開きます。', 'または <strong>送信先</strong> ボタンで別の AI に渡します。'),
+  'ko': ('사용하는 AI 설정', '더 편하게 하려면: 지금 도구 모음의 확장 프로그램 아이콘을 누르면 "내 AI" 사이드 패널이 열립니다.', '또는 <strong>보내기</strong> 버튼으로 다른 AI에 넘기세요.'),
+  'zh_CN': ('设置你使用的 AI', '更方便的方式：现在点击工具栏上的扩展程序图标，侧边栏会打开“我的 AI”。', '或者用<strong>发送到</strong>按钮交给另一个 AI。'),
+  'zh_TW': ('設定你使用的 AI', '更方便的方式：現在點選工具列上的擴充功能圖示，側邊欄會開啟「我的 AI」。', '或者用<strong>傳送到</strong>按鈕交給另一個 AI。'),
+}
+for _lang, (_a, _b, _c) in WELCOME_224.items():
+    L[_lang]['step4Title'] = _a
+    L[_lang]['stepAisIcon'] = _b
+    L[_lang]['step3Send'] = _c
 
 # Bienvenida: título del bloque de privacidad
 PRIVACY_TITLE = {'es': 'Tu privacidad', 'en': 'Your privacy', 'fr': 'Votre vie privée', 'de': 'Deine Privatsphäre', 'it': 'La tua privacy', 'pt_BR': 'Sua privacidade', 'pt_PT': 'A sua privacidade', 'nl': 'Je privacy', 'pl': 'Twoja prywatność', 'tr': 'Gizliliğin', 'ru': 'Ваша конфиденциальность', 'ja': 'プライバシー', 'ko': '개인정보 보호', 'zh_CN': '你的隐私', 'zh_TW': '你的隱私'}
