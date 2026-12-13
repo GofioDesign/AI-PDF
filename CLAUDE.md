@@ -1,8 +1,8 @@
-# IA → PDF — contexto para Claude
+# IA → PDF · MD · IA — contexto para Claude
 
 Extensión de Chrome (Manifest V3) de **Gofio Design** (Juan Alberto) para **imprimir o guardar en PDF conversaciones con IAs** en una vista limpia: sin menús, botones ni barras laterales, con código resaltado, tablas, fórmulas e imágenes.
 
-- Nombre traducido según idioma: «IA → PDF», «AI → PDF», «KI → PDF», «YZ → PDF», «ИИ → PDF»…
+- Nombre traducido según idioma (desde la 2.2.5, elegido por el usuario el 13-12-2026): «IA → PDF · MD · IA», «AI → PDF · MD · AI», «KI → PDF · MD · KI», «YZ → PDF · MD · YZ», «ИИ → PDF · MD · ИИ»… Antes «IA → PDF». Sin `short_name` en el manifest (pasaría de 12 caracteres).
 - Es la **2.0.0 del ítem existente** `debjfadjodahfmiabgdclllhgoggaiap` de la Chrome Web Store (antes «ChatGPT → Vista limpia + impresión», v1.5.1). Nunca crear un ítem nuevo: se pierden usuarios, valoraciones e ID, y los duplicados están prohibidos.
 - **Estado:** la 2.0.0 fue rechazada una vez por «keyword stuffing» (Yellow Argon), se corrigió y **Google la aprobó** (22-11-2026).
 - Repo: https://github.com/GofioDesign/AI-PDF (antes `ai-chat-print`). Zips en los *Releases* de GitHub (los crea el workflow, ver abajo).
@@ -20,10 +20,10 @@ extension/
   print/            vista de impresión: print.html|css|js (saneado propio del HTML, opciones, avisos)
                     y markdown.js: toMarkdown(main#doc, opts) → .md de lo que se ve (botones «Descargar .md» y «Copiar Markdown»)
   lib/              highlight.js (+ licencia) y su tema github
-  welcome/          bienvenida en pantallas (asistente en welcome.js: Atrás/Siguiente, puntos, flechas; al final «¡Todo listo!» con la donación en grande): 4 pasos (el 4.º, «Mis IAs»), trucos, «Lo próximo» (roadmap: ROADMAP en locales.py), historial plegable (HISTORY en locales.py; añade cada versión nueva) y botón grande de donar. Roadmap e historial también en el README
+  welcome/          bienvenida en pantallas (asistente en welcome.js: Atrás/Siguiente, puntos, flechas; al final «¡Todo listo!» con la donación en grande): 4 pasos (1 fijar, 2 «Mis IAs»: botón que abre el panel lateral, cuyo «Confirmar» manda `aisConfirmed` y pasa de pantalla; 3 «Abre tu chat en {ai}» con el nombre escribiéndose; 4 guardar o «Pasar a»), trucos, «Lo próximo» (roadmap: ROADMAP en locales.py), historial plegable (HISTORY en locales.py; añade cada versión nueva) y botón grande de donar. Roadmap e historial también en el README
   whatsnew/         novedades al actualizar (?from=<versión anterior>): notas de las versiones posteriores
   _locales/         15 idiomas, GENERADOS por tools/locales.py
-  icons/            «opción C» elegida por el usuario
+  icons/            «opción C» con flecha azul saliendo de la hoja (2.2.5, store/icon-options/arrow.py)
 tools/
   locales.py        FUENTE ÚNICA de los textos de los 15 idiomas → `python3 tools/locales.py` regenera _locales
   news.py           notas de novedades por versión (15 idiomas); locales.py las incluye
@@ -55,7 +55,7 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 ## Pasar el chat a otra IA (2.2.0)
 
 - `extension/targets.js` (`AI_TARGETS`): IAs destino con `url`, `origins` (permiso **opcional** que se pide al marcarla en «Mis IAs»), `tabs`/`exclude` (qué pestañas son suyas; Codex y Claude Code son «otro modo» en el mismo dominio) e `input` (selectores de su cuadro de texto).
-- «Mis IAs» (`aimenu.js`, `renderAiMenu`) está en: la **página de opciones** (`options/`), el **paso 4 de la bienvenida**, la **página de novedades** si la actualización cruza la 2.2.0, el **panel lateral** (`options/panel.html`) y desplegado **dentro de la vista** con «⚙ Mis IAs» (`storage.onChanged` refresca los botones).
+- «Mis IAs» (`aimenu.js`, `renderAiMenu`) está en: la **página de opciones** (`options/`), el **paso 2 de la bienvenida** (plegado; lo normal es el panel lateral), la **página de novedades** si la actualización cruza la 2.2.0, el **panel lateral** (`options/panel.html`) y desplegado **dentro de la vista** con «⚙ Mis IAs» (`storage.onChanged` refresca los botones).
 - **Panel lateral** (2.2.3): al pulsar el icono en una página que Chrome no deja leer (`isRestricted`: chrome://, chrome-extension://, la tienda…) o si la inyección falla, background.js abre `sidePanel` (sin `await` antes: necesita el clic) con `panelNote` y «Mis IAs»; si no puede, el «!» de siempre.
 - **Bienvenida, paso 1**: `chrome.action.getUserSettings().isOnToolbar` (y `onUserSettingsChanged`) decide si se ve la señal animada hacia la pieza de puzle o «¡Hecho!». Instalación nueva → bienvenida; actualización → novedades (`whatsnew/`).
 - La vista copia `markdown()` (con la instrucción `handoffPrompt`/`handoffCode`) al portapapeles y manda `transfer` a background.js, que abre la IA o reutiliza su pestaña (`tabs.query` por URL solo funciona con el permiso) e inyecta `pasteButton`: un botón «Pegar aquí el chat» sobre el cuadro. Al pulsarlo pega el chat como **adjunto .md limpio** (`paste` sintético con un `File`) y escribe la instrucción en el cuadro; si la web no cancela ese pegado (no recoge archivos), va todo como texto y, si el editor no lo recoge en 300 ms, `execCommand('insertText')`. **Nunca envía.** Sin permiso queda el Ctrl+V.

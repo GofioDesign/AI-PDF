@@ -87,6 +87,7 @@ renderAiMenu(document.getElementById('aiMenu'));
   });
   document.body.classList.add('wizard');
   show(0, false);
+  window.wizard = { show: (i) => show(i), current: () => cur };
 }
 
 // ---------------------------------------------------------------------------
@@ -115,7 +116,60 @@ chrome.action?.onUserSettingsChanged?.addListener((s) => { pinned = !!s.isOnTool
 // Respaldo para versiones de Chrome sin el evento
 setInterval(() => { if (document.body.dataset.step === '0' && !pinned) checkPinned(); }, 1500);
 
-// Si eliges las IAs desde el panel lateral (icono de la extensión), refresca el paso 2
-chrome.storage.onChanged?.addListener((ch, area) => {
-  if (area === 'local' && ch.aiTargets && !document.querySelector('#aiMenu .ai-perm.flash')) renderAiMenu(document.getElementById('aiMenu'));
-});
+// Paso 2: «Mis IAs» se configura en el panel lateral. El botón lo abre (o el
+// icono de la extensión) y su «Confirmar» pasa a la pantalla siguiente. Si el
+// panel no se puede abrir, se despliega la lista aquí mismo.
+{
+  const stepAis = [...document.querySelectorAll('.steps > li')].indexOf(document.querySelector('.step-ais'));
+  const chosen = document.getElementById('aiChosen');
+  const here = document.getElementById('aiHere');
+  let windowId;
+  chrome.windows?.getCurrent?.().then((w) => { windowId = w.id; }).catch(() => {});
+
+  async function showChosen() {
+    let ids = [];
+    try { ({ aiTargets: ids = [] } = await chrome.storage.local.get({ aiTargets: [] })); } catch {}
+    const names = AI_TARGETS.filter((x) => ids.includes(x.id)).map((x) => x.name);
+    chosen.textContent = names.length ? '✓ ' + names.join(' · ') : '';
+  }
+  showChosen();
+
+  document.getElementById('openPanel').addEventListener('click', () => {
+    // sidePanel.open necesita el clic: nada asíncrono antes
+    try {
+      chrome.sidePanel.setOptions({ path: 'options/panel.html?from=welcome' }).catch(() => {});
+      chrome.sidePanel.open({ windowId }).catch(() => { here.open = true; });
+    } catch { here.open = true; }
+  });
+
+  chrome.runtime?.onMessage?.addListener((msg) => {
+    if (msg?.type === 'aisConfirmed' && window.wizard?.current() === stepAis) window.wizard.show(stepAis + 1);
+  });
+  chrome.storage.onChanged?.addListener((ch, area) => {
+    if (area !== 'local' || !ch.aiTargets) return;
+    showChosen();
+    if (!document.querySelector('#aiMenu .ai-perm.flash')) renderAiMenu(document.getElementById('aiMenu'));
+  });
+}
+
+// Paso 3: «Abre tu chat en {ai}…» con el nombre de cada IA escribiéndose solo
+{
+  const h = document.querySelector('.typing-title');
+  const [before, after = ''] = t('step2Typing').split('{ai}');
+  const name = document.createElement('span');
+  name.className = 'typing';
+  h.replaceChildren(before, name, after);
+  const names = [...document.querySelectorAll('.chips span')].map((x) => x.textContent);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, n = 0, del = false;
+  (function tick() {
+    const w = names[i % names.length];
+    if (still) { name.textContent = w; i++; return setTimeout(tick, 1600); }
+    n += del ? -1 : 1;
+    name.textContent = w.slice(0, n);
+    let wait = del ? 45 : 95;
+    if (!del && n === w.length) { del = true; wait = 1400; }
+    else if (del && n === 0) { del = false; i++; wait = 300; }
+    setTimeout(tick, wait);
+  })();
+}

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "IA → PDF"
+    "message": "IA → PDF · MD · IA"
   },
   "extShortName": {
-    "message": "IA → PDF"
+    "message": "IA → PDF · MD · IA"
   },
   "extDescription": {
     "message": "Imprima ou salve em PDF seus chats do ChatGPT, Claude, Gemini, Copilot e outras IAs em uma visão limpa, com código destacado."
@@ -95,7 +95,7 @@
     "message": "Fixe a extensão na barra"
   },
   "step1Text": {
-    "message": "Clique no ícone de <strong>peça de quebra-cabeça</strong> no canto superior direito do Chrome e depois no <strong>alfinete</strong> ao lado de “IA → PDF”. Assim o ícone fica sempre visível."
+    "message": "Clique no ícone de <strong>peça de quebra-cabeça</strong> no canto superior direito do Chrome e depois no <strong>alfinete</strong> ao lado de “IA → PDF · MD · IA”. Assim o ícone fica sempre visível."
   },
   "step2Title": {
     "message": "Abra o chat e clique no ícone"
@@ -307,11 +307,23 @@
   "permNote": {
     "message": "Ao marcar uma IA, o Chrome vai perguntar se a extensão pode “ler e alterar seus dados” nesse site. Clique em “Permitir”: o Chrome deixa “Negar” em destaque, mas sem a permissão o botão “Colar o chat aqui” não aparece (fica só o Ctrl+V). A extensão só usa o site quando você clica em “Enviar para”."
   },
-  "stepAisIcon": {
-    "message": "Mais prático? Clique agora no ícone da extensão na barra: o painel lateral abre com “Minhas IAs”."
-  },
   "step3Send": {
     "message": "Ou passe-o para outra IA com os botões <strong>Enviar para</strong>."
+  },
+  "stepAisPanel": {
+    "message": "Clique no botão: o painel lateral abre com suas IAs. Marque-as e clique em “Confirmar” para continuar. O painel também abre pelo ícone da extensão."
+  },
+  "openAisPanel": {
+    "message": "Abrir o painel de IAs"
+  },
+  "aisHere": {
+    "message": "Ou escolha-as aqui"
+  },
+  "panelDone": {
+    "message": "Confirmar"
+  },
+  "step2Typing": {
+    "message": "Abra seu chat no {ai} e clique no ícone"
   },
   "newsKicker": {
     "message": "Atualizada para a versão {v}"
@@ -329,7 +341,10 @@
     "message": "Todas as mudanças no GitHub"
   },
   "newsVersions": {
-    "message": "2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_5": {
+    "message": "Novo nome: <strong>IA → PDF · MD · IA</strong>, porque agora salva em PDF e em Markdown e passa o chat para outra IA. Clicar no ícone numa página que o Chrome não deixa ler abre um painel lateral com “Minhas IAs”."
   },
   "news_2_2_0": {
     "message": "<strong>Novo: envie o chat para outra IA ou outro modo.</strong> Marque suas IAs em “Minhas IAs” (opções da extensão) e elas aparecem como botões na visualização de impressão: copiam o chat e abrem essa IA, onde o botão “Colar o chat aqui” o cola. Nada é enviado sozinho."

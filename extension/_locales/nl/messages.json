@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "AI → PDF"
+    "message": "AI → PDF · MD · AI"
   },
   "extShortName": {
-    "message": "AI → PDF"
+    "message": "AI → PDF · MD · AI"
   },
   "extDescription": {
     "message": "Druk chats uit ChatGPT, Claude, Gemini, Copilot en andere AI’s af of sla ze op als pdf, strak en met gemarkeerde code."
@@ -95,7 +95,7 @@
     "message": "Zet de extensie vast in de balk"
   },
   "step1Text": {
-    "message": "Klik rechtsboven in Chrome op het <strong>puzzelstukje</strong> en daarna op de <strong>punaise</strong> naast ‘AI → PDF’. Dan blijft het pictogram altijd zichtbaar."
+    "message": "Klik rechtsboven in Chrome op het <strong>puzzelstukje</strong> en daarna op de <strong>punaise</strong> naast ‘AI → PDF · MD · AI’. Dan blijft het pictogram altijd zichtbaar."
   },
   "step2Title": {
     "message": "Open de chat en klik op het pictogram"
@@ -307,11 +307,23 @@
   "permNote": {
     "message": "Als je een AI aanvinkt, vraagt Chrome of de extensie ‘je gegevens op die site mag lezen en wijzigen’. Klik op ‘Toestaan’: Chrome markeert ‘Weigeren’, maar zonder toestemming verschijnt de knop ‘Chat hier plakken’ niet (alleen Ctrl+V blijft). De extensie gebruikt de site alleen als je op ‘Sturen naar’ klikt."
   },
-  "stepAisIcon": {
-    "message": "Makkelijker? Klik nu op het extensiepictogram in de balk: het zijpaneel opent met ‘Mijn AI’s’."
-  },
   "step3Send": {
     "message": "Of geef hem door aan een andere AI met de knoppen <strong>Sturen naar</strong>."
+  },
+  "stepAisPanel": {
+    "message": "Klik op de knop: het zijpaneel opent met je AI’s. Vink ze aan en klik op ‘Bevestigen’ om verder te gaan. Het paneel opent ook via het extensiepictogram."
+  },
+  "openAisPanel": {
+    "message": "AI-paneel openen"
+  },
+  "aisHere": {
+    "message": "Of kies ze hier"
+  },
+  "panelDone": {
+    "message": "Bevestigen"
+  },
+  "step2Typing": {
+    "message": "Open je chat in {ai} en klik op het pictogram"
   },
   "newsKicker": {
     "message": "Bijgewerkt naar versie {v}"
@@ -329,7 +341,10 @@
     "message": "Alle wijzigingen op GitHub"
   },
   "newsVersions": {
-    "message": "2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_5": {
+    "message": "Nieuwe naam: <strong>AI → PDF · MD · AI</strong>, want hij bewaart nu als PDF en Markdown en geeft de chat door aan een andere AI. Klik je op het pictogram op een pagina die Chrome niet laat lezen, dan opent een zijpaneel met ‘Mijn AI’s’."
   },
   "news_2_2_0": {
     "message": "<strong>Nieuw: stuur de chat naar een andere AI of modus.</strong> Vink je AI’s aan bij ‘Mijn AI’s’ (opties van de extensie); ze verschijnen als knoppen in de afdrukweergave, kopiëren de chat en openen die AI, waar de knop ‘Chat hier plakken’ hem plakt. Er wordt niets vanzelf verzonden."

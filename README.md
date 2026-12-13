@@ -1,4 +1,4 @@
-# IA → PDF
+# IA → PDF · MD · IA
 
 Extensión de Chrome para **imprimir o guardar en PDF o Markdown tus conversaciones con una IA**, o **pasarlas a otra IA**, en una vista limpia: sin menús, botones ni barras laterales, con el código resaltado, tablas, fórmulas, imágenes y enlaces.
 
@@ -6,7 +6,7 @@ Extensión de Chrome para **imprimir o guardar en PDF o Markdown tus conversacio
 
 ![Vista de impresión](store/screenshot-3.png)
 
-> *In English:* AI → PDF is a Chrome extension that turns an AI chat (ChatGPT, Claude, Gemini, Copilot and more) into a clean, printable page you can save as PDF. Everything runs locally in your browser. Available in 15 languages.
+> *In English:* AI → PDF · MD · AI is a Chrome extension that turns an AI chat (ChatGPT, Claude, Gemini, Copilot and more) into a clean, printable page you can save as PDF. Everything runs locally in your browser. Available in 15 languages.
 
 ## Funciona con
 
@@ -31,7 +31,7 @@ Si tienes un artefacto **abierto** en el panel lateral (o en su propia página),
 
 Al instalarla se abre una pantalla de bienvenida que explica estos pasos.
 
-1. **Fija la extensión**: icono de la pieza de puzle de Chrome → chincheta junto a «IA → PDF».
+1. **Fija la extensión**: icono de la pieza de puzle de Chrome → chincheta junto a «IA → PDF · MD · IA».
 2. Abre la conversación.
 3. Pulsa el icono de la extensión o usa **Alt+Shift+P**.
 4. Se abre una pestaña al lado con la vista limpia. Ahí puedes:
@@ -39,7 +39,7 @@ Al instalarla se abre una pantalla de bienvenida que explica estos pasos.
    - ocultar tus mensajes y dejar solo las respuestas,
    - quitar las etiquetas de quién habla,
    - activar el modo compacto, cambiar el tamaño de letra o ver la página en tema oscuro,
-   - quitar el crédito «Generado con IA → PDF · gofiodesign.eu» del pie (activado por defecto).
+   - quitar el crédito «Generado con IA → PDF · MD · IA · gofiodesign.eu» del pie (activado por defecto).
 5. Pulsa **Imprimir / Guardar PDF** y elige «Guardar como PDF» como destino. O guárdalo en Markdown con **Descargar .md**, o cópialo con **Copiar Markdown** para pegarlo en otra IA o en tus notas (con las mismas opciones: tus mensajes, quién habla, título y crédito).
 
 La extensión recorre la conversación entera antes de imprimir, así que también funciona con chats largos que la web carga a trozos, y luego te devuelve al punto donde estabas. Si no encuentra mensajes, el icono muestra un «!» rojo durante unos segundos.
@@ -86,7 +86,7 @@ No recoge, envía ni guarda ningún dato fuera de tu navegador. Solo lee la pest
 
 ## Instalación
 
-**Desde la Chrome Web Store (recomendado):** [IA → PDF](https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap). Se actualiza sola.
+**Desde la Chrome Web Store (recomendado):** [IA → PDF · MD · IA](https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap). Se actualiza sola.
 
 **A mano, desde el zip:**
 
@@ -132,7 +132,7 @@ También se puede lanzar a mano en *Actions → Release → Run workflow*.
 
 ## Apoya el proyecto
 
-IA → PDF es gratis y de código abierto. Si te resulta útil, una valoración en la [Chrome Web Store](https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap) ayuda a que otras personas la encuentren. También puedes ver [más extensiones de Gofio Design](https://gofiodesign.eu/extensiones.html) o [invitar a un café](https://paypal.me/gofiodesign).
+IA → PDF · MD · IA es gratis y de código abierto. Si te resulta útil, una valoración en la [Chrome Web Store](https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap) ayuda a que otras personas la encuentren. También puedes ver [más extensiones de Gofio Design](https://gofiodesign.eu/extensiones.html) o [invitar a un café](https://paypal.me/gofiodesign).
 
 ## Créditos
 
