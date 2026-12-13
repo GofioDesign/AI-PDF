@@ -9,12 +9,12 @@ function renderShare(box, opts = {}) {
   const u = encodeURIComponent(STORE_URL);
   const tx = encodeURIComponent(text);
   const both = encodeURIComponent(`${text} ${STORE_URL}`);
+  // Solo redes libres y abiertas (pedido del usuario, 13-12-2026), más el correo y copiar el enlace.
+  // Mastodon va por Share₂Fedi (código abierto), que pregunta la instancia y vale para todo el fediverso.
   const links = [
-    ['WhatsApp', `https://wa.me/?text=${both}`],
-    ['Telegram', `https://t.me/share/url?url=${u}&text=${tx}`],
-    ['X', `https://x.com/intent/post?text=${tx}&url=${u}`],
-    ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
-    ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+    ['Mastodon', `https://s2f.kytta.dev/?text=${both}`],
+    ['Bluesky', `https://bsky.app/intent/compose?text=${both}`],
+    ['diaspora*', `https://share.diasporafoundation.org/?title=${tx}&url=${u}`],
     [tr('shareMail'), `mailto:?subject=${encodeURIComponent(tr('extName'))}&body=${both}`],
   ];
 

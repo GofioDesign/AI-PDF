@@ -398,7 +398,7 @@
     "message": "2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
   },
   "news_2_2_9": {
-    "message": "「プロジェクトを応援」の横に <strong>「シェアする」</strong> ボタンを追加：WhatsApp、Telegram、X、LinkedIn、Facebook、メールで送るか、リンクをコピーして役立ちそうな人に紹介できます。"
+    "message": "「プロジェクトを応援」の横に <strong>「シェアする」</strong> ボタンを追加：Mastodon、Bluesky、diaspora*、メールで送るか、リンクをコピーして役立ちそうな人に紹介できます。"
   },
   "news_2_2_7": {
     "message": "<strong>Claude Code のプロジェクト</strong>では、PDF・.md・.zip にプロジェクトのチャットとすべての<strong>スレッド</strong>が入ります。\nChatGPT と Claude の<strong>チャットの分岐</strong>：メッセージを編集したり回答を再生成したりしてできる別のバージョン（「2/3」）が、PDF・.md・.zip の最後に入ります。「ほかの分岐」で非表示にできます。"

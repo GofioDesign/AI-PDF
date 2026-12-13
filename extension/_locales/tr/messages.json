@@ -398,7 +398,7 @@
     "message": "2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
   },
   "news_2_2_9": {
-    "message": "«Projeyi destekle» yanında yeni <strong>«Paylaş»</strong> düğmesi: uzantıyı işine yarayacak kişilere WhatsApp, Telegram, X, LinkedIn, Facebook veya e-postayla gönderin ya da bağlantıyı kopyalayın."
+    "message": "«Projeyi destekle» yanında yeni <strong>«Paylaş»</strong> düğmesi: uzantıyı işine yarayacak kişilere Mastodon, Bluesky, diaspora* veya e-postayla gönderin ya da bağlantıyı kopyalayın."
   },
   "news_2_2_7": {
     "message": "Bir <strong>Claude Code projesinde</strong> PDF, .md ve .zip proje sohbetini ve tüm <strong>başlıklarını</strong> içerir.\nChatGPT ve Claude’da <strong>sohbet dalları</strong>: bir mesajı düzenleyince veya yanıtı yeniden oluşturunca çıkan diğer sürümler (“2/3”) PDF, .md ve .zip’in sonuna eklenir. “Diğer dallar” ile gizlenebilir."

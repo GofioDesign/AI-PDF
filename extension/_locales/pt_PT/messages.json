@@ -398,7 +398,7 @@
     "message": "2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
   },
   "news_2_2_9": {
-    "message": "Novo botão <strong>«Partilhe»</strong> ao lado de «Apoie o projeto»: envie a extensão por WhatsApp, Telegram, X, LinkedIn, Facebook ou e-mail, ou copie a ligação, a quem lhe possa dar jeito."
+    "message": "Novo botão <strong>«Partilhe»</strong> ao lado de «Apoie o projeto»: envie a extensão por Mastodon, Bluesky, diaspora* ou e-mail, ou copie a ligação, a quem lhe possa dar jeito."
   },
   "news_2_2_7": {
     "message": "Num <strong>projeto do Claude Code</strong>, o PDF, o .md e o .zip incluem o chat do projeto e todas as suas <strong>threads</strong>.\n<strong>Ramos do chat</strong> no ChatGPT e no Claude: as outras versões criadas ao editar uma mensagem ou regenerar uma resposta (os «2/3») vão no fim do PDF, do .md e do .zip. Oculte-as com «Outros ramos»."

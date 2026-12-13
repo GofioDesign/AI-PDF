@@ -398,7 +398,7 @@
     "message": "2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
   },
   "news_2_2_9": {
-    "message": "New <strong>“Share it”</strong> button next to “Support the project”: send the extension by WhatsApp, Telegram, X, LinkedIn, Facebook or email, or copy the link, to anyone who might find it useful."
+    "message": "New <strong>“Share it”</strong> button next to “Support the project”: send the extension by Mastodon, Bluesky, diaspora* or email, or copy the link, to anyone who might find it useful."
   },
   "news_2_2_7": {
     "message": "In a <strong>Claude Code project</strong>, the PDF, .md and .zip include the project chat and all its <strong>threads</strong>.\n<strong>Chat branches</strong> in ChatGPT and Claude: the other versions created when you edit a message or regenerate a reply (the “2/3”) go at the end of the PDF, .md and .zip. Hide them with “Other branches”."
