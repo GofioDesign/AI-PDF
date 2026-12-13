@@ -171,5 +171,23 @@
   },
   "supportProject": {
     "message": "Wesprzyj projekt"
+  },
+  "mdDownload": {
+    "message": "Pobierz .md"
+  },
+  "mdCopy": {
+    "message": "Kopiuj Markdown"
+  },
+  "mdCopied": {
+    "message": "Skopiowano"
+  },
+  "mdImage": {
+    "message": "[obraz]"
+  },
+  "mdDesign": {
+    "message": "[projekt]"
+  },
+  "mdCredit": {
+    "message": "Konwersja z {ai} za pomocą {name} od Gofio Design"
   }
 }

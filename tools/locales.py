@@ -11,7 +11,8 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'step3Title', 'step3Text', 'tipsTitle', 'tipShortcut', 'tipSelection', 'tipOther', 'welcomePrivacy',
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
-        'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject']
+        'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
+        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
 EXT_EN = 'https://gofiodesign.eu/extensions.html'
@@ -508,6 +509,50 @@ ARTIFACT = {
 }
 for _lang, (_ask, _btn) in ARTIFACT.items():
     L[_lang].update(artifactAsk=_ask, artifactButton=_btn)
+
+# Exportación a Markdown: descargar, copiar, aviso de copiado y las notas que
+# sustituyen a imágenes y diseños que no viajan en el texto
+MARKDOWN = {
+  'es': ('Descargar .md', 'Copiar Markdown', 'Copiado', '[imagen]', '[diseño]'),
+  'en': ('Download .md', 'Copy Markdown', 'Copied', '[image]', '[design]'),
+  'fr': ('Télécharger .md', 'Copier en Markdown', 'Copié', '[image]', '[maquette]'),
+  'de': ('.md herunterladen', 'Markdown kopieren', 'Kopiert', '[Bild]', '[Design]'),
+  'it': ('Scarica .md', 'Copia Markdown', 'Copiato', '[immagine]', '[design]'),
+  'pt_BR': ('Baixar .md', 'Copiar Markdown', 'Copiado', '[imagem]', '[design]'),
+  'pt_PT': ('Transferir .md', 'Copiar Markdown', 'Copiado', '[imagem]', '[design]'),
+  'nl': ('.md downloaden', 'Markdown kopiëren', 'Gekopieerd', '[afbeelding]', '[ontwerp]'),
+  'pl': ('Pobierz .md', 'Kopiuj Markdown', 'Skopiowano', '[obraz]', '[projekt]'),
+  'tr': ('.md indir', 'Markdown kopyala', 'Kopyalandı', '[görsel]', '[tasarım]'),
+  'ru': ('Скачать .md', 'Копировать Markdown', 'Скопировано', '[изображение]', '[макет]'),
+  'ja': ('.md をダウンロード', 'Markdown をコピー', 'コピーしました', '[画像]', '[デザイン]'),
+  'ko': ('.md 다운로드', 'Markdown 복사', '복사됨', '[이미지]', '[디자인]'),
+  'zh_CN': ('下载 .md', '复制 Markdown', '已复制', '[图片]', '[设计]'),
+  'zh_TW': ('下載 .md', '複製 Markdown', '已複製', '[圖片]', '[設計]'),
+}
+for _lang, _t in MARKDOWN.items():
+    L[_lang].update(zip(['mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign'], _t))
+
+# Nota final del .md (con el crédito activado): {ai} = la IA o web de origen,
+# {name} = el nombre corto de la extensión (enlazado), para que cambie solo con él
+MD_CREDIT = {
+  'es': 'Conversión desde {ai} facilitada por {name} de Gofio Design',
+  'en': 'Converted from {ai} with {name} by Gofio Design',
+  'fr': 'Conversion depuis {ai} réalisée avec {name} de Gofio Design',
+  'de': 'Konvertiert aus {ai} mit {name} von Gofio Design',
+  'it': 'Conversione da {ai} realizzata con {name} di Gofio Design',
+  'pt_BR': 'Conversão de {ai} feita com {name}, da Gofio Design',
+  'pt_PT': 'Conversão de {ai} feita com {name}, da Gofio Design',
+  'nl': 'Omgezet vanuit {ai} met {name} van Gofio Design',
+  'pl': 'Konwersja z {ai} za pomocą {name} od Gofio Design',
+  'tr': '{ai} kaynağından Gofio Design’ın {name} uzantısıyla dönüştürüldü',
+  'ru': 'Преобразовано из {ai} с помощью {name} от Gofio Design',
+  'ja': '{ai} から Gofio Design の {name} で変換',
+  'ko': 'Gofio Design의 {name}(으)로 {ai}에서 변환',
+  'zh_CN': '由 Gofio Design 的 {name} 从 {ai} 转换',
+  'zh_TW': '由 Gofio Design 的 {name} 從 {ai} 轉換',
+}
+for _lang, _t in MD_CREDIT.items():
+    L[_lang]['mdCredit'] = _t
 
 # Vista de impresión: «Más extensiones» en la línea de ayuda y «Apoya el
 # proyecto» bajo el botón de imprimir (las dos mitades de moreLink)

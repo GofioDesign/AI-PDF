@@ -171,5 +171,23 @@
   },
   "supportProject": {
     "message": "Поддержать проект"
+  },
+  "mdDownload": {
+    "message": "Скачать .md"
+  },
+  "mdCopy": {
+    "message": "Копировать Markdown"
+  },
+  "mdCopied": {
+    "message": "Скопировано"
+  },
+  "mdImage": {
+    "message": "[изображение]"
+  },
+  "mdDesign": {
+    "message": "[макет]"
+  },
+  "mdCredit": {
+    "message": "Преобразовано из {ai} с помощью {name} от Gofio Design"
   }
 }

@@ -40,7 +40,7 @@ Al instalarla se abre una pantalla de bienvenida que explica estos pasos.
    - quitar las etiquetas de quién habla,
    - activar el modo compacto, cambiar el tamaño de letra o ver la página en tema oscuro,
    - quitar el crédito «Generado con IA → PDF · gofiodesign.eu» del pie (activado por defecto).
-5. Pulsa **Imprimir / Guardar PDF** y elige «Guardar como PDF» como destino.
+5. Pulsa **Imprimir / Guardar PDF** y elige «Guardar como PDF» como destino. O guárdalo en Markdown con **Descargar .md**, o cópialo con **Copiar Markdown** para pegarlo en otra IA o en tus notas (con las mismas opciones: tus mensajes, quién habla, título y crédito).
 
 La extensión recorre la conversación entera antes de imprimir, así que también funciona con chats largos que la web carga a trozos, y luego te devuelve al punto donde estabas. Si no encuentra mensajes, el icono muestra un «!» rojo durante unos segundos.
 

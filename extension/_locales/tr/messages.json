@@ -171,5 +171,23 @@
   },
   "supportProject": {
     "message": "Projeye destek olun"
+  },
+  "mdDownload": {
+    "message": ".md indir"
+  },
+  "mdCopy": {
+    "message": "Markdown kopyala"
+  },
+  "mdCopied": {
+    "message": "Kopyalandı"
+  },
+  "mdImage": {
+    "message": "[görsel]"
+  },
+  "mdDesign": {
+    "message": "[tasarım]"
+  },
+  "mdCredit": {
+    "message": "{ai} kaynağından Gofio Design’ın {name} uzantısıyla dönüştürüldü"
   }
 }

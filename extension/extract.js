@@ -33,6 +33,8 @@
       selector: '[data-user-message-bubble], [data-response-body], [data-message-author-role]',
       role: (el) =>
         el.matches('[data-user-message-bubble], [data-message-author-role="user"]') ? 'user' : 'assistant',
+      // Los turnos antiguos llegan con retraso al subir (modo Work, conversaciones largas)
+      settle: 4000,
       title: (t) => t.replace(/\s*[-|–]\s*ChatGPT\s*$/i, '').replace(/^ChatGPT\s*[-|–]\s*/i, '')
     },
     {
@@ -139,6 +141,10 @@
     'message-actions', 'mat-icon', '.cdk-visually-hidden', 'source-footnote', 'sources-carousel'
   ].join(',');
 
+  // Bloques de código: <pre>, y también los de ChatGPT que ya no usan <pre>
+  // (div[data-code-block] > cabecera + div[data-code-block-source] > code)
+  const CODE_BOX = 'pre, [data-code-block]:not(:has(pre)) [data-code-block-source]';
+
   function codeText(pre) {
     const lines = pre.querySelectorAll('.cm-line');
     if (lines.length) return [...lines].map((l) => l.textContent).join('\n');
@@ -152,8 +158,12 @@
       (n) => n && /(?:^|\s)(?:language|lang)-([\w+#-]+)/.test(n.className || '')
     );
     if (withClass) return withClass.className.match(/(?:^|\s)(?:language|lang)-([\w+#-]+)/)[1];
-    const dl = pre.closest('[data-language]')?.getAttribute('data-language');
-    if (dl) return dl;
+    const dl = (pre.closest('[data-language]') || pre.querySelector('[data-language]'))?.getAttribute('data-language');
+    if (dl) return dl === 'plaintext' ? 'text' : dl;
+    // ChatGPT: el nombre va en la cabecera del bloque, varios niveles por encima
+    const head = [...(pre.closest('[data-code-block]')?.children || [])].find((n) => !n.contains(pre));
+    const name = head?.textContent.trim() || '';
+    if (/^[A-Za-z][\w+#.-]{0,15}$/.test(name)) return name.toLowerCase();
     // Cabecera con el nombre del lenguaje (ChatGPT, Claude, Gemini…)
     let box = pre.parentElement;
     for (let i = 0; i < 4 && box; i++, box = box.parentElement) {
@@ -168,7 +178,7 @@
 
   function cleanNode(source) {
     // Datos que hay que leer del nodo original (renderizado) antes de clonar
-    const origPres = [...source.querySelectorAll('pre')];
+    const origPres = [...source.querySelectorAll(CODE_BOX)];
     const codes = origPres.map((p) => ({ text: codeText(p), lang: codeLang(p) }));
     const origImgs = [...source.querySelectorAll('img')];
     const imgs = origImgs.map((img) => ({
@@ -179,7 +189,7 @@
     const node = source.cloneNode(true);
 
     // Código: sustituir por un <pre><code> limpio
-    [...node.querySelectorAll('pre')].forEach((pre, i) => {
+    [...node.querySelectorAll(CODE_BOX)].forEach((pre, i) => {
       const info = codes[i];
       if (!info) return;
       const clean = document.createElement('pre');
@@ -190,11 +200,13 @@
       // Si el <pre> está dentro de una caja con cabecera/botones, reemplazar la caja
       let target = pre;
       const box = pre.parentElement;
-      if (box && box !== node && box.querySelectorAll('pre').length === 1 &&
+      const block = pre.closest('[data-code-block]');
+      if (block && block !== node && node.contains(block)) target = block;
+      else if (box && box !== node && box.querySelectorAll(CODE_BOX).length === 1 &&
           box.textContent.trim().length - pre.textContent.trim().length < 40) {
         target = box;
         const box2 = box.parentElement;
-        if (box2 && box2 !== node && box2.querySelectorAll('pre').length === 1 &&
+        if (box2 && box2 !== node && box2.querySelectorAll(CODE_BOX).length === 1 &&
             box2.textContent.trim().length - pre.textContent.trim().length < 40) target = box2;
       }
       target.replaceWith(clean);
@@ -244,8 +256,12 @@
     return document.scrollingElement;
   }
 
+  // Lo que no se pinta (display:none…) no cuenta: ChatGPT deja montada, oculta,
+  // la conversación anterior al cambiar entre Chat, Work y Codex.
+  const rendered = (el) => el.checkVisibility?.() !== false;
+
   function currentItems() {
-    const all = [...document.querySelectorAll(adapter.selector)];
+    const all = [...document.querySelectorAll(adapter.selector)].filter(rendered);
     // quitar coincidencias anidadas
     return all.filter((el) => !all.some((o) => o !== el && o.contains(el)));
   }
@@ -279,14 +295,17 @@
     const scroller = scrollParent(first);
     const startTop = scroller.scrollTop;
 
-    // 1. Subir hasta arriba para que carguen los mensajes antiguos
-    let lastHeight = -1, stable = 0;
-    for (let i = 0; i < 40 && stable < 2; i++) {
+    // 1. Subir hasta arriba para que carguen los mensajes antiguos, hasta que
+    // nada cambie durante `settle` ms (ChatGPT tarda más de 2 s en cargar
+    // los primeros turnos)
+    const settle = adapter.settle || 1200;
+    let last = '', quiet = 0;
+    for (let i = 0; i < 60 && quiet < settle; i++) {
       scroller.scrollTop = 0;
-      await sleep(600);
-      const h = scroller.scrollHeight;
-      stable = h === lastHeight ? stable + 1 : 0;
-      lastHeight = h;
+      await sleep(500);
+      const now = `${scroller.scrollHeight}|${currentItems().length}`;
+      quiet = now === last ? quiet + 500 : 0;
+      last = now;
     }
 
     // 2. Bajar por tramos recogiendo los mensajes (por si se desmontan)
@@ -531,7 +550,7 @@
   }
 
   // c) Cualquier otra página: contenido principal
-  const main = document.querySelector('main article, article, main, [role="main"]') || document.body;
+  const main = [...document.querySelectorAll('main article, article, main, [role="main"]')].find(rendered) || document.body;
   const wrap = main.cloneNode(true);
   wrap.querySelectorAll('header, footer, aside, nav, [role="navigation"], [role="banner"], [role="contentinfo"]').forEach((n) => n.remove());
   document.body.appendChild(wrap);

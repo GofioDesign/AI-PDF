@@ -18,6 +18,7 @@ extension/
                     Si no encuentra mensajes: insignia «!» roja 4 s. Bienvenida al instalar o al actualizar desde 1.x.
   extract.js        se inyecta en la página; su valor final (una promesa) es lo que recibe el service worker
   print/            vista de impresión: print.html|css|js (saneado propio del HTML, opciones, avisos)
+                    y markdown.js: toMarkdown(main#doc, opts) → .md de lo que se ve (botones «Descargar .md» y «Copiar Markdown»)
   lib/              highlight.js (+ licencia) y su tema github
   welcome/          bienvenida: cómo fijar el icono y usarlo
   _locales/         15 idiomas, GENERADOS por tools/locales.py
@@ -38,6 +39,7 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 - `ADAPTERS`: uno por sitio con `match` (regex de host o función), `selector` de los nodos de mensaje, `role(el)` → `user`/`assistant`, `content(el)` opcional y `title(t)` para limpiar el título de la pestaña.
   - Probados a fondo: **ChatGPT, Claude (incluidas conversaciones largas), Gemini y Copilot**.
+  - **ChatGPT** (2.1.3): modos Chat, Work y Codex (selector «ChatGPT/Codex» y conmutador Chat/Work), mismo DOM. Al cambiar de modo ChatGPT deja la conversación anterior **montada y oculta** en otro `<main>`: `currentItems` y el contenido principal solo cuentan nodos con `checkVisibility()`. Los primeros turnos llegan >2 s después de subir arriba: `settle: 4000` (ms sin cambios antes de recorrer). Bloques de código `div[data-code-block]`, a veces sin `<pre>` (`CODE_BOX`).
   - **Perplexity** (2.1.2): pregunta en `[data-message-bubble]`, respuesta en `.prose`. Las tablas tienen una cabecera fija clonada (`[aria-hidden="true"]:has(table)`) que solo existe mientras la tabla está a la vista: la clave de cada mensaje (`keyText`) se calcula sin lo que `cleanNode` quita, para que no cambie con el scroll. Probado con un turno.
   - Con adaptador pero sin probar a fondo: DeepSeek, Grok, Le Chat.
   - **Copilot** (2.1.1): copilot.microsoft.com → copilot.com, que manda al chat de `copilot.cloud.microsoft` (o `m365.cloud.microsoft/chat`); exige sesión. Interfaz Fluent (`.fai-UserMessage__message`, `[data-testid="markdown-reply"]`) en una lista **virtual** que solo monta ~7 turnos y reutiliza nodos: el adaptador da `key` (por `data-virtualizer-key`, gana la última lectura), `order` (por `data-virtualizer-index`) y `step` (salta al final del último turno montado). Solo carga si la pestaña está visible.
@@ -52,6 +54,7 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 - Opciones (guardadas en `storage`): mostrar mis mensajes, quién habla, compacto, tema oscuro en pantalla, tamaño de letra y **crédito al pie «Generado con IA → PDF · gofiodesign.eu», activado por defecto**.
 - Título editable con un clic.
+- **Markdown** (2.1.3): `toMarkdown` es una función pura sobre la vista ya saneada; respeta mis mensajes, quién habla y título editado; con el crédito activado, en vez del pie añade solo la nota `mdCredit` («Conversión desde {ai} facilitada por {name} de Gofio Design», {name} = `extShortName` enlazado, para que siga al nombre si cambia). Código con ``` y lenguaje, tablas GFM, fórmulas `$…$`/`$$…$$` (del TeX de KaTeX), imágenes `https` como `![]()`, las demás como «[imagen]». El hilo «pasar un chat a otra IA» la reutilizará para el traspaso (usa «Copiar»).
 - Enlace «Más extensiones · Apoya el proyecto» a la página de extensiones de gofiodesign.eu en el idioma del usuario (`moreUrl`; donaciones en paypal.me/gofiodesign).
 - Avisos (`maybeAsk`, todo en `chrome.storage.local`):
   - Valoración **cada 5 usos**; un uso = abrir la vista de impresión.
