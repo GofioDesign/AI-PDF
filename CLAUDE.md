@@ -85,6 +85,8 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 - `node tools/screens/shots.js [idiomas]` genera `store/chrome/vista/<idioma>/01-05.png` con la vista real (stub de `chrome.*`, chats de ejemplo en `T`: español para `es`, inglés para el resto). `python3 tools/screens/pages.py` genera el `README.md` de cada carpeta, la página «Ver capturas» enlazada desde cada descripción (`SHOTS_URL`). Repetir ambos si cambia la vista.
 
+- **OG del repositorio**: `store/og/og.py` → `social-preview-1280x640.png` (también encabeza el README). Imagen social, descripción, web y temas se ponen a mano en GitHub (el proxy de la nube no deja escribir la configuración): pasos en `store/og/LEEME.md`.
+
 ## Novedades al actualizar
 
 - `onInstalled` con `reason: 'update'` (salvo desde la 1.x, que ve la bienvenida) abre `whatsnew/whatsnew.html?from=<anterior>` **en segundo plano** solo si alguna versión posterior a la instalada tiene notas en `tools/news.py`. Un parche sin notas no abre nada.

@@ -1,12 +1,16 @@
 # IA → PDF · MD · IA
 
+![IA → PDF · MD · IA: guarda tus chats con IA en PDF o Markdown, o pásalos a otra IA](store/og/social-preview-1280x640.png)
+
 Extensión de Chrome para **imprimir o guardar en PDF o Markdown tus conversaciones con una IA**, o **pasarlas a otra IA**, en una vista limpia: sin menús, botones ni barras laterales, con el código resaltado, tablas, fórmulas, imágenes y enlaces.
 
 [**Instalar desde la Chrome Web Store**](https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap) · [Descargar el zip](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) · [Política de privacidad](PRIVACY.md)
 
-![Vista de impresión](store/screenshot-3.png)
+![Vista limpia de un chat, lista para imprimir o guardar en PDF, Markdown o .zip](store/chrome/vista/es/01-vista.png)
 
-> *In English:* AI → PDF · MD · AI is a Chrome extension that turns an AI chat (ChatGPT, Claude, Gemini, Copilot and more) into a clean, printable page you can save as PDF. Everything runs locally in your browser. Available in 15 languages.
+[Más capturas, en 15 idiomas](store/chrome/vista/)
+
+> *In English:* AI → PDF · MD · AI is a Chrome extension that turns an AI chat (ChatGPT, Claude, Gemini and more) into a clean page you can print, save as PDF, Markdown or .zip, or pass to another AI to carry on. Everything runs locally in your browser. Available in 15 languages.
 
 ## Funciona con
 
