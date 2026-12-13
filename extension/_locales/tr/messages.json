@@ -189,5 +189,38 @@
   },
   "mdCredit": {
     "message": "{ai} kaynağından Gofio Design’ın {name} uzantısıyla dönüştürüldü"
+  },
+  "newsKicker": {
+    "message": "{v} sürümüne güncellendi"
+  },
+  "newsLead": {
+    "message": "Son sürümünüzden bu yana yenilikler:"
+  },
+  "newsVersion": {
+    "message": "Sürüm {v}"
+  },
+  "newsOff": {
+    "message": "Sonraki güncellemelerde bu sayfayı açma"
+  },
+  "newsAll": {
+    "message": "Tüm değişiklikler GitHub'da"
+  },
+  "newsVersions": {
+    "message": "2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_0": {
+    "message": "<strong>Yeni: sohbeti başka bir yapay zekâya veya moda aktarın.</strong> “Yapay zekâlarım” (uzantı seçenekleri) bölümünde kullandıklarınızı işaretleyin; yazdırma görünümünde düğme olarak çıkar, sohbeti kopyalar ve o yapay zekâyı açar, orada “Sohbeti buraya yapıştır” düğmesi yapıştırır. Hiçbir şey kendiliğinden gönderilmez."
+  },
+  "news_2_1_3": {
+    "message": "<strong>Yeni: Markdown olarak dışa aktarın.</strong> PDF ile aynı seçeneklerle bir .md dosyası indirin veya kopyalayın.\nChatGPT: Work ve Codex modlarında da sohbetin tamamını baştan yükler; kod biçimini ve dilini korur.\nPDF'teki bağlantılar artık altı çizili ve renkli."
+  },
+  "news_2_1_2": {
+    "message": "Perplexity: yanıt artık iki kez görünmüyor ve sorunuz da ekleniyor."
+  },
+  "news_2_1_1": {
+    "message": "Copilot: yeni web sitesinde çalışır ve uzun sohbetleri mesajları tekrarlamadan veya karıştırmadan dolaşır."
+  },
+  "news_2_1_0": {
+    "message": "Claude: “Yapıtı ekle” düğmesiyle yapıtları (belgeler, kod ve tasarımlar) da yazdırır."
   }
 }

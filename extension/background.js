@@ -2,6 +2,7 @@
 
 // Pantalla de bienvenida: al instalar, y al actualizar desde la 1.x
 // (los usuarios de la versión anterior descubren que ahora vale para cualquier IA).
+// En las demás actualizaciones, la página de novedades (si la versión trae notas).
 chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
   // Fecha de instalación (solo en local) para el aviso anual de donación.
   // A quien viene de la 1.x se le cuenta desde esta actualización.
@@ -18,8 +19,39 @@ chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
     } catch (err) {
       console.warn(err);
     }
+  } else if (reason === 'update') {
+    try {
+      await maybeShowNews(previousVersion);
+    } catch (err) {
+      console.warn(err);
+    }
   }
 });
+
+// Novedades al actualizar: solo si alguna versión posterior a la instalada
+// tiene notas (tools/news.py). Un parche sin notas no abre nada. Se abre en
+// segundo plano y el usuario puede desactivarla desde la propia página.
+function isNewer(a, b) {
+  const pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0);
+  }
+  return false;
+}
+
+async function maybeShowNews(previousVersion) {
+  const current = chrome.runtime.getManifest().version;
+  if (!previousVersion || !isNewer(current, previousVersion)) return;
+  const { newsOff } = await chrome.storage.local.get('newsOff');
+  if (newsOff) return;
+  const versions = (chrome.i18n.getMessage('newsVersions') || '').split(',')
+    .filter((v) => v && isNewer(v, previousVersion) && !isNewer(v, current));
+  if (!versions.length) return;
+  await chrome.tabs.create({
+    url: chrome.runtime.getURL(`whatsnew/whatsnew.html?from=${encodeURIComponent(previousVersion)}`),
+    active: false
+  });
+}
 
 async function flashError(tabId) {
   try {

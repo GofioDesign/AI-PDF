@@ -189,5 +189,38 @@
   },
   "mdCredit": {
     "message": "Gofio Design의 {name}(으)로 {ai}에서 변환"
+  },
+  "newsKicker": {
+    "message": "버전 {v}(으)로 업데이트됨"
+  },
+  "newsLead": {
+    "message": "이전 버전 이후 새로워진 점:"
+  },
+  "newsVersion": {
+    "message": "버전 {v}"
+  },
+  "newsOff": {
+    "message": "다음 업데이트부터 이 페이지 열지 않기"
+  },
+  "newsAll": {
+    "message": "GitHub에서 모든 변경 사항 보기"
+  },
+  "newsVersions": {
+    "message": "2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_0": {
+    "message": "<strong>새 기능: 채팅을 다른 AI나 다른 모드로 넘기기.</strong> “내 AI”(확장 프로그램 옵션)에서 사용하는 AI를 선택하면 인쇄 보기에 버튼으로 표시됩니다. 채팅을 복사해 해당 AI를 열고, “여기에 채팅 붙여넣기” 버튼으로 붙여넣습니다. 자동으로 전송되지 않습니다."
+  },
+  "news_2_1_3": {
+    "message": "<strong>새 기능: Markdown으로 내보내기.</strong> PDF와 같은 옵션으로 .md 파일을 다운로드하거나 복사할 수 있습니다.\nChatGPT: Work 및 Codex 모드에서도 대화 전체를 처음부터 불러오며, 코드는 서식과 언어를 유지합니다.\nPDF의 링크가 이제 밑줄과 색으로 표시됩니다."
+  },
+  "news_2_1_2": {
+    "message": "Perplexity: 답변이 더 이상 중복되지 않으며 질문도 함께 포함됩니다."
+  },
+  "news_2_1_1": {
+    "message": "Copilot: 새 웹사이트에서 작동하며, 긴 대화도 메시지가 중복되거나 순서가 바뀌지 않게 불러옵니다."
+  },
+  "news_2_1_0": {
+    "message": "Claude: “아티팩트 포함” 버튼으로 아티팩트(문서, 코드, 디자인)도 인쇄합니다."
   }
 }
