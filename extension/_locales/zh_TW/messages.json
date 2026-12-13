@@ -277,6 +277,21 @@
   "history200": {
     "message": "適用於任何 AI 和任何網站，支援 15 種語言。"
   },
+  "navBack": {
+    "message": "上一步"
+  },
+  "navNext": {
+    "message": "下一步"
+  },
+  "navFinish": {
+    "message": "完成"
+  },
+  "doneTitle": {
+    "message": "一切就緒！"
+  },
+  "doneLead": {
+    "message": "現在你可以把任何聊天儲存為 PDF 或 Markdown，或交給另一個 AI。"
+  },
   "newsKicker": {
     "message": "已更新至 {v} 版"
   },

@@ -127,3 +127,59 @@ footer a { color: var(--blue); text-decoration: none; }
   .steps > li { grid-template-columns: 44px 1fr; }
   .art { grid-column: 1 / -1; }
 }
+
+/* ---------- Asistente: una pantalla por paso ---------- */
+body.wizard .steps { gap: 0; }
+body.wizard .steps > li[hidden], body.wizard .done[hidden] { display: none; }
+body.wizard .steps > li {
+  min-height: 340px; padding: 40px 40px; grid-template-columns: 52px 1fr 320px; gap: 28px;
+  box-shadow: 0 10px 30px rgba(31,35,40,.06);
+}
+body.wizard .steps > li.step-ais { grid-template-columns: 52px 1fr; }
+body.wizard .num { width: 52px; height: 52px; font-size: 22px; }
+body.wizard .text h2 { font-size: 26px; margin-bottom: 10px; }
+body.wizard .text p { font-size: 17px; }
+body.wizard .active { animation: wizIn .28s ease-out; }
+@keyframes wizIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { body.wizard .active { animation: none; } }
+body.wizard:not([data-step="0"]) .lead { display: none; }
+body.wizard:not([data-step="0"]) header { margin-bottom: 24px; }
+
+.wiz-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
+.wiz-btn {
+  font: inherit; font-weight: 700; font-size: 16px; border-radius: 999px; padding: 12px 26px; cursor: pointer;
+  border: 1px solid transparent; transition: filter .15s, background .15s;
+}
+.wiz-btn.primary { background: var(--blue); color: #fff; box-shadow: 0 6px 16px rgba(26,115,232,.25); }
+.wiz-btn.primary:hover { filter: brightness(1.08); }
+.wiz-btn.ghost { background: transparent; color: var(--muted); border-color: var(--line); }
+.wiz-btn.ghost:hover { color: var(--text); background: var(--paper); }
+.wiz-btn.primary::after { content: ' →'; }
+.wiz-btn.ghost::before { content: '← '; }
+.dots { display: flex; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 99px; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: width .2s, background .2s; }
+.dot.past { background: #9cc2f7; }
+.dot.on { width: 28px; background: var(--blue); }
+body[data-step="done"] .wiz-nav { justify-content: flex-start; }
+
+/* Pantalla final: la donación en grande */
+.done-hero {
+  text-align: center; background: var(--paper); border: 1px solid var(--line); border-radius: 24px;
+  padding: 48px 32px 44px; box-shadow: 0 10px 30px rgba(31,35,40,.06);
+}
+.big-heart {
+  width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center;
+  background: #fdecea; color: var(--red); font-size: 44px; line-height: 1;
+}
+.done-hero h2 { margin: 0 0 6px; font-size: 32px; letter-spacing: -.3px; }
+.done-hero .done-lead { margin: 0 auto 18px; font-size: 18px; color: var(--text); max-width: 560px; }
+.done-hero p { margin: 0 auto 22px; max-width: 560px; color: var(--muted); }
+.done-hero .donate-btn { font-size: 20px; padding: 16px 36px; }
+.extras { display: grid; gap: 12px; margin-top: 20px; }
+.extras .tips { margin-top: 0; padding: 16px 22px; }
+.extras summary { cursor: pointer; font-weight: 700; font-size: 16px; }
+.extras details[open] summary { margin-bottom: 8px; }
+
+@media (max-width: 760px) {
+  body.wizard .steps > li { grid-template-columns: 44px 1fr; padding: 26px; }
+}

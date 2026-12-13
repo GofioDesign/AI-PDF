@@ -277,6 +277,21 @@
   "history200": {
     "message": "Her yapay zekâ ve her sitede, 15 dilde çalışır."
   },
+  "navBack": {
+    "message": "Geri"
+  },
+  "navNext": {
+    "message": "İleri"
+  },
+  "navFinish": {
+    "message": "Bitir"
+  },
+  "doneTitle": {
+    "message": "Her şey hazır!"
+  },
+  "doneLead": {
+    "message": "Artık her sohbeti PDF veya Markdown olarak kaydedebilir ya da başka bir yapay zekâya aktarabilirsin."
+  },
   "newsKicker": {
     "message": "{v} sürümüne güncellendi"
   },

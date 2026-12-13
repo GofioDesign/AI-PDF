@@ -34,3 +34,56 @@ renderAiMenu(document.getElementById('aiMenu'));
     more.replaceChildren(before, heart, after.join('♥'));
   }
 }
+
+// ---------------------------------------------------------------------------
+// Asistente: una pantalla por paso (Atrás / Siguiente) y, al finalizar, la
+// pantalla de agradecimiento con la donación en grande.
+// ---------------------------------------------------------------------------
+{
+  const steps = [...document.querySelectorAll('.steps > li')];
+  const done = document.getElementById('done');
+  const screens = [...steps, done];
+  const back = document.getElementById('wizBack');
+  const next = document.getElementById('wizNext');
+  const dots = document.getElementById('wizDots');
+  let cur = 0;
+
+  steps.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'dot';
+    d.setAttribute('aria-label', String(i + 1));
+    d.addEventListener('click', () => show(i));
+    dots.appendChild(d);
+  });
+
+  function show(i, focus = true) {
+    cur = Math.max(0, Math.min(screens.length - 1, i));
+    screens.forEach((s, j) => {
+      s.hidden = j !== cur;
+      s.classList.toggle('active', j === cur);
+    });
+    document.body.dataset.step = cur === screens.length - 1 ? 'done' : String(cur);
+    [...dots.children].forEach((d, j) => {
+      d.classList.toggle('on', j === cur);
+      d.classList.toggle('past', j < cur);
+      d.setAttribute('aria-current', j === cur ? 'step' : 'false');
+    });
+    back.style.visibility = cur === 0 ? 'hidden' : '';
+    const last = cur === steps.length - 1;
+    next.textContent = t(last ? 'navFinish' : 'navNext');
+    next.hidden = cur === screens.length - 1;
+    dots.hidden = cur === screens.length - 1;
+    if (focus) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  back.addEventListener('click', () => show(cur - 1));
+  next.addEventListener('click', () => show(cur + 1));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, select, summary') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' && cur < screens.length - 1) show(cur + 1);
+    if (e.key === 'ArrowLeft' && cur > 0) show(cur - 1);
+  });
+  document.body.classList.add('wizard');
+  show(0, false);
+}

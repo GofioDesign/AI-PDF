@@ -277,6 +277,21 @@
   "history200": {
     "message": "Fonctionne avec toute IA et tout site, en 15 langues."
   },
+  "navBack": {
+    "message": "Retour"
+  },
+  "navNext": {
+    "message": "Suivant"
+  },
+  "navFinish": {
+    "message": "Terminer"
+  },
+  "doneTitle": {
+    "message": "Tout est prêt !"
+  },
+  "doneLead": {
+    "message": "Vous pouvez maintenant enregistrer n’importe quel chat en PDF ou en Markdown, ou le passer à une autre IA."
+  },
   "newsKicker": {
     "message": "Mise à jour vers la version {v}"
   },

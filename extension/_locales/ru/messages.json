@@ -277,6 +277,21 @@
   "history200": {
     "message": "Работает с любым ИИ и любым сайтом, на 15 языках."
   },
+  "navBack": {
+    "message": "Назад"
+  },
+  "navNext": {
+    "message": "Далее"
+  },
+  "navFinish": {
+    "message": "Готово"
+  },
+  "doneTitle": {
+    "message": "Всё готово!"
+  },
+  "doneLead": {
+    "message": "Теперь можно сохранить любой чат в PDF или Markdown или передать его другому ИИ."
+  },
   "newsKicker": {
     "message": "Обновлено до версии {v}"
   },

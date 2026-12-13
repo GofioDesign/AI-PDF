@@ -103,42 +103,54 @@
       </li>
     </ol>
 
-    <section class="tips">
-      <h3 data-i18n="tipsTitle"></h3>
-      <ul>
-        <li data-i18n="tipShortcut"></li>
-        <li data-i18n="tipSelection"></li>
-        <li data-i18n="tipOther"></li>
-        <li data-i18n="tipOptions"></li>
-      </ul>
+    <section class="done" id="done" hidden>
+      <div class="done-hero">
+        <div class="big-heart" aria-hidden="true">♥</div>
+        <h2 data-i18n="doneTitle"></h2>
+        <p class="done-lead" data-i18n="doneLead"></p>
+        <p data-i18n="donateText"></p>
+        <a class="donate-btn" id="donateLink" target="_blank" rel="noopener"><span class="heart" aria-hidden="true">♥</span> <span data-i18n="donateButton"></span></a>
+      </div>
+      <div class="extras">
+      <details class="tips">
+        <summary data-i18n="tipsTitle"></summary>
+        <ul>
+          <li data-i18n="tipShortcut"></li>
+          <li data-i18n="tipSelection"></li>
+          <li data-i18n="tipOther"></li>
+          <li data-i18n="tipOptions"></li>
+        </ul>
+      </details>
+
+      <details class="tips roadmap">
+        <summary data-i18n="roadmapTitle"></summary>
+        <ul>
+          <li data-i18n="roadmap1"></li>
+          <li data-i18n="roadmap2"></li>
+          <li data-i18n="roadmap3"></li>
+        </ul>
+        <p><a href="https://github.com/GofioDesign/AI-PDF/issues" target="_blank" rel="noopener" data-i18n="roadmapIdeas"></a></p>
+      </details>
+
+      <details class="tips history">
+        <summary data-i18n="historyTitle"></summary>
+        <ul>
+          <li><strong>2.2.0</strong> · <span data-i18n="history220"></span></li>
+          <li><strong>2.1.3</strong> · <span data-i18n="history213"></span></li>
+          <li><strong>2.1.2</strong> · <span data-i18n="history212"></span></li>
+          <li><strong>2.1.1</strong> · <span data-i18n="history211"></span></li>
+          <li><strong>2.1.0</strong> · <span data-i18n="history210"></span></li>
+          <li><strong>2.0.0</strong> · <span data-i18n="history200"></span></li>
+        </ul>
+      </details>
+      </div>
     </section>
 
-    <section class="tips roadmap">
-      <h3 data-i18n="roadmapTitle"></h3>
-      <ul>
-        <li data-i18n="roadmap1"></li>
-        <li data-i18n="roadmap2"></li>
-        <li data-i18n="roadmap3"></li>
-      </ul>
-      <p><a href="https://github.com/GofioDesign/AI-PDF/issues" target="_blank" rel="noopener" data-i18n="roadmapIdeas"></a></p>
-    </section>
-
-    <details class="tips history">
-      <summary data-i18n="historyTitle"></summary>
-      <ul>
-        <li><strong>2.2.0</strong> · <span data-i18n="history220"></span></li>
-        <li><strong>2.1.3</strong> · <span data-i18n="history213"></span></li>
-        <li><strong>2.1.2</strong> · <span data-i18n="history212"></span></li>
-        <li><strong>2.1.1</strong> · <span data-i18n="history211"></span></li>
-        <li><strong>2.1.0</strong> · <span data-i18n="history210"></span></li>
-        <li><strong>2.0.0</strong> · <span data-i18n="history200"></span></li>
-      </ul>
-    </details>
-
-    <section class="donate">
-      <p data-i18n="donateText"></p>
-      <a class="donate-btn" id="donateLink" target="_blank" rel="noopener"><span class="heart" aria-hidden="true">♥</span> <span data-i18n="donateButton"></span></a>
-    </section>
+    <nav class="wiz-nav" id="wizNav">
+      <button type="button" class="wiz-btn ghost" id="wizBack" data-i18n="navBack"></button>
+      <div class="dots" id="wizDots"></div>
+      <button type="button" class="wiz-btn primary" id="wizNext" data-i18n="navNext"></button>
+    </nav>
 
     <footer>
       <p data-i18n="welcomePrivacy"></p>
