@@ -346,19 +346,20 @@ function initMarkdown() {
 const SEND = { aiTargets: [], reuseTab: true, handoff: true };
 let sendOpts = { ...SEND };
 
-function handoffText(tg) {
-  const md = markdown();
-  if (!sendOpts.handoff) return md;
-  return `${t(tg.code ? 'handoffCode' : 'handoffPrompt').replace('{ai}', currentSite || 'IA')}\n\n${md}`;
+// La instrucción va aparte: si el chat es largo, la IA recibe el .md limpio
+// como adjunto y la instrucción escrita en su cuadro de texto
+function handoffPrompt(tg) {
+  return sendOpts.handoff ? t(tg.code ? 'handoffCode' : 'handoffPrompt').replace('{ai}', currentSite || 'IA') : '';
 }
 
 async function sendTo(tg) {
   const status = document.getElementById('sendStatus');
-  const text = handoffText(tg);
-  try { await navigator.clipboard.writeText(text); } catch (err) { console.warn(err); }
+  const md = markdown();
+  const prompt = handoffPrompt(tg);
+  try { await navigator.clipboard.writeText(prompt ? `${prompt}\n\n${md}` : md); } catch (err) { console.warn(err); }
   let res = 'error';
   try {
-    res = await chrome.runtime.sendMessage({ type: 'transfer', target: tg.id, text, reuse: sendOpts.reuseTab, fileName: fileName() });
+    res = await chrome.runtime.sendMessage({ type: 'transfer', target: tg.id, md, prompt, reuse: sendOpts.reuseTab, fileName: fileName() });
   } catch (err) { console.warn(err); }
   status.textContent = t(res === 'button' ? 'sentButton' : 'sentClipboard').replace('{ai}', tg.name);
 }

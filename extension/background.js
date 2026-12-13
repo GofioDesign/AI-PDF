@@ -134,7 +134,7 @@ chrome.action.onClicked.addListener(async (tab) => {
 // ---------------------------------------------------------------------------
 
 // Se ejecuta en la página de la IA (aislado de sus scripts)
-function pasteButton(text, o) {
+function pasteButton(md, prompt, o) {
   const ID = 'ai-pdf-paste';
   document.getElementById(ID)?.remove();
   const visible = (el) => {
@@ -186,31 +186,43 @@ function pasteButton(text, o) {
   place();
 
   root.querySelector('.x').addEventListener('click', stop);
+  // Escribe texto en el cuadro, sea textarea o editor enriquecido
+  const insertText = async (str) => {
+    if (input instanceof HTMLTextAreaElement || input instanceof HTMLInputElement) {
+      const proto = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, 'value').set.call(input, (input.value ? `${input.value}\n\n` : '') + str);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
+    const dt = new DataTransfer();
+    dt.setData('text/plain', str);
+    const before = input.textContent.length;
+    input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+    // Editores que no atienden un pegado sintético (algunos, como el de
+    // Gemini, lo procesan un instante después: se espera antes de insertar)
+    await new Promise((r) => setTimeout(r, 300));
+    if (input.isConnected && input.textContent.length === before) {
+      input.focus();
+      document.execCommand('insertText', false, str);
+    }
+  };
   go.addEventListener('click', async () => {
     input = find() || input;
     if (!input) return;
     input.focus();
-    const asFile = text.length > o.fileOver;
-    const dt = new DataTransfer();
-    if (asFile) dt.items.add(new File([text], o.fileName, { type: 'text/markdown' }));
-    else dt.setData('text/plain', text);
-    const paste = () => input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
-    if (asFile) {
-      paste();
-    } else if (input instanceof HTMLTextAreaElement || input instanceof HTMLInputElement) {
-      const proto = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      Object.getOwnPropertyDescriptor(proto, 'value').set.call(input, (input.value ? `${input.value}\n\n` : '') + text);
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-    } else {
-      const before = input.textContent.length;
-      paste();
-      // Editores que no atienden un pegado sintético (algunos, como el de
-      // Gemini, lo procesan un instante después: se espera antes de insertar)
-      await new Promise((r) => setTimeout(r, 300));
-      if (input.isConnected && input.textContent.length === before) {
+    if (md.length > o.fileOver) {
+      // Chat largo: el .md va limpio como adjunto y la instrucción, en el cuadro
+      const dt = new DataTransfer();
+      dt.items.add(new File([md], o.fileName, { type: 'text/markdown' }));
+      input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+      if (prompt) {
+        await new Promise((r) => setTimeout(r, 300));
+        input = find() || input;
         input.focus();
-        document.execCommand('insertText', false, text);
+        await insertText(prompt);
       }
+    } else {
+      await insertText(prompt ? `${prompt}\n\n${md}` : md);
     }
     stop();
   });
@@ -251,7 +263,7 @@ async function transfer(msg, sender) {
     await chrome.scripting.executeScript({
       target: { tabId: tab.id },
       func: pasteButton,
-      args: [msg.text, {
+      args: [msg.md, msg.prompt || '', {
         selectors: [...(tg.input || []), ...AI_INPUT_FALLBACK],
         label: chrome.i18n.getMessage('pasteHere'),
         close: chrome.i18n.getMessage('pasteClose'),
