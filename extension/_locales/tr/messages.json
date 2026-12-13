@@ -211,6 +211,12 @@
   "threadsTitle": {
     "message": "Projenin başlıkları"
   },
+  "pickAll": {
+    "message": "Tümü"
+  },
+  "pickNone": {
+    "message": "Hiçbiri"
+  },
   "sendTo": {
     "message": "Gönder:"
   },

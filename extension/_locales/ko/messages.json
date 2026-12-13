@@ -211,6 +211,12 @@
   "threadsTitle": {
     "message": "프로젝트 스레드"
   },
+  "pickAll": {
+    "message": "모두"
+  },
+  "pickNone": {
+    "message": "없음"
+  },
   "sendTo": {
     "message": "보내기:"
   },

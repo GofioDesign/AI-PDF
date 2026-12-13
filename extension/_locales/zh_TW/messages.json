@@ -211,6 +211,12 @@
   "threadsTitle": {
     "message": "專案討論串"
   },
+  "pickAll": {
+    "message": "全部"
+  },
+  "pickNone": {
+    "message": "無"
+  },
   "sendTo": {
     "message": "傳送到："
   },

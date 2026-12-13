@@ -123,7 +123,24 @@ main#doc {
 
 body.no-prompts .msg.user { display: none; }
 body.no-labels .msg .who { display: none; }
-body.no-branches .branches, body.no-threads .threads { display: none; }
+/* Desplegable de hilos y ramas */
+.pickers { display: contents; }
+.pick { position: relative; font-size: 13px; }
+.pick summary { cursor: pointer; list-style: none; padding: 2px 10px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; }
+.pick summary::-webkit-details-marker { display: none; }
+.pick summary::after { content: ' ▾'; }
+.pick-menu {
+  position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: 260px; max-width: min(420px, 90vw);
+  max-height: 60vh; overflow: auto; background: var(--bg, #fff); color: inherit; border: 1px solid var(--line, #d0d7de);
+  border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.15); padding: 8px;
+}
+.pick-all { display: flex; gap: 6px; padding: 2px 4px 8px; border-bottom: 1px solid var(--line, #d0d7de); margin-bottom: 4px; }
+.pick-all button { font: inherit; font-size: 12px; font-weight: 600; color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.pick-menu label { display: flex; gap: 8px; align-items: flex-start; padding: 4px; border-radius: 6px; cursor: pointer; }
+.pick-menu label:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.pick-menu label span { overflow-wrap: anywhere; }
+.extra[hidden], .extra-group[hidden] { display: none; }
+@media print { .pick { display: none; } }
 .extra { margin-top: 36px; border-top: 2px solid var(--line, #d0d7de); padding-top: 8px; }
 .extra-title { font-size: 1.15em; margin: 12px 0 4px; }
 .extra-head { font-size: .95em; color: var(--muted, #57606a); margin: 22px 0 10px; }

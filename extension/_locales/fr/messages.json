@@ -211,6 +211,12 @@
   "threadsTitle": {
     "message": "Fils du projet"
   },
+  "pickAll": {
+    "message": "Tous"
+  },
+  "pickNone": {
+    "message": "Aucun"
+  },
   "sendTo": {
     "message": "Envoyer à :"
   },

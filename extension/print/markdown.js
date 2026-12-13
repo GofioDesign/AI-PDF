@@ -157,8 +157,7 @@
     if (meta) out.push(`*${inline(meta).trim()}*`);
     for (const msg of doc.querySelectorAll('section.msg, .extra-title, .extra-head')) {
       // Hilos o ramas ocultos con su opción: fuera
-      const extra = msg.closest('.extra');
-      if (extra && getComputedStyle(extra).display === 'none') continue;
+      if (msg.closest('.extra[hidden], .extra-group[hidden]')) continue;
       if (!msg.matches('section.msg')) {
         out.push(`${msg.matches('.extra-title') ? '##' : '###'} ${esc(msg.textContent.trim())}`);
         continue;

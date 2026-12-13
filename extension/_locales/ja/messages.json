@@ -211,6 +211,12 @@
   "threadsTitle": {
     "message": "プロジェクトのスレッド"
   },
+  "pickAll": {
+    "message": "すべて"
+  },
+  "pickNone": {
+    "message": "なし"
+  },
   "sendTo": {
     "message": "送信先："
   },

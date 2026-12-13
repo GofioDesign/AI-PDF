@@ -211,6 +211,12 @@
   "threadsTitle": {
     "message": "项目线程"
   },
+  "pickAll": {
+    "message": "全部"
+  },
+  "pickNone": {
+    "message": "无"
+  },
   "sendTo": {
     "message": "发送到："
   },

@@ -63,13 +63,11 @@ function sanitize(html) {
 // ---------------------------------------------------------------------------
 // Opciones (se recuerdan entre usos)
 // ---------------------------------------------------------------------------
-const OPTS = { prompts: true, labels: true, branches: true, threads: true, compact: false, dark: false, credit: true, font: 'normal' };
+const OPTS = { prompts: true, labels: true, compact: false, dark: false, credit: true, font: 'normal' };
 
 function applyOpts(o) {
   document.body.classList.toggle('no-prompts', !o.prompts);
   document.body.classList.toggle('no-labels', !o.labels);
-  document.body.classList.toggle('no-branches', !o.branches);
-  document.body.classList.toggle('no-threads', !o.threads);
   document.body.classList.toggle('compact', o.compact);
   document.body.classList.toggle('dark', o.dark);
   document.body.classList.toggle('no-credit', !o.credit);
@@ -84,7 +82,7 @@ let currentSite = '';
 async function initOpts() {
   let o = { ...OPTS };
   try { o = { ...OPTS, ...(await chrome.storage.local.get(OPTS)) }; } catch {}
-  const map = { optPrompts: 'prompts', optLabels: 'labels', optCompact: 'compact', optDark: 'dark', optCredit: 'credit', optBranches: 'branches', optThreads: 'threads' };
+  const map = { optPrompts: 'prompts', optLabels: 'labels', optCompact: 'compact', optDark: 'dark', optCredit: 'credit' };
   for (const [id, key] of Object.entries(map)) {
     const el = document.getElementById(id);
     el.checked = o[key];
@@ -178,6 +176,53 @@ function renderArtifact(a) {
 }
 
 // ---------------------------------------------------------------------------
+// Desplegable de hilos o ramas: «Todos», «Ninguno» y una casilla por cada uno.
+// Lo que se desmarca se oculta en la vista, el PDF, el .md y el .zip.
+// ---------------------------------------------------------------------------
+function picker(label, names, items, section) {
+  const det = document.createElement('details');
+  det.className = 'pick';
+  const sum = document.createElement('summary');
+  det.appendChild(sum);
+  const menu = document.createElement('div');
+  menu.className = 'pick-menu';
+  const row = document.createElement('div');
+  row.className = 'pick-all';
+  const boxes = [];
+  const update = () => {
+    const on = boxes.filter((b) => b.checked).length;
+    boxes.forEach((b, i) => { items[i].hidden = !b.checked; });
+    section.hidden = !on;
+    sum.textContent = `${label} (${on}/${boxes.length})`;
+  };
+  for (const [key, val] of [['pickAll', true], ['pickNone', false]]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = t(key);
+    b.addEventListener('click', () => { boxes.forEach((x) => { x.checked = val; }); update(); });
+    row.appendChild(b);
+  }
+  menu.appendChild(row);
+  names.forEach((name) => {
+    const l = document.createElement('label');
+    const c = document.createElement('input');
+    c.type = 'checkbox';
+    c.checked = true;
+    c.addEventListener('change', update);
+    boxes.push(c);
+    const span = document.createElement('span');
+    span.textContent = name;
+    l.append(c, span);
+    menu.appendChild(l);
+  });
+  det.appendChild(menu);
+  // Cerrar al pulsar fuera
+  document.addEventListener('click', (e) => { if (det.open && !det.contains(e.target)) det.open = false; });
+  document.getElementById('pickers').appendChild(det);
+  update();
+}
+
+// ---------------------------------------------------------------------------
 // Render
 // ---------------------------------------------------------------------------
 function render(data) {
@@ -226,31 +271,37 @@ function render(data) {
   const mdHtml = (md) => (window.marked ? marked.parse(md || '', { gfm: true })
     .replace(/<pre><code class="language-([\w+#-]+)">/g, '<pre data-lang="$1"><code>') : '');
   for (const m of data.messages) box.appendChild(messageBox(m, mdHtml));
-  // Hilos (proyectos de Claude Code) y ramas (al editar o regenerar), al final
-  const extra = (kind, title, groups) => {
+  // Hilos (proyectos de Claude Code) y ramas (al editar o regenerar), al final,
+  // con un desplegable para elegir cuáles: todos, ninguno o uno a uno
+  const extra = (kind, title, label, groups) => {
     const sec = document.createElement('section');
     sec.className = `extra ${kind}`;
     const h = document.createElement('h2');
     h.className = 'extra-title';
     h.textContent = title;
     sec.appendChild(h);
-    for (const g of groups) {
+    const items = groups.map((g) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'extra-group';
       const head = document.createElement('h3');
       head.className = 'extra-head';
       head.textContent = g.head;
-      sec.appendChild(head);
-      for (const m of g.messages) sec.appendChild(messageBox(m, mdHtml));
-    }
+      wrap.appendChild(head);
+      for (const m of g.messages) wrap.appendChild(messageBox(m, mdHtml));
+      sec.appendChild(wrap);
+      return wrap;
+    });
     box.appendChild(sec);
+    picker(label, groups.map((g) => g.head), items, sec);
   };
   if (data.threads?.length) {
-    extra('threads', t('threadsTitle'), data.threads.map((th) => ({ head: th.title, messages: th.messages })));
-  } else document.getElementById('optThreads').closest('label').hidden = true;
+    extra('threads', t('threadsTitle'), t('optThreads'), data.threads.map((th) => ({ head: th.title, messages: th.messages })));
+  }
   if (data.branches?.length) {
-    extra('branches', t('branchesTitle'), data.branches.map((b, i) => ({
+    extra('branches', t('branchesTitle'), t('optBranches'), data.branches.map((b, i) => ({
       head: t('branchHead').replace('{n}', String(i + 2)).replace('{from}', String(b.from)), messages: b.messages
     })));
-  } else document.getElementById('optBranches').closest('label').hidden = true;
+  }
   if (data.mode !== 'chat') document.getElementById('optPrompts').closest('label').hidden = true;
   // Página propia de un diseño: en papel, solo sus páginas (sin cabecera)
   if (data.mode === 'artifact' && data.messages.every((m) => m.boards?.length)) document.body.classList.add('only-boards');

@@ -211,6 +211,12 @@
   "threadsTitle": {
     "message": "Hilos del proyecto"
   },
+  "pickAll": {
+    "message": "Todos"
+  },
+  "pickNone": {
+    "message": "Ninguno"
+  },
   "sendTo": {
     "message": "Pasar a:"
   },

@@ -211,6 +211,12 @@
   "threadsTitle": {
     "message": "Ветки обсуждения проекта"
   },
+  "pickAll": {
+    "message": "Все"
+  },
+  "pickNone": {
+    "message": "Ни одного"
+  },
   "sendTo": {
     "message": "Передать в:"
   },

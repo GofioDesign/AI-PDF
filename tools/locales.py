@@ -12,7 +12,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
-        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint', 'optBranches', 'branchesTitle', 'branchHead', 'optThreads', 'threadsTitle',
+        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint', 'optBranches', 'branchesTitle', 'branchHead', 'optThreads', 'threadsTitle', 'pickAll', 'pickNone',
         'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote', 'step3Send', 'stepAisPanel', 'openAisPanel', 'aisHere', 'panelDone', 'step2Typing']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
@@ -587,6 +587,16 @@ THREADS = {
 }
 for _lang, _t in THREADS.items():
     L[_lang].update(zip(['optThreads', 'threadsTitle'], _t))
+
+# Desplegable de hilos y ramas (2.2.7)
+PICK = {
+  'es': ('Todos', 'Ninguno'), 'en': ('All', 'None'), 'fr': ('Tous', 'Aucun'), 'de': ('Alle', 'Keine'),
+  'it': ('Tutti', 'Nessuno'), 'pt_BR': ('Todos', 'Nenhum'), 'pt_PT': ('Todos', 'Nenhum'), 'nl': ('Alle', 'Geen'),
+  'pl': ('Wszystkie', 'Żadne'), 'tr': ('Tümü', 'Hiçbiri'), 'ru': ('Все', 'Ни одного'), 'ja': ('すべて', 'なし'),
+  'ko': ('모두', '없음'), 'zh_CN': ('全部', '无'), 'zh_TW': ('全部', '無'),
+}
+for _lang, _t in PICK.items():
+    L[_lang].update(zip(['pickAll', 'pickNone'], _t))
 
 # Nota final del .md (con el crédito activado): {ai} = la IA o web de origen,
 # {name} = el nombre corto de la extensión (enlazado), para que cambie solo con él
