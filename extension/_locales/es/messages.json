@@ -206,7 +206,7 @@
     "message": "2.1.3,2.1.2,2.1.1,2.1.0"
   },
   "news_2_1_3": {
-    "message": "<strong>Nuevo: exporta a Markdown.</strong> Descarga un archivo .md o cópialo, con las mismas opciones que el PDF.\nChatGPT: carga la conversación entera desde el principio, también en los modos Work y Codex, y el código sale con su formato y lenguaje."
+    "message": "<strong>Nuevo: exporta a Markdown.</strong> Descarga un archivo .md o cópialo, con las mismas opciones que el PDF.\nChatGPT: carga la conversación entera desde el principio, también en los modos Work y Codex, y el código sale con su formato y lenguaje.\nLos enlaces del PDF salen subrayados y en color."
   },
   "news_2_1_2": {
     "message": "Perplexity: la respuesta ya no sale repetida y se incluye tu pregunta."

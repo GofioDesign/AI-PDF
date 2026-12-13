@@ -206,7 +206,7 @@
     "message": "2.1.3,2.1.2,2.1.1,2.1.0"
   },
   "news_2_1_3": {
-    "message": "<strong>新功能：匯出為 Markdown。</strong>可下載 .md 檔案或複製內容，選項與 PDF 相同。\nChatGPT：在 Work 和 Codex 模式下也會從頭載入整段對話，程式碼保留格式和語言。"
+    "message": "<strong>新功能：匯出為 Markdown。</strong>可下載 .md 檔案或複製內容，選項與 PDF 相同。\nChatGPT：在 Work 和 Codex 模式下也會從頭載入整段對話，程式碼保留格式和語言。\nPDF 中的連結現在會加上底線並以彩色顯示。"
   },
   "news_2_1_2": {
     "message": "Perplexity：回答不再重複出現，並會包含你的問題。"
