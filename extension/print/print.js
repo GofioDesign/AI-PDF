@@ -396,7 +396,9 @@ function render(data) {
 // Avisos de donación (1 vez por cada año desde la instalación) y de valoración
 // (cada 5 usos). Todo se cuenta en local: nada sale del navegador.
 // ---------------------------------------------------------------------------
-const REVIEW_URL = 'https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap/reviews';
+const REVIEW_URL = location.protocol === 'moz-extension:'
+  ? 'https://addons.mozilla.org/firefox/addon/ia-pdf-md-ia/reviews/'
+  : 'https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap/reviews';
 const YEAR_MS = 365.25 * 24 * 3600 * 1000;
 
 async function maybeAsk() {

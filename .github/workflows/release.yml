@@ -11,6 +11,7 @@ on:
       - CHROMEWEBSTORE.md
       - build.sh
       - tools/release_notes.py
+      - tools/firefox.py
       - .github/workflows/release.yml
   workflow_dispatch:
 
@@ -51,8 +52,14 @@ jobs:
         if: steps.exists.outputs.skip == 'false'
         run: |
           ./build.sh
-          unzip -l "dist/ia-pdf-md-ia-${{ steps.v.outputs.version }}.zip" | grep -q ' manifest.json$' \
-            || { echo "::error::El zip no tiene manifest.json en la raíz"; exit 1; }
+          for z in "dist/ia-pdf-md-ia-${{ steps.v.outputs.version }}.zip" "dist/ia-pdf-md-ia-${{ steps.v.outputs.version }}-firefox.zip"; do
+            unzip -l "$z" | grep -q ' manifest.json$' \
+              || { echo "::error::$z no tiene manifest.json en la raíz"; exit 1; }
+          done
+
+      - name: Comprobar el zip de Firefox (web-ext lint)
+        if: steps.exists.outputs.skip == 'false'
+        run: npx --yes web-ext@10 lint --source-dir dist/firefox --self-hosted=false
 
       - name: Notas del release
         if: steps.exists.outputs.skip == 'false'
@@ -65,6 +72,7 @@ jobs:
         run: |
           gh release create "${{ steps.v.outputs.tag }}" \
             "dist/ia-pdf-md-ia-${{ steps.v.outputs.version }}.zip" \
+            "dist/ia-pdf-md-ia-${{ steps.v.outputs.version }}-firefox.zip" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "IA → PDF · MD · IA ${{ steps.v.outputs.version }}" \

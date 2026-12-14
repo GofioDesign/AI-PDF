@@ -316,6 +316,9 @@
   "historyTitle": {
     "message": "버전 기록"
   },
+  "history230": {
+    "message": "이제 Firefox에서도 사용할 수 있습니다."
+  },
   "history2210": {
     "message": "보기, PDF, .md에 클릭할 수 있는 목차."
   },

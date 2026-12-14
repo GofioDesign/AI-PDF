@@ -316,6 +316,9 @@
   "historyTitle": {
     "message": "Historique des versions"
   },
+  "history230": {
+    "message": "Désormais aussi pour Firefox."
+  },
   "history2210": {
     "message": "Sommaire cliquable dans la vue, le PDF et le .md."
   },

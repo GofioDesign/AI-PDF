@@ -21,5 +21,8 @@ out += [
     f"**Descarga:** `ia-pdf-md-ia-{version}.zip` (abajo, en *Assets*). "
     "Es el paquete para la Chrome Web Store; para instalarlo a mano, descomprímelo y "
     "cárgalo en `chrome://extensions` con el modo de desarrollador.",
+    "",
+    f"**Firefox:** `ia-pdf-md-ia-{version}-firefox.zip`, el paquete para addons.mozilla.org "
+    "(para probarlo: `about:debugging` → *Cargar complemento temporal*; ver FIREFOX.md).",
 ]
 print("\n".join(out))

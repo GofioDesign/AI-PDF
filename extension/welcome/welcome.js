@@ -137,8 +137,17 @@ setInterval(() => { if (document.body.dataset.step === '0' && !pinned) checkPinn
   document.getElementById('openPanel').addEventListener('click', () => {
     // sidePanel.open necesita el clic: nada asíncrono antes
     try {
-      chrome.sidePanel.setOptions({ path: 'options/panel.html?from=welcome' }).catch(() => {});
-      chrome.sidePanel.open({ windowId }).catch(() => { here.open = true; });
+      const sidebar = globalThis.browser?.sidebarAction;
+      if (chrome.sidePanel?.open) {
+        chrome.sidePanel.setOptions({ path: 'options/panel.html?from=welcome' }).catch(() => {});
+        chrome.sidePanel.open({ windowId }).catch(() => { here.open = true; });
+      } else if (sidebar?.open) {
+        // Firefox: la barra lateral (setPanel sin esperar: open necesita el clic)
+        sidebar.setPanel({ windowId, panel: chrome.runtime.getURL('options/panel.html?from=welcome') }).catch(() => {});
+        sidebar.open().catch(() => { here.open = true; });
+      } else {
+        here.open = true;
+      }
     } catch { here.open = true; }
   });
 

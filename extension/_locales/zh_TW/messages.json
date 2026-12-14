@@ -316,6 +316,9 @@
   "historyTitle": {
     "message": "版本歷史"
   },
+  "history230": {
+    "message": "現在也支援 Firefox。"
+  },
   "history2210": {
     "message": "檢視、PDF 和 .md 中可點選的目錄。"
   },
