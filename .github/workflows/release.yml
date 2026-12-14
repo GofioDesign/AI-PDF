@@ -67,6 +67,6 @@ jobs:
             "dist/ia-pdf-md-ia-${{ steps.v.outputs.version }}.zip" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "IA → PDF ${{ steps.v.outputs.version }}" \
+            --title "IA → PDF · MD · IA ${{ steps.v.outputs.version }}" \
             --notes-file notas.md \
             --latest
