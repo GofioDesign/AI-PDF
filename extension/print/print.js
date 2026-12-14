@@ -554,7 +554,7 @@ function initMarkdown() {
     try {
       download(makeZip(await zipFiles()), `${baseName()}.zip`);
     } catch (err) {
-      console.warn('[IA → PDF] zip', err);
+      console.warn('[IA → PDF · MD · IA] zip', err);
     } finally {
       zip.disabled = false;
     }

@@ -316,6 +316,21 @@
   "historyTitle": {
     "message": "バージョン履歴"
   },
+  "history2210": {
+    "message": "表示・PDF・.md にクリックできる目次。"
+  },
+  "history229": {
+    "message": "拡張機能をすすめる「シェアする」ボタン。"
+  },
+  "history227": {
+    "message": "Claude Code プロジェクトのスレッドとチャットのほかの分岐。"
+  },
+  "history226": {
+    "message": "PDF に ChatGPT の画像、.zip ダウンロード。"
+  },
+  "history225": {
+    "message": "新しい名前 AI → PDF · MD · AI と「マイ AI」のサイドパネル。"
+  },
   "history220": {
     "message": "チャットを .md ファイルとして別の AI や別のモード（Codex、Claude Code）に渡せるように。AI はオプションで選択。"
   },

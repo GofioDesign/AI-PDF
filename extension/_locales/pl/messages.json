@@ -316,6 +316,21 @@
   "historyTitle": {
     "message": "Historia wersji"
   },
+  "history2210": {
+    "message": "Klikalny spis treści w widoku, PDF i .md."
+  },
+  "history229": {
+    "message": "Przycisk „Udostępnij”, by polecić rozszerzenie."
+  },
+  "history227": {
+    "message": "Wątki projektów Claude Code i inne gałęzie czatu."
+  },
+  "history226": {
+    "message": "Obrazy z ChatGPT w PDF i pobieranie .zip."
+  },
+  "history225": {
+    "message": "Nowa nazwa, AI → PDF · MD · AI, i panel boczny „Moje AI”."
+  },
   "history220": {
     "message": "Przekazywanie czatu innej AI lub w inny tryb (Codex, Claude Code) jako plik .md; wybór AI w opcjach."
   },

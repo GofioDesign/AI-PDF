@@ -316,6 +316,21 @@
   "historyTitle": {
     "message": "버전 기록"
   },
+  "history2210": {
+    "message": "보기, PDF, .md에 클릭할 수 있는 목차."
+  },
+  "history229": {
+    "message": "확장 프로그램을 추천하는 \"공유하기\" 버튼."
+  },
+  "history227": {
+    "message": "Claude Code 프로젝트 스레드와 채팅의 다른 분기."
+  },
+  "history226": {
+    "message": "PDF에 ChatGPT 이미지, .zip 다운로드."
+  },
+  "history225": {
+    "message": "새 이름 AI → PDF · MD · AI와 \"내 AI\" 사이드 패널."
+  },
   "history220": {
     "message": "채팅을 .md 파일로 다른 AI나 다른 모드(Codex, Claude Code)에 넘기기. AI는 옵션에서 선택."
   },

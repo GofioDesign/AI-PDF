@@ -624,7 +624,7 @@
         const first = (root.body || '').replace(/\s+/g, ' ').trim();
         threads.push({ title: first.length > 90 ? `${first.slice(0, 88)}…` : first || '—', messages: msgs });
       } catch (err) {
-        console.warn('[IA → PDF] hilo', err);
+        console.warn('[IA → PDF · MD · IA] hilo', err);
       }
     }
     return { title: info?.channel?.name || document.title.replace(/\s*[-|–]\s*Claude Code\s*$/i, ''), messages, threads };
@@ -734,7 +734,7 @@
           ...(p.threads.length ? { threads: p.threads } : {}) };
       }
     } catch (err) {
-      console.warn('[IA → PDF] Claude Code', err);
+      console.warn('[IA → PDF · MD · IA] Claude Code', err);
     }
   }
 
@@ -758,19 +758,19 @@
             }
           }
         } catch (err) {
-          console.warn('[IA → PDF] artefactos', err);
+          console.warn('[IA → PDF · MD · IA] artefactos', err);
         }
       }
       if (messages.length) {
         const title = (adapter.title ? adapter.title(rawTitle) : rawTitle).trim() || rawTitle;
         let branches;
         if (adapter.branches) {
-          try { branches = await adapter.branches(); } catch (err) { console.warn('[IA → PDF] ramas', err); }
+          try { branches = await adapter.branches(); } catch (err) { console.warn('[IA → PDF · MD · IA] ramas', err); }
         }
         return { ...base, mode: 'chat', title, messages, ...(branches?.length ? { branches } : {}) };
       }
     } catch (err) {
-      console.warn('[IA → PDF]', err);
+      console.warn('[IA → PDF · MD · IA]', err);
     }
   }
 

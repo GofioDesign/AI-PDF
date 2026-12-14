@@ -316,6 +316,21 @@
   "historyTitle": {
     "message": "Histórico de versões"
   },
+  "history2210": {
+    "message": "Índice clicável na visualização, no PDF e no .md."
+  },
+  "history229": {
+    "message": "Botão «Compartilhe» para recomendar a extensão."
+  },
+  "history227": {
+    "message": "Threads dos projetos do Claude Code e outros ramos do chat."
+  },
+  "history226": {
+    "message": "Imagens do ChatGPT no PDF e download em .zip."
+  },
+  "history225": {
+    "message": "Novo nome, IA → PDF · MD · IA, e painel lateral “Minhas IAs”."
+  },
   "history220": {
     "message": "Passe o chat para outra IA ou outro modo (Codex, Claude Code) como arquivo .md; escolha suas IAs nas opções."
   },

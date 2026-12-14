@@ -8,7 +8,7 @@ Extensión de Chrome para **imprimir o guardar en PDF o Markdown tus conversacio
 
 ![Vista limpia de un chat, lista para imprimir o guardar en PDF, Markdown o .zip](store/chrome/vista/es/01-vista.png)
 
-[Más capturas, en 15 idiomas](store/chrome/vista/)
+[Más capturas, en 15 idiomas](store/chrome/vista/) · [Bienvenida](store/bienvenida/) · [PDF de ejemplo](store/ejemplo.pdf)
 
 > *In English:* AI → PDF · MD · AI is a Chrome extension that turns an AI chat (ChatGPT, Claude, Gemini and more) into a clean page you can print, save as PDF, Markdown or .zip, or pass to another AI to carry on. Everything runs locally in your browser. Available in 15 languages.
 
@@ -42,17 +42,29 @@ Al instalarla se abre una pantalla de bienvenida que explica estos pasos.
    - editar el título (haz clic sobre él),
    - ocultar tus mensajes y dejar solo las respuestas,
    - quitar las etiquetas de quién habla,
+   - quitar el **índice** con enlaces a cada pregunta (activado por defecto; los enlaces funcionan también en el PDF y el .md),
    - activar el modo compacto, cambiar el tamaño de letra o ver la página en tema oscuro,
    - quitar el crédito «Generado con IA → PDF · MD · IA · gofiodesign.eu» del pie (activado por defecto).
-5. Pulsa **Imprimir / Guardar PDF** y elige «Guardar como PDF» como destino. O guárdalo en Markdown con **Descargar .md**, o cópialo con **Copiar Markdown** para pegarlo en otra IA o en tus notas (con las mismas opciones: tus mensajes, quién habla, título y crédito).
+5. Pulsa **Imprimir / Guardar PDF** y elige «Guardar como PDF» como destino. O guárdalo en Markdown con **Descargar .md**, cópialo con **Copiar Markdown** para pegarlo en otra IA o en tus notas, o baja un **.zip** con el .md y, aparte, las imágenes, los diseños y los artefactos (todo con las mismas opciones: tus mensajes, quién habla, índice, título y crédito).
+
+Las imágenes que la web solo muestra con tu sesión (por ejemplo, las de ChatGPT) se copian en la vista, así que también salen en el PDF.
+
+### Hilos y ramas
+
+- En un **proyecto de Claude Code**, la vista trae el chat del proyecto y todos sus **hilos**. El desplegable «Hilos» de la barra deja elegir cuáles salen.
+- En **ChatGPT y Claude**, las **otras ramas** del chat (las versiones que aparecen al editar un mensaje o regenerar una respuesta, las «2/3») van al final. El desplegable «Otras ramas» deja elegir cuáles salen.
+
+Lo que desmarques no sale en el PDF, el .md ni el .zip. Lo marcado como **beta** en la vista («Pasar a», «Descargar .zip», «Hilos» y «Otras ramas») funciona, pero aún no se ha probado a fondo en todas las webs.
 
 La extensión recorre la conversación entera antes de imprimir, así que también funciona con chats largos que la web carga a trozos, y luego te devuelve al punto donde estabas. Si no encuentra mensajes, el icono muestra un «!» rojo durante unos segundos.
 
 Las opciones se recuerdan para la próxima vez.
 
+Al actualizar a una versión con novedades se abre, en segundo plano, una página que las resume en tu idioma (tiene una casilla para no volver a abrirla).
+
 ## Pasar el chat a otra IA o a otro modo
 
-1. Elige **«Mis IAs»** en la bienvenida o en las opciones de la extensión (clic derecho en el icono → *Opciones*). Al marcar una, Chrome pide permiso solo para su web.
+1. Elige **«Mis IAs»**: en el paso 2 de la bienvenida (se abre en el panel lateral), con **⚙ Mis IAs** en la propia vista o en las opciones de la extensión (clic derecho en el icono → *Opciones*). Al marcar una, Chrome pide permiso solo para su web.
 2. En la vista limpia aparece **«Pasar a:»** con un botón por cada IA marcada. Codex y Claude Code están en «Otro modo».
 3. Al pulsarlo se copia el chat, se abre esa IA (en pestaña nueva o en la que ya tengas abierta) y aparece el botón **«Pegar aquí el chat»** sobre su cuadro de texto.
 4. Ese botón adjunta el chat como **archivo .md limpio** y escribe una instrucción en el cuadro («Te paso una conversación que tuve con…»). **No envía nada**: lo revisas y lo envías tú. Si la web no acepta archivos, va como texto; y si no diste permiso, pega con Ctrl+V.
@@ -70,6 +82,13 @@ Las opciones se recuerdan para la próxima vez.
 
 | Versión | Mejoras |
 |---|---|
+| 2.2.10 | Índice con enlaces al principio de la vista, del PDF y del .md. |
+| 2.2.9 | Botón «Compártela» (Mastodon, Bluesky, diaspora*, correo o copiar enlace) para recomendar la extensión. |
+| 2.2.8 | Etiqueta «beta» en lo que aún está en pruebas. |
+| 2.2.7 | Hilos de los proyectos de Claude Code y otras ramas del chat (ChatGPT y Claude), con desplegables para elegir cuáles salen. |
+| 2.2.6 | Imágenes de ChatGPT en el PDF y botón «Descargar .zip». |
+| 2.2.5 | Nuevo nombre «IA → PDF · MD · IA» e icono nuevo. Panel lateral con «Mis IAs» al pulsar el icono donde Chrome no deja leer. |
+| 2.2.1–2.2.4 | Bienvenida en pantallas, con «Mis IAs» como paso 2; donar va directo a PayPal. |
 | 2.2.0 | Pasar el chat a otra IA o a otro modo (Codex, Claude Code) como archivo .md, con «Mis IAs» en las opciones y en la bienvenida. Bienvenida nueva. |
 | 2.1.3 | Exportar a Markdown (descargar o copiar). ChatGPT: conversación completa también en los modos Work y Codex. |
 | 2.1.2 | Perplexity: sin respuestas repetidas e incluye tu pregunta. |
@@ -86,7 +105,7 @@ El detalle de cada versión está en el [historial de CHROMEWEBSTORE.md](CHROMEW
 
 ## Privacidad
 
-No recoge, envía ni guarda ningún dato fuera de tu navegador. Solo lee la pestaña en el momento en que pulsas el icono (permiso `activeTab`). Los permisos sobre otras webs son opcionales y solo se piden si los usas: los artefactos de Claude y las IAs que marques en «Mis IAs», donde el chat solo llega si tú lo pegas y lo envías. Consulta la [política de privacidad](PRIVACY.md).
+No recoge, envía ni guarda ningún dato fuera de tu navegador. Solo lee la pestaña en el momento en que pulsas el icono (permiso `activeTab`). Para las imágenes, las ramas y los hilos de Claude Code pide esos datos a la propia web de la IA que tienes abierta, con tu sesión, como hace la página. Los permisos sobre otras webs son opcionales y solo se piden si los usas: los artefactos de Claude y las IAs que marques en «Mis IAs», donde el chat solo llega si tú lo pegas y lo envías. Consulta la [política de privacidad](PRIVACY.md).
 
 ## Instalación
 
@@ -94,7 +113,7 @@ No recoge, envía ni guarda ningún dato fuera de tu navegador. Solo lee la pest
 
 **A mano, desde el zip:**
 
-1. Descarga `ai-pdf-<versión>.zip` de [la última versión](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) y descomprímelo en una carpeta.
+1. Descarga `ia-pdf-md-ia-<versión>.zip` de [la última versión](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) y descomprímelo en una carpeta.
 2. Abre `chrome://extensions` y activa el **Modo de desarrollador**.
 3. Pulsa **Cargar descomprimida** y elige esa carpeta (o la carpeta `extension` si clonaste el repositorio).
 
@@ -108,21 +127,28 @@ Las webs de IA cambian a menudo. Si en alguna sale vacío o mal, abre un [issue]
 
 ```
 extension/
-  manifest.json   Manifest V3: activeTab + scripting + storage; atajo Alt+Shift+P
-  background.js   inyecta extract.js en la pestaña y abre la vista de impresión
-  extract.js      adaptadores por sitio (ADAPTERS), recorrido de la conversación y limpieza
+  manifest.json   Manifest V3: activeTab + scripting + storage + sidePanel; hosts solo opcionales; atajo Alt+Shift+P
+  background.js   inyecta extract.js en la pestaña, abre la vista de impresión y pasa el chat a otra IA
+  extract.js      adaptadores por sitio (ADAPTERS), recorrido de la conversación, limpieza, imágenes, hilos y ramas
   frames.js       lectura de los artefactos de Claude
-  print/          vista de impresión (saneado del HTML, opciones, avisos)
-  welcome/        pantalla de bienvenida
-  lib/            highlight.js y marked
+  targets.js      IAs a las que se puede pasar el chat (AI_TARGETS)
+  aimenu.js       lista «Mis IAs» (opciones, panel lateral, bienvenida y vista)
+  share.js        botón «Compártela»
+  print/          vista de impresión (saneado del HTML, opciones, índice, avisos) y markdown.js (.md)
+  options/        página de opciones y panel lateral
+  welcome/        bienvenida en pantallas
+  whatsnew/       novedades al actualizar
+  lib/            highlight.js, marked y zip.js
   _locales/       15 idiomas (generados, no editar a mano)
-tools/            locales.py (textos de los 15 idiomas), descripciones de la tienda, notas del release
-store/            capturas y descripciones para la Chrome Web Store
+tools/            locales.py y news.py (textos de los 15 idiomas), descripciones de la tienda, notas del release, capturas (screens/)
+store/            capturas, bienvenida, imagen social y descripciones para la Chrome Web Store
 ```
 
 - **Añadir o arreglar un sitio:** cada adaptador de `extension/extract.js` define `match` (dominio), `selector` (nodos de mensaje), `role(el)` (`user` o `assistant`) y, si hace falta, `content`, `title`, `key`, `order` o `step`.
 - **Cambiar un texto:** edítalo en `tools/locales.py` y ejecuta `python3 tools/locales.py`, que regenera `extension/_locales/`.
-- **Generar el zip en local:** `./build.sh` → `dist/ai-pdf-<versión>.zip`.
+- **Novedades de una versión:** añade sus notas al principio de `NOTES` en `tools/news.py` y su línea al historial de la bienvenida (`tools/locales.py` y `welcome/welcome.html`).
+- **Capturas:** `node tools/screens/shots.js` (vista en los 15 idiomas y `store/ejemplo.pdf`) y `node tools/screens/welcome.js` (bienvenida en español e inglés, `store/bienvenida/`).
+- **Generar el zip en local:** `./build.sh` → `dist/ia-pdf-md-ia-<versión>.zip`.
 
 ### Publicar una versión nueva
 
@@ -136,12 +162,12 @@ También se puede lanzar a mano en *Actions → Release → Run workflow*.
 
 ## Apoya el proyecto
 
-IA → PDF · MD · IA es gratis y de código abierto. Si te resulta útil, una valoración en la [Chrome Web Store](https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap) ayuda a que otras personas la encuentren. También puedes ver [más extensiones de Gofio Design](https://gofiodesign.eu/extensiones.html) o [invitar a un café](https://paypal.me/gofiodesign).
+IA → PDF · MD · IA es gratis y de código abierto. Si te resulta útil, una valoración en la [Chrome Web Store](https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap) ayuda a que otras personas la encuentren, y también compartirla con quien le pueda servir (botón «Compártela» de la vista). También puedes ver [más extensiones de Gofio Design](https://gofiodesign.eu/extensiones.html) o [invitar a un café](https://paypal.me/gofiodesign).
 
 ## Créditos
 
 Resaltado de código con [highlight.js](https://highlightjs.org/) (licencia BSD-3-Clause).
-Markdown de los artefactos con [marked](https://marked.js.org/) (licencia MIT).
+Markdown de los artefactos, las ramas y los hilos con [marked](https://marked.js.org/) (licencia MIT).
 
 ## Licencia
 

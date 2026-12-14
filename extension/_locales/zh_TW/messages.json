@@ -316,6 +316,21 @@
   "historyTitle": {
     "message": "版本歷史"
   },
+  "history2210": {
+    "message": "檢視、PDF 和 .md 中可點選的目錄。"
+  },
+  "history229": {
+    "message": "用來推薦擴充功能的「分享」按鈕。"
+  },
+  "history227": {
+    "message": "Claude Code 專案的討論串和聊天的其他分支。"
+  },
+  "history226": {
+    "message": "PDF 中包含 ChatGPT 圖片，支援下載 .zip。"
+  },
+  "history225": {
+    "message": "新名稱 AI → PDF · MD · AI，以及「我的 AI」側邊欄。"
+  },
   "history220": {
     "message": "以 .md 檔案把聊天交給另一個 AI 或其他模式（Codex、Claude Code）；在選項中選擇你的 AI。"
   },

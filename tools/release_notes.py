@@ -14,7 +14,7 @@ for line in (root / "CHROMEWEBSTORE.md").read_text(encoding="utf-8").splitlines(
     if len(cells) >= 3 and cells[0] == version:
         notes.append(cells[2])
 
-out = [f"## IA → PDF {version}", ""]
+out = [f"## IA → PDF · MD · IA {version}", ""]
 out += [f"- {n}" for n in notes] or ["- (Sin notas en el historial de CHROMEWEBSTORE.md.)"]
 out += [
     "",
