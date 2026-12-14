@@ -316,6 +316,21 @@
   "historyTitle": {
     "message": "Version history"
   },
+  "history2210": {
+    "message": "Clickable table of contents in the view, the PDF and the .md."
+  },
+  "history229": {
+    "message": "“Share it” button to recommend the extension."
+  },
+  "history227": {
+    "message": "Claude Code project threads and other branches of the chat."
+  },
+  "history226": {
+    "message": "ChatGPT images in the PDF and .zip download."
+  },
+  "history225": {
+    "message": "New name, AI → PDF · MD · AI, and a side panel with “My AIs”."
+  },
   "history220": {
     "message": "Pass the chat to another AI or another mode (Codex, Claude Code) as a .md file; choose your AIs in the options."
   },

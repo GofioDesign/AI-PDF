@@ -10,6 +10,7 @@ const { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..', '..');
 const EXT = path.join(ROOT, 'extension');
 const OUT = path.join(ROOT, 'store', 'chrome', 'vista');
+const VERSION = JSON.parse(fs.readFileSync(path.join(EXT, 'manifest.json'), 'utf8')).version;
 const LANGS = fs.readdirSync(path.join(EXT, '_locales')).sort();
 const IMG = 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, 'sunset.jpg')).toString('base64');
 
@@ -129,7 +130,7 @@ const SHOTS = [
       const page = await ctx.newPage();
       page.on('pageerror', (e) => console.log(lang, s.name, 'pageerror', e.message));
       const local = { aiTargets: ['chatgpt', 'claude', 'gemini', 'claudecode'], uses: 1, installDate: Date.now(), ...s.local };
-      await page.addInitScript(([doc, msgs, local, lang]) => {
+      await page.addInitScript(([doc, msgs, local, lang, version]) => {
         const store = { local, session: { doc_demo: doc } };
         const area = (n) => ({
           get: async (k) => {
@@ -152,11 +153,11 @@ const SHOTS = [
         window.chrome = {
           i18n: { getMessage: (k, s) => sub(k, s), getUILanguage: () => lang.replace('_', '-') },
           storage: { local: area('local'), session: area('session'), onChanged: { addListener() {} } },
-          runtime: { sendMessage: async () => null, getURL: (x) => x, id: 'demo', getManifest: () => ({ version: '2.2.8' }) },
+          runtime: { sendMessage: async () => null, getURL: (x) => x, id: 'demo', getManifest: () => ({ version }) },
           permissions: { request: async () => true, contains: async () => true, remove: async () => true },
           tabs: { create: async () => {} },
         };
-      }, [d[s.doc], msgs, local, lang]);
+      }, [d[s.doc], msgs, local, lang, VERSION]);
       await page.goto('file://' + path.join(EXT, 'print', 'print.html') + '?id=demo');
       await page.waitForTimeout(700);
       await page.addStyleTag({ content: '#reviewBar,#artifactBar,.modal,dialog{display:none!important}' });
@@ -168,6 +169,8 @@ const SHOTS = [
       await page.waitForTimeout(250);
       const file = path.join(OUT, lang, `${s.name}.png`);
       await page.screenshot({ path: file });
+      // PDF de ejemplo (store/ejemplo.pdf): la vista limpia en español, tal como sale al imprimir
+      if (lang === 'es' && s.name === '01-vista') await page.pdf({ path: path.join(ROOT, 'store', 'ejemplo.pdf'), format: 'A4', printBackground: true, margin: { top: '14mm', bottom: '14mm', left: '12mm', right: '12mm' } });
       await ctx.close();
     }
     console.log('OK', lang);

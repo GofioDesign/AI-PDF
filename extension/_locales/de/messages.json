@@ -316,6 +316,21 @@
   "historyTitle": {
     "message": "Versionsverlauf"
   },
+  "history2210": {
+    "message": "Anklickbares Inhaltsverzeichnis in Ansicht, PDF und .md."
+  },
+  "history229": {
+    "message": "Schaltfläche „Teilen“, um die Erweiterung zu empfehlen."
+  },
+  "history227": {
+    "message": "Threads von Claude-Code-Projekten und andere Zweige des Chats."
+  },
+  "history226": {
+    "message": "Bilder aus ChatGPT im PDF und Download als .zip."
+  },
+  "history225": {
+    "message": "Neuer Name, KI → PDF · MD · KI, und Seitenleiste mit „Meine KIs“."
+  },
   "history220": {
     "message": "Chat als .md-Datei an eine andere KI oder einen anderen Modus (Codex, Claude Code) weitergeben; KIs in den Optionen wählen."
   },

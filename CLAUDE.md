@@ -19,7 +19,10 @@ extension/
   extract.js        se inyecta en la página; su valor final (una promesa) es lo que recibe el service worker
   print/            vista de impresión: print.html|css|js (saneado propio del HTML, opciones, avisos)
                     y markdown.js: toMarkdown(main#doc, opts) → .md de lo que se ve (botones «Descargar .md» y «Copiar Markdown»)
-  lib/              highlight.js (+ licencia) y su tema github
+  targets.js        IAs destino de «Pasar a» (AI_TARGETS); aimenu.js: lista «Mis IAs»
+  share.js|css      botón «Compártela»
+  options/          página de opciones y panel lateral (panel.html)
+  lib/              highlight.js (+ licencia) y su tema github, marked, zip.js
   welcome/          bienvenida en pantallas (asistente en welcome.js: Atrás/Siguiente, puntos, flechas; al final «¡Todo listo!» con la donación en grande): 4 pasos (1 fijar, 2 «Mis IAs»: botón que abre el panel lateral, cuyo «Confirmar» manda `aisConfirmed` y pasa de pantalla; 3 «Abre tu chat en {ai}» con el nombre escribiéndose; 4 guardar o «Pasar a»), trucos, «Lo próximo» (roadmap: ROADMAP en locales.py), historial plegable (HISTORY en locales.py; añade cada versión nueva) y botón grande de donar. Roadmap e historial también en el README
   whatsnew/         novedades al actualizar (?from=<versión anterior>): notas de las versiones posteriores
   _locales/         15 idiomas, GENERADOS por tools/locales.py
@@ -28,7 +31,7 @@ tools/
   locales.py        FUENTE ÚNICA de los textos de los 15 idiomas → `python3 tools/locales.py` regenera _locales
   news.py           notas de novedades por versión (15 idiomas); locales.py las incluye
   store_descriptions.py / store_combined.py   generan las descripciones de la tienda por idioma y la combinada (<16 000)
-store/              capturas, mosaico, descripciones (descripciones/<idioma>.txt, descripcion-combinada.txt)
+store/              capturas (chrome/vista, chrome/LEEME.md), bienvenida/, ejemplo.pdf, og/, descripciones (descripciones/<idioma>.txt, descripcion-combinada.txt)
 build.sh            genera dist/ia-pdf-md-ia-<versión>.zip (archivos en la raíz del zip)
 .github/workflows/release.yml   al llegar a main una versión nueva del manifest, crea el release v<versión> con el zip
 tools/release_notes.py         notas del release = fila de esa versión en el Historial de CHROMEWEBSTORE.md
@@ -63,7 +66,7 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 ## Vista de impresión
 
-- Opciones (guardadas en `storage`): mostrar mis mensajes, quién habla, compacto, tema oscuro en pantalla, tamaño de letra y **crédito al pie «Generado con IA → PDF · gofiodesign.eu», activado por defecto**.
+- Opciones (guardadas en `storage`): mostrar mis mensajes, quién habla, índice, compacto, tema oscuro en pantalla, tamaño de letra y **crédito al pie «Generado con IA → PDF · MD · IA · gofiodesign.eu», activado por defecto**.
 - Título editable con un clic.
 - **Imágenes y .zip** (2.2.6): `inlineImages` (al principio de extract.js) pide cada imagen con la sesión de la página (`fetch` con credenciales y, si falla, sin ellas), la reduce (máx. 2000 px, WebP) y la deja como `data:` con la dirección original en `data-orig` (el .md suelto enlaza esa dirección). Presupuesto 6 MB por la cuota de 10 MB de `storage.session`. «Descargar .zip» (`zipFiles` en print.js, `lib/zip.js` sin compresión): `<título>/<título>.md`, `images/`, `designs/` (HTML de cada página de un diseño) y `artifacts/` (original de cada artefacto). Probado en local con una imagen que exige cookie; **pendiente de probar en ChatGPT real**.
 - **Claude Code** (2.2.7): en `claude.ai/code/project/chan_…`, `claudeCodeProject()` no lee el DOM (lista virtual y un hilo abierto cada vez) sino la API de la web con `anthropic-version: 2023-06-01`: `/v1/code/channels/<chan>` (nombre), `/timeline?limit=100&cursor=` (chat del proyecto, lo más nuevo primero) y `/threads/<id del mensaje raíz>` (hilo entero). Mensajes en Markdown (`md`), rol por `author_account_id` (persona) frente a sesión de Claude; adjuntos e `attached_outputs` como notas o enlaces. Probado en el proyecto real del usuario (142 mensajes, 13 hilos).
@@ -85,7 +88,9 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 ## Capturas de la tienda
 
-- `node tools/screens/shots.js [idiomas]` genera `store/chrome/vista/<idioma>/01-05.png` con la vista real (stub de `chrome.*`, chats de ejemplo en `T`: español para `es`, inglés para el resto). `python3 tools/screens/pages.py` genera el `README.md` de cada carpeta, la página «Ver capturas» enlazada desde cada descripción (`SHOTS_URL`). Repetir ambos si cambia la vista.
+- `node tools/screens/shots.js [idiomas]` genera `store/chrome/vista/<idioma>/01-05.png` con la vista real (stub de `chrome.*`, chats de ejemplo en `T`: español para `es`, inglés para el resto). `python3 tools/screens/pages.py` genera el `README.md` de cada carpeta, la página «Ver capturas» enlazada desde cada descripción (`SHOTS_URL`). Repetir ambos si cambia la vista. `shots.js` también regenera `store/ejemplo.pdf`.
+- `node tools/screens/welcome.js [idiomas]` genera `store/bienvenida/<idioma>/01-05.png` (por defecto es y en): cada paso de la bienvenida y la pantalla final. Repetir si cambia la bienvenida.
+- **Historial**: cada versión nueva va en `tools/news.py` (si tiene cambios visibles), en `HISTORY_22` de `tools/locales.py` + `welcome.html`, en la tabla del README y en el Historial de `CHROMEWEBSTORE.md` (notas del release).
 
 - **OG del repositorio**: `store/og/og.py` → `social-preview-1280x640.png` (también encabeza el README). Imagen social, descripción, web y temas se ponen a mano en GitHub (el proxy de la nube no deja escribir la configuración): pasos en `store/og/LEEME.md`.
 

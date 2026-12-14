@@ -119,7 +119,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     await addArtifacts(data.tabId, data);
     await chrome.storage.session.set({ [key]: data });
     return !data.artifactsPending;
-  })().then(reply, (err) => { console.warn('[IA → PDF]', err); reply(false); });
+  })().then(reply, (err) => { console.warn('[IA → PDF · MD · IA]', err); reply(false); });
   return true;
 });
 
@@ -134,7 +134,7 @@ function isRestricted(url) {
 // elegir «Mis IAs». sidePanel.open necesita el clic: se llama sin esperar nada antes.
 function openPanel(tab) {
   return chrome.sidePanel.open({ windowId: tab.windowId }).then(() => true, (err) => {
-    console.warn('[IA → PDF] panel', err);
+    console.warn('[IA → PDF · MD · IA] panel', err);
     return false;
   });
 }
@@ -156,7 +156,7 @@ chrome.action.onClicked.addListener(async (tab) => {
     const data = injection?.result;
     if (data?.artifactFrames) {
       data.tabId = tab.id;
-      try { await addArtifacts(tab.id, data); } catch (err) { console.warn('[IA → PDF] artefactos', err); }
+      try { await addArtifacts(tab.id, data); } catch (err) { console.warn('[IA → PDF · MD · IA] artefactos', err); }
     }
     await chrome.action.setBadgeText({ text: '', tabId: tab.id });
 
@@ -174,7 +174,7 @@ chrome.action.onClicked.addListener(async (tab) => {
     });
   } catch (err) {
     // Sin acceso a la página (p. ej. una que Chrome protege y no reconocimos)
-    console.warn('[IA → PDF]', err);
+    console.warn('[IA → PDF · MD · IA]', err);
     await chrome.action.setBadgeText({ text: '', tabId: tab.id }).catch(() => {});
     if (!(await openPanel(tab))) await flashError(tab.id);
   }
@@ -327,13 +327,13 @@ async function transfer(msg, sender) {
     });
     return 'button';
   } catch (err) {
-    console.warn('[IA → PDF] pegar', err);
+    console.warn('[IA → PDF · MD · IA] pegar', err);
     return 'clipboard';
   }
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (msg?.type !== 'transfer' || sender.id !== chrome.runtime.id) return;
-  transfer(msg, sender).then(reply, (err) => { console.warn('[IA → PDF]', err); reply('error'); });
+  transfer(msg, sender).then(reply, (err) => { console.warn('[IA → PDF · MD · IA]', err); reply('error'); });
   return true;
 });

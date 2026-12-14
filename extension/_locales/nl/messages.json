@@ -316,6 +316,21 @@
   "historyTitle": {
     "message": "Versiegeschiedenis"
   },
+  "history2210": {
+    "message": "Klikbare inhoudsopgave in de weergave, de pdf en de .md."
+  },
+  "history229": {
+    "message": "Knop ‘Delen’ om de extensie aan te raden."
+  },
+  "history227": {
+    "message": "Threads van Claude Code-projecten en andere vertakkingen van de chat."
+  },
+  "history226": {
+    "message": "Afbeeldingen uit ChatGPT in de pdf en download als .zip."
+  },
+  "history225": {
+    "message": "Nieuwe naam, AI → PDF · MD · AI, en zijpaneel met ‘Mijn AI’s’."
+  },
   "history220": {
     "message": "Geef de chat als .md-bestand door aan een andere AI of modus (Codex, Claude Code); kies je AI’s in de opties."
   },

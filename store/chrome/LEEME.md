@@ -1,4 +1,4 @@
-# Imágenes de la Chrome Web Store (2.2.5, «IA → PDF · MD · IA»)
+# Imágenes de la Chrome Web Store (2.2.10, «IA → PDF · MD · IA»)
 
 Todas en PNG de 24 bits sin canal alfa, como pide la tienda. Las hizo el usuario el 13-12-2026.
 
@@ -10,14 +10,17 @@ Todas en PNG de 24 bits sin canal alfa, como pide la tienda. Las hizo el usuario
 | `capturas/<idioma>/01-05.png` | 1280×800 | Ilustraciones con titular localizado en los 15 idiomas (01 traspaso, 02 PDF, 03 Markdown, 04 selección, 05 artefactos de Claude). |
 | `ilustraciones/universal/` | 1280×800 | Las mismas ilustraciones sin texto. |
 | `ilustraciones/es/` | 1280×800 | Versión anterior de las ilustraciones en español. |
-| `vista/<idioma>/01-05.png` | 1280×800 | **2.2.8.** Vista real de la extensión en cada uno de los 15 idiomas (`node tools/screens/shots.js`): 01 vista limpia, 02 tema oscuro con código, 03 «Mis IAs», 04 hilos de Claude Code, 05 otras ramas. Cada carpeta tiene su `README.md`, que es la página «Ver capturas» enlazada desde la descripción de ese idioma (`python3 tools/screens/pages.py`). |
+| `vista/<idioma>/01-05.png` | 1280×800 | **2.2.10** (con «Índice» y «Compártela»). Vista real de la extensión en cada uno de los 15 idiomas (`node tools/screens/shots.js`): 01 vista limpia, 02 tema oscuro con código, 03 «Mis IAs», 04 hilos de Claude Code, 05 otras ramas. Cada carpeta tiene su `README.md`, que es la página «Ver capturas» enlazada desde la descripción de ese idioma (`python3 tools/screens/pages.py`). |
 | `fuentes/` | — | Capturas de partida (p. ej. el chat del modo oscuro). |
+| `../bienvenida/<es|en>/` | 1280×800 | Pantallas de la bienvenida (`node tools/screens/welcome.js`). Para el README y para compartir; no se suben a la tienda. |
+| `../ejemplo.pdf` | A4 | PDF de ejemplo de la vista limpia (lo genera `shots.js` junto con `vista/es/`). |
+| `../screenshot-1.png` | 1280×800 | Mosaico anterior (13-12-2026) con el nombre e icono nuevos. Nombra 8 IAs: solo vale como captura, nunca en el texto de la ficha. |
 
 La tienda admite hasta 5 capturas por idioma. Las del idioma predeterminado (español) se usan en los idiomas que no tengan las suyas.
 
 ## Qué subir (5 capturas por idioma + promo y marquesina)
 
-Propuesta para la 2.2.8: todas en el idioma de la ficha, con la interfaz real.
+Propuesta desde la 2.2.8 (vigente en la 2.2.10): todas en el idioma de la ficha, con la interfaz real.
 
 | Orden | Archivo |
 |---|---|

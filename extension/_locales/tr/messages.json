@@ -316,6 +316,21 @@
   "historyTitle": {
     "message": "Sürüm geçmişi"
   },
+  "history2210": {
+    "message": "Görünümde, PDF’de ve .md’de tıklanabilir içindekiler."
+  },
+  "history229": {
+    "message": "Uzantıyı önermek için «Paylaş» düğmesi."
+  },
+  "history227": {
+    "message": "Claude Code projelerinin başlıkları ve sohbetin diğer dalları."
+  },
+  "history226": {
+    "message": "PDF’de ChatGPT görselleri ve .zip indirme."
+  },
+  "history225": {
+    "message": "Yeni ad, YZ → PDF · MD · YZ, ve “Yapay zekâlarım” yan paneli."
+  },
   "history220": {
     "message": "Sohbeti .md dosyası olarak başka bir yapay zekâya veya moda (Codex, Claude Code) aktar; yapay zekâlarını seçeneklerden seç."
   },
