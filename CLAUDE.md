@@ -27,7 +27,7 @@ extension/
 tools/
   locales.py        FUENTE ÚNICA de los textos de los 15 idiomas → `python3 tools/locales.py` regenera _locales
   news.py           notas de novedades por versión (15 idiomas); locales.py las incluye
-  store_descriptions.py / store_combined.py   generan las descripciones de la tienda por idioma y la combinada (<16 000)
+  store_descriptions.py / store_combined.py   generan las descripciones de la tienda por idioma y la combinada (<10 000, lo comprueba el script)
 store/              capturas, mosaico, descripciones (descripciones/<idioma>.txt, descripcion-combinada.txt)
 build.sh            genera dist/ia-pdf-md-ia-<versión>.zip (archivos en la raíz del zip)
 .github/workflows/release.yml   al llegar a main una versión nueva del manifest, crea el release v<versión> con el zip
