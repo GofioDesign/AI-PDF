@@ -1,0 +1,61 @@
+# Arreglo puntual de los releases (lanzar a mano: Actions → Arreglar releases → Run workflow).
+# 1. Títulos y encabezado de las notas con el nombre nuevo «IA → PDF · MD · IA» desde la 2.2.5
+#    (antes la extensión se llamaba «IA → PDF» y esos releases se dejan como están).
+# 2. Crea el release v2.2.9 que faltaba (se fusionó junto con la 2.2.10), con el zip
+#    construido desde su último commit y sin marcarlo como el más reciente.
+# Se puede repetir sin peligro: lo que ya está bien no se toca.
+name: Arreglar releases
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NEW: IA → PDF · MD · IA
+      OLD: IA → PDF
+      REF_229: a5e8d0daf280dbc4f95cc3b94eb5444448bc69b7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Títulos con el nombre nuevo (desde la 2.2.5)
+        run: |
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,name --jq '.[] | "\(.tagName)\t\(.name)"' |
+          while IFS=$'\t' read -r tag name; do
+            v="${tag#v}"
+            # solo versiones >= 2.2.5
+            [ "$(printf '%s\n2.2.5\n' "$v" | sort -V | head -1)" = "2.2.5" ] || continue
+            want="$NEW $v"
+            [ "$name" = "$want" ] && { echo "$tag ya está bien"; continue; }
+            gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json body --jq .body > body.md
+            sed -i "1s|^## $OLD $v\$|## $NEW $v|" body.md
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --title "$want" --notes-file body.md
+            echo "$tag → $want"
+          done
+
+      - name: Crear el release v2.2.9 si falta
+        run: |
+          if gh release view v2.2.9 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v2.2.9 ya existe"; exit 0
+          fi
+          python3 tools/release_notes.py 2.2.9 > notas.md
+          git checkout -q "$REF_229"
+          test "$(python3 -c "import json;print(json.load(open('extension/manifest.json'))['version'])")" = 2.2.9
+          ./build.sh
+          gh release create v2.2.9 dist/ia-pdf-md-ia-2.2.9.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$REF_229" \
+            --title "$NEW 2.2.9" \
+            --notes-file notas.md \
+            --latest=false
