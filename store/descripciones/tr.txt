@@ -1,6 +1,6 @@
 Herhangi bir yapay zekâyla yaptığınız sohbetleri temiz ve okunaklı bir görünümde PDF olarak kaydedin veya yazdırın: menü, düğme ve kenar çubuğu olmadan.
 
-Ayrıca Markdown olarak, görselleriyle birlikte .zip içinde ya da sohbete orada devam etmek için başka bir yapay zekâya aktararak.
+Ayrıca Markdown olarak, görselleriyle birlikte .zip içinde ya da sohbete orada devam etmek için başka bir yapay zekâya aktararak. Görselleri ve Claude Artifact’lerini de dışa aktarır. Ücretsiz, sınırsız ve açık kaynak.
 
 ŞUNLARLA ÇALIŞIR
 • ChatGPT, Claude veya Gemini gibi başlıca yapay zekâ asistanları.
@@ -18,6 +18,7 @@ NE ELDE EDERSİNİZ
 
 PDF’TEN FAZLASI
 • Markdown: .md dosyasını indirin veya kopyalayın; PDF ile aynı seçenekler geçerlidir.
+• PDF ve .md dosyasının başında, her soruya atlamak için tıklanabilir içindekiler.
 • .md, görseller, tasarımlar ve Claude Artifact’leri ayrı dosyalar hâlinde bir .zip içinde (test aşamasında).
 • Sohbeti başka bir yapay zekâya aktarın: «Yapay zekâlarım» bölümünden seçin, istediğinize tıklayın ve sohbeti «Sohbeti buraya yapıştır» düğmesiyle yapıştırın. Siz olmadan hiçbir şey gönderilmez (test aşamasında).
 • Sohbetin diğer dalları: bir mesajı düzenlediğinizde veya yanıtı yeniden oluşturduğunuzda çıkan sürümler (test aşamasında).

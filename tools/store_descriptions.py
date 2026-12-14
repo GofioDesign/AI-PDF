@@ -936,6 +936,50 @@ for _k in D:
     _s[_j] = _s[_j] + ' ' + PRIV[_k]
     D[_k] = '\n\n'.join(_s)
 
+# 2.2.10: lo que nos distingue, al principio (pedido del usuario): imágenes y artefactos, gratis y de código abierto
+FREE = {
+ 'es': 'Exporta también las imágenes y los artefactos de Claude. Gratis, sin límites y de código abierto.',
+ 'en': 'It also exports images and Claude artifacts. Free, unlimited and open source.',
+ 'fr': 'Exporte aussi les images et les artefacts de Claude. Gratuite, sans limite et open source.',
+ 'de': 'Exportiert auch Bilder und Artefakte von Claude. Kostenlos, unbegrenzt und Open Source.',
+ 'it': 'Esporta anche le immagini e gli artefatti di Claude. Gratis, senza limiti e open source.',
+ 'pt_BR': 'Exporta também as imagens e os artefatos do Claude. Grátis, sem limites e de código aberto.',
+ 'pt_PT': 'Exporta também as imagens e os artefactos do Claude. Grátis, sem limites e de código aberto.',
+ 'nl': 'Exporteert ook afbeeldingen en artefacten van Claude. Gratis, onbeperkt en open source.',
+ 'pl': 'Eksportuje też obrazy i artefakty Claude’a. Za darmo, bez limitów i z otwartym kodem.',
+ 'tr': 'Görselleri ve Claude Artifact’lerini de dışa aktarır. Ücretsiz, sınırsız ve açık kaynak.',
+ 'ru': 'Экспортирует также изображения и артефакты Claude. Бесплатно, без ограничений и с открытым кодом.',
+ 'ja': '画像や Claude のアーティファクトも書き出せます。無料、無制限、オープンソースです。',
+ 'ko': '이미지와 Claude 아티팩트도 내보냅니다. 무료이고 제한이 없으며 오픈 소스입니다.',
+ 'zh_CN': '还能导出图片和 Claude Artifacts。免费、无限制、开源。',
+ 'zh_TW': '還能匯出圖片和 Claude Artifacts。免費、無限制、開源。',
+}
+TOC = {
+ 'es': '• Índice con enlaces al principio del PDF y del .md, para saltar a cada pregunta.',
+ 'en': '• A clickable table of contents at the top of the PDF and the .md, to jump to each question.',
+ 'fr': '• Une table des matières cliquable en tête du PDF et du .md, pour aller à chaque question.',
+ 'de': '• Ein anklickbares Inhaltsverzeichnis am Anfang von PDF und .md, um zu jeder Frage zu springen.',
+ 'it': '• Un indice cliccabile all’inizio del PDF e del .md, per saltare a ogni domanda.',
+ 'pt_BR': '• Um índice clicável no início do PDF e do .md, para ir direto a cada pergunta.',
+ 'pt_PT': '• Um índice clicável no início do PDF e do .md, para saltar para cada pergunta.',
+ 'nl': '• Een klikbare inhoudsopgave bovenaan de pdf en de .md, om naar elke vraag te springen.',
+ 'pl': '• Klikalny spis treści na początku PDF i .md, by przejść do każdego pytania.',
+ 'tr': '• PDF ve .md dosyasının başında, her soruya atlamak için tıklanabilir içindekiler.',
+ 'ru': '• Кликабельное оглавление в начале PDF и .md, чтобы перейти к любому вопросу.',
+ 'ja': '• PDF と .md の先頭にクリックできる目次。各質問へジャンプできます。',
+ 'ko': '• PDF와 .md 맨 앞에 클릭할 수 있는 목차가 있어 각 질문으로 바로 이동할 수 있습니다.',
+ 'zh_CN': '• PDF 和 .md 开头有可点击的目录，可直接跳到每个问题。',
+ 'zh_TW': '• PDF 和 .md 開頭有可點選的目錄，可直接跳到每個問題。',
+}
+for _k in D:
+    _s = D[_k].split('\n\n')
+    _s[1] = _s[1] + ' ' + FREE[_k]
+    _i = next(i for i, b in enumerate(_s) if b.startswith(MORE[_k].split('\n')[0]))
+    _l = _s[_i].split('\n')
+    _l.insert(2, TOC[_k])  # después de Markdown
+    _s[_i] = '\n'.join(_l)
+    D[_k] = '\n\n'.join(_s)
+
 NAMES = {'es': 'Español', 'en': 'English', 'fr': 'Français (French)', 'de': 'Deutsch (German)', 'it': 'Italiano (Italian)',
          'pt_BR': 'Português – Brasil', 'pt_PT': 'Português – Portugal', 'nl': 'Nederlands (Dutch)', 'pl': 'Polski (Polish)',
          'tr': 'Türkçe (Turkish)', 'ru': 'Русский (Russian)', 'ja': '日本語 (Japanese)', 'ko': '한국어 (Korean)',

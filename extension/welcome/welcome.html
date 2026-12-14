@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>…</title>
   <link rel="stylesheet" href="welcome.css">
+  <link rel="stylesheet" href="../share.css">
 </head>
 <body>
   <!-- Señal fija arriba a la derecha, hacia la pieza de puzle de Chrome (paso 1) -->
@@ -130,6 +131,8 @@
         <p class="done-lead" data-i18n="doneLead"></p>
         <p data-i18n="donateText"></p>
         <a class="donate-btn" id="donateLink" target="_blank" rel="noopener"><span class="heart" aria-hidden="true">♥</span> <span data-i18n="donateButton"></span></a>
+        <p class="share-lead" data-i18n="shareLead"></p>
+        <div class="share-box" id="shareBox"></div>
       </div>
       <div class="extras">
       <details class="tips">
@@ -188,6 +191,7 @@
   </main>
   <script src="../targets.js"></script>
   <script src="../aimenu.js"></script>
+  <script src="../share.js"></script>
   <script src="welcome.js"></script>
 </body>
 </html>

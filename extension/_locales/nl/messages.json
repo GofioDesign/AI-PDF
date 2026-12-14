@@ -223,6 +223,30 @@
   "betaHint": {
     "message": "In de testfase: werkt mogelijk niet op elke site. Laat het ons weten als er iets misgaat."
   },
+  "shareButton": {
+    "message": "Delen"
+  },
+  "shareLead": {
+    "message": "Ken je iemand die er iets aan heeft? Deel hem: zo steun je het project ook."
+  },
+  "shareText": {
+    "message": "Ik gebruik {name} om mijn AI-chats op te slaan als pdf of Markdown en door te geven aan een andere AI. Gratis:"
+  },
+  "shareCopy": {
+    "message": "Link kopiëren"
+  },
+  "shareCopied": {
+    "message": "Link gekopieerd ✓"
+  },
+  "shareMail": {
+    "message": "E-mail"
+  },
+  "shareMore": {
+    "message": "Meer opties…"
+  },
+  "toc": {
+    "message": "Inhoud"
+  },
   "sendTo": {
     "message": "Sturen naar:"
   },
@@ -374,7 +398,13 @@
     "message": "Alle wijzigingen op GitHub"
   },
   "newsVersions": {
-    "message": "2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.10,2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_10": {
+    "message": "<strong>Klikbare inhoudsopgave</strong> bovenaan de pdf en de .md: spring naar elke vraag, thread of vertakking. Uit te zetten met ‘Inhoud’."
+  },
+  "news_2_2_9": {
+    "message": "Nieuwe knop <strong>‘Delen’</strong> naast ‘Steun het project’: stuur de extensie via Mastodon, Bluesky, diaspora* of e-mail, of kopieer de link, naar wie er iets aan heeft."
   },
   "news_2_2_7": {
     "message": "In een <strong>Claude Code-project</strong> bevatten de PDF, .md en .zip de projectchat en al zijn <strong>threads</strong>.\n<strong>Chatvertakkingen</strong> in ChatGPT en Claude: de andere versies die ontstaan als je een bericht bewerkt of een antwoord opnieuw genereert (de ‘2/3’) staan aan het eind van de PDF, .md en .zip. Verberg ze met ‘Andere vertakkingen’."

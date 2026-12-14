@@ -2,7 +2,7 @@
 #   python3 tools/store_combined.py  -> store/descripcion-combinada.txt
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from store_descriptions import D, REPO, INTRO
+from store_descriptions import D, REPO, INTRO, FREE
 
 SHORT = [
  ('🇫🇷 Français', "Enregistrez en PDF ou imprimez vos conversations avec n’importe quelle IA ou n’importe quel site, dans une vue épurée sans menus ni boutons. Code coloré (Prism, Highlight.js…), tableaux, images et formules ; conversations complètes, même longues. Réglages : titre, masquer vos messages, mode compact, taille du texte, mention en pied de page facultative. Tout est traité dans votre navigateur ; rien n’est envoyé à un serveur."),
@@ -21,7 +21,7 @@ SHORT = [
 ]
 
 CODES = ['fr', 'de', 'it', 'pt_BR', 'pt_PT', 'nl', 'pl', 'tr', 'ru', 'ja', 'ko', 'zh_CN', 'zh_TW']
-SHORT = [(t, p + ' ' + INTRO[c]) for (t, p), c in zip(SHORT, CODES)]
+SHORT = [(t, FREE[c] + ' ' + p + ' ' + INTRO[c]) for (t, p), c in zip(SHORT, CODES)]
 
 text = '🇪🇸 Español\n\n' + D['es'] + '\n\n————————————————————\n\n🇬🇧 English\n\n' + D['en'] + '\n\n————————————————————\n\n' + \
        '\n\n'.join(f'{t}\n{p}' for t, p in SHORT) + f'\n\n{REPO}'

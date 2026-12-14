@@ -2,7 +2,7 @@
 
 Guarda en PDF o imprime tus conversaciones con cualquier IA en una vista limpia y fácil de leer: sin menús, botones ni barras laterales.
 
-También en Markdown, en un .zip con sus imágenes, o pásalo a otra IA para seguir la conversación allí.
+También en Markdown, en un .zip con sus imágenes, o pásalo a otra IA para seguir la conversación allí. Exporta también las imágenes y los artefactos de Claude. Gratis, sin límites y de código abierto.
 
 FUNCIONA CON
 • Los principales asistentes de IA, como ChatGPT, Claude o Gemini.
@@ -20,6 +20,7 @@ QUÉ OBTIENES
 
 MÁS QUE UN PDF
 • Markdown: descarga el .md o cópialo, con las mismas opciones que el PDF.
+• Índice con enlaces al principio del PDF y del .md, para saltar a cada pregunta.
 • Un .zip con el .md, las imágenes, los diseños y los artefactos de Claude en archivos aparte (en pruebas).
 • Pasa el chat a otra IA: elige tus IAs en «Mis IAs», pulsa la que quieras y pega el chat con el botón «Pegar aquí el chat». Nunca se envía nada sin ti (en pruebas).
 • Otras ramas del chat: las versiones que salen al editar un mensaje o regenerar una respuesta (en pruebas).
@@ -64,7 +65,7 @@ Desarrollado por Gofio Design. Proyecto independiente, sin relación con los ser
 
 Save as PDF or print your conversations with any AI in a clean, readable view — no menus, buttons or sidebars.
 
-Also as Markdown, as a .zip with its images, or pass it to another AI to carry on the conversation there.
+Also as Markdown, as a .zip with its images, or pass it to another AI to carry on the conversation there. It also exports images and Claude artifacts. Free, unlimited and open source.
 
 WORKS WITH
 • The main AI assistants, such as ChatGPT, Claude or Gemini.
@@ -82,6 +83,7 @@ WHAT YOU GET
 
 MORE THAN A PDF
 • Markdown: download the .md or copy it, with the same options as the PDF.
+• A clickable table of contents at the top of the PDF and the .md, to jump to each question.
 • A .zip with the .md, the images, the designs and Claude artifacts as separate files (in testing).
 • Pass the chat to another AI: pick your AIs in "My AIs", click the one you want and paste the chat with the "Paste chat here" button. Nothing is ever sent without you (in testing).
 • Other branches of the chat: the versions created when you edit a message or regenerate an answer (in testing).
@@ -123,42 +125,42 @@ Made by Gofio Design. Independent project, not affiliated with any of the servic
 ————————————————————
 
 🇫🇷 Français
-Enregistrez en PDF ou imprimez vos conversations avec n’importe quelle IA ou n’importe quel site, dans une vue épurée sans menus ni boutons. Code coloré (Prism, Highlight.js…), tableaux, images et formules ; conversations complètes, même longues. Réglages : titre, masquer vos messages, mode compact, taille du texte, mention en pied de page facultative. Tout est traité dans votre navigateur ; rien n’est envoyé à un serveur. Aussi en Markdown, en .zip avec ses images, ou transmettez-la à une autre IA pour y poursuivre la conversation.
+Exporte aussi les images et les artefacts de Claude. Gratuite, sans limite et open source. Enregistrez en PDF ou imprimez vos conversations avec n’importe quelle IA ou n’importe quel site, dans une vue épurée sans menus ni boutons. Code coloré (Prism, Highlight.js…), tableaux, images et formules ; conversations complètes, même longues. Réglages : titre, masquer vos messages, mode compact, taille du texte, mention en pied de page facultative. Tout est traité dans votre navigateur ; rien n’est envoyé à un serveur. Aussi en Markdown, en .zip avec ses images, ou transmettez-la à une autre IA pour y poursuivre la conversation.
 
 🇩🇪 Deutsch
-Speichern oder drucken Sie Gespräche mit jeder KI oder Website als PDF – in einer sauberen Ansicht ohne Menüs und Schaltflächen. Code mit Syntaxhervorhebung (Prism, Highlight.js …), Tabellen, Bilder und Formeln; vollständige Gespräche, auch lange. Einstellungen: Titel, eigene Nachrichten ausblenden, Kompaktmodus, Schriftgröße, abschaltbarer Hinweis in der Fußzeile. Alles wird im Browser verarbeitet; nichts wird an Server gesendet. Auch als Markdown, als .zip mit den Bildern – oder geben Sie es an eine andere KI weiter, um das Gespräch dort fortzusetzen.
+Exportiert auch Bilder und Artefakte von Claude. Kostenlos, unbegrenzt und Open Source. Speichern oder drucken Sie Gespräche mit jeder KI oder Website als PDF – in einer sauberen Ansicht ohne Menüs und Schaltflächen. Code mit Syntaxhervorhebung (Prism, Highlight.js …), Tabellen, Bilder und Formeln; vollständige Gespräche, auch lange. Einstellungen: Titel, eigene Nachrichten ausblenden, Kompaktmodus, Schriftgröße, abschaltbarer Hinweis in der Fußzeile. Alles wird im Browser verarbeitet; nichts wird an Server gesendet. Auch als Markdown, als .zip mit den Bildern – oder geben Sie es an eine andere KI weiter, um das Gespräch dort fortzusetzen.
 
 🇮🇹 Italiano
-Salva in PDF o stampa le conversazioni con qualsiasi IA o sito, in una vista pulita senza menu né pulsanti. Codice evidenziato (Prism, Highlight.js…), tabelle, immagini e formule; conversazioni complete, anche lunghe. Impostazioni: titolo, nascondere i tuoi messaggi, modalità compatta, dimensione del testo, credito a piè di pagina facoltativo. Tutto avviene nel browser; nulla viene inviato a server. Anche in Markdown, in un .zip con le immagini, o passala a un’altra IA per continuare lì la conversazione.
+Esporta anche le immagini e gli artefatti di Claude. Gratis, senza limiti e open source. Salva in PDF o stampa le conversazioni con qualsiasi IA o sito, in una vista pulita senza menu né pulsanti. Codice evidenziato (Prism, Highlight.js…), tabelle, immagini e formule; conversazioni complete, anche lunghe. Impostazioni: titolo, nascondere i tuoi messaggi, modalità compatta, dimensione del testo, credito a piè di pagina facoltativo. Tutto avviene nel browser; nulla viene inviato a server. Anche in Markdown, in un .zip con le immagini, o passala a un’altra IA per continuare lì la conversazione.
 
 🇧🇷 Português (Brasil)
-Salve em PDF ou imprima conversas com qualquer IA ou site, em uma visão limpa sem menus nem botões. Código destacado (Prism, Highlight.js…), tabelas, imagens e fórmulas; conversas completas, mesmo longas. Ajustes: título, ocultar suas mensagens, modo compacto, tamanho da letra, crédito opcional no rodapé. Tudo é processado no navegador; nada é enviado a servidores. Também em Markdown, em um .zip com as imagens, ou passe para outra IA e continue a conversa por lá.
+Exporta também as imagens e os artefatos do Claude. Grátis, sem limites e de código aberto. Salve em PDF ou imprima conversas com qualquer IA ou site, em uma visão limpa sem menus nem botões. Código destacado (Prism, Highlight.js…), tabelas, imagens e fórmulas; conversas completas, mesmo longas. Ajustes: título, ocultar suas mensagens, modo compacto, tamanho da letra, crédito opcional no rodapé. Tudo é processado no navegador; nada é enviado a servidores. Também em Markdown, em um .zip com as imagens, ou passe para outra IA e continue a conversa por lá.
 
 🇵🇹 Português (Portugal)
-Guarde em PDF ou imprima conversas com qualquer IA ou site, numa vista limpa sem menus nem botões. Código realçado (Prism, Highlight.js…), tabelas, imagens e fórmulas; conversas completas, mesmo longas. Ajustes: título, ocultar as suas mensagens, modo compacto, tamanho da letra, crédito opcional no rodapé. Tudo é processado no navegador; nada é enviado para servidores. Também em Markdown, num .zip com as imagens, ou passe-a para outra IA e continue lá a conversa.
+Exporta também as imagens e os artefactos do Claude. Grátis, sem limites e de código aberto. Guarde em PDF ou imprima conversas com qualquer IA ou site, numa vista limpa sem menus nem botões. Código realçado (Prism, Highlight.js…), tabelas, imagens e fórmulas; conversas completas, mesmo longas. Ajustes: título, ocultar as suas mensagens, modo compacto, tamanho da letra, crédito opcional no rodapé. Tudo é processado no navegador; nada é enviado para servidores. Também em Markdown, num .zip com as imagens, ou passe-a para outra IA e continue lá a conversa.
 
 🇳🇱 Nederlands
-Sla gesprekken met elke AI of website op als pdf of druk ze af, in een strak overzicht zonder menu’s of knoppen. Code met syntaxismarkering (Prism, Highlight.js …), tabellen, afbeeldingen en formules; volledige gesprekken, ook lange. Instellingen: titel, eigen berichten verbergen, compacte modus, lettergrootte, optionele vermelding in de voettekst. Alles gebeurt in je browser; er gaat niets naar een server. Ook als Markdown, als .zip met de afbeeldingen, of geef het door aan een andere AI om daar verder te praten.
+Exporteert ook afbeeldingen en artefacten van Claude. Gratis, onbeperkt en open source. Sla gesprekken met elke AI of website op als pdf of druk ze af, in een strak overzicht zonder menu’s of knoppen. Code met syntaxismarkering (Prism, Highlight.js …), tabellen, afbeeldingen en formules; volledige gesprekken, ook lange. Instellingen: titel, eigen berichten verbergen, compacte modus, lettergrootte, optionele vermelding in de voettekst. Alles gebeurt in je browser; er gaat niets naar een server. Ook als Markdown, als .zip met de afbeeldingen, of geef het door aan een andere AI om daar verder te praten.
 
 🇵🇱 Polski
-Zapisuj do PDF lub drukuj rozmowy z dowolną AI lub stroną w przejrzystym widoku bez menu i przycisków. Kod z podświetlaniem składni (Prism, Highlight.js…), tabele, obrazy i wzory; pełne rozmowy, także długie. Ustawienia: tytuł, ukrywanie własnych wiadomości, tryb kompaktowy, rozmiar czcionki, opcjonalna informacja w stopce. Wszystko dzieje się w przeglądarce; nic nie jest wysyłane na serwer. Także w Markdown, w pliku .zip z obrazami albo przekaż ją innej AI, by tam kontynuować rozmowę.
+Eksportuje też obrazy i artefakty Claude’a. Za darmo, bez limitów i z otwartym kodem. Zapisuj do PDF lub drukuj rozmowy z dowolną AI lub stroną w przejrzystym widoku bez menu i przycisków. Kod z podświetlaniem składni (Prism, Highlight.js…), tabele, obrazy i wzory; pełne rozmowy, także długie. Ustawienia: tytuł, ukrywanie własnych wiadomości, tryb kompaktowy, rozmiar czcionki, opcjonalna informacja w stopce. Wszystko dzieje się w przeglądarce; nic nie jest wysyłane na serwer. Także w Markdown, w pliku .zip z obrazami albo przekaż ją innej AI, by tam kontynuować rozmowę.
 
 🇹🇷 Türkçe
-Herhangi bir yapay zekâ veya sitedeki sohbetleri menü ve düğme olmadan temiz bir görünümde PDF olarak kaydedin veya yazdırın. Sözdizimi vurgulu kod (Prism, Highlight.js…), tablolar, görseller ve formüller; uzunlar dâhil eksiksiz sohbetler. Ayarlar: başlık, kendi mesajlarını gizleme, sıkı mod, yazı boyutu, isteğe bağlı altbilgi notu. Her şey tarayıcıda işlenir; hiçbir şey sunucuya gönderilmez. Ayrıca Markdown olarak, görselleriyle birlikte .zip içinde ya da sohbete orada devam etmek için başka bir yapay zekâya aktararak.
+Görselleri ve Claude Artifact’lerini de dışa aktarır. Ücretsiz, sınırsız ve açık kaynak. Herhangi bir yapay zekâ veya sitedeki sohbetleri menü ve düğme olmadan temiz bir görünümde PDF olarak kaydedin veya yazdırın. Sözdizimi vurgulu kod (Prism, Highlight.js…), tablolar, görseller ve formüller; uzunlar dâhil eksiksiz sohbetler. Ayarlar: başlık, kendi mesajlarını gizleme, sıkı mod, yazı boyutu, isteğe bağlı altbilgi notu. Her şey tarayıcıda işlenir; hiçbir şey sunucuya gönderilmez. Ayrıca Markdown olarak, görselleriyle birlikte .zip içinde ya da sohbete orada devam etmek için başka bir yapay zekâya aktararak.
 
 🇷🇺 Русский
-Сохраняйте в PDF или печатайте диалоги с любым ИИ или сайтом в чистом виде, без меню и кнопок. Код с подсветкой синтаксиса (Prism, Highlight.js…), таблицы, изображения и формулы; полные диалоги, даже длинные. Настройки: заголовок, скрытие своих сообщений, компактный режим, размер шрифта, отключаемая подпись внизу. Всё обрабатывается в браузере; ничего не отправляется на серверы. А также в Markdown, в .zip с изображениями, или передайте диалог другому ИИ, чтобы продолжить его там.
+Экспортирует также изображения и артефакты Claude. Бесплатно, без ограничений и с открытым кодом. Сохраняйте в PDF или печатайте диалоги с любым ИИ или сайтом в чистом виде, без меню и кнопок. Код с подсветкой синтаксиса (Prism, Highlight.js…), таблицы, изображения и формулы; полные диалоги, даже длинные. Настройки: заголовок, скрытие своих сообщений, компактный режим, размер шрифта, отключаемая подпись внизу. Всё обрабатывается в браузере; ничего не отправляется на серверы. А также в Markdown, в .zip с изображениями, или передайте диалог другому ИИ, чтобы продолжить его там.
 
 🇯🇵 日本語
-あらゆる AI やサイトの会話を、メニューやボタンのないすっきりした表示で PDF 保存・印刷できます。コードの色分け（Prism、Highlight.js など）、表、画像、数式に対応し、長い会話も全体を取り込みます。タイトル編集、自分のメッセージの非表示、コンパクト表示、文字サイズ、フッターのクレジット（任意）を設定可能。処理はすべてブラウザ内で行われ、サーバーには何も送信されません。 Markdown や画像入りの .zip でも保存でき、別の AI に渡して会話を続けることもできます。
+画像や Claude のアーティファクトも書き出せます。無料、無制限、オープンソースです。 あらゆる AI やサイトの会話を、メニューやボタンのないすっきりした表示で PDF 保存・印刷できます。コードの色分け（Prism、Highlight.js など）、表、画像、数式に対応し、長い会話も全体を取り込みます。タイトル編集、自分のメッセージの非表示、コンパクト表示、文字サイズ、フッターのクレジット（任意）を設定可能。処理はすべてブラウザ内で行われ、サーバーには何も送信されません。 Markdown や画像入りの .zip でも保存でき、別の AI に渡して会話を続けることもできます。
 
 🇰🇷 한국어
-모든 AI와 사이트의 대화를 메뉴나 버튼 없는 깔끔한 화면으로 PDF 저장하거나 인쇄하세요. 구문 강조 코드(Prism, Highlight.js 등), 표, 이미지, 수식을 지원하며 긴 대화도 전체를 담습니다. 제목 편집, 내 메시지 숨기기, 간결 모드, 글자 크기, 선택적 바닥글 표시를 설정할 수 있습니다. 모든 처리는 브라우저에서 이루어지며 서버로 전송되지 않습니다. Markdown이나 이미지가 담긴 .zip으로도 저장하고, 다른 AI로 넘겨 대화를 이어 갈 수도 있습니다.
+이미지와 Claude 아티팩트도 내보냅니다. 무료이고 제한이 없으며 오픈 소스입니다. 모든 AI와 사이트의 대화를 메뉴나 버튼 없는 깔끔한 화면으로 PDF 저장하거나 인쇄하세요. 구문 강조 코드(Prism, Highlight.js 등), 표, 이미지, 수식을 지원하며 긴 대화도 전체를 담습니다. 제목 편집, 내 메시지 숨기기, 간결 모드, 글자 크기, 선택적 바닥글 표시를 설정할 수 있습니다. 모든 처리는 브라우저에서 이루어지며 서버로 전송되지 않습니다. Markdown이나 이미지가 담긴 .zip으로도 저장하고, 다른 AI로 넘겨 대화를 이어 갈 수도 있습니다.
 
 🇨🇳 简体中文
-以简洁视图（无菜单和按钮）将任何 AI 或网站上的对话保存为 PDF 或打印。支持代码语法高亮（Prism、Highlight.js 等）、表格、图片和公式，长对话也能完整保存。可设置标题、隐藏自己的消息、紧凑模式、字号以及可选的页脚署名。所有处理均在浏览器中完成，不会发送到任何服务器。 也可导出为 Markdown、带图片的 .zip，或交给另一个 AI 继续对话。
+还能导出图片和 Claude Artifacts。免费、无限制、开源。 以简洁视图（无菜单和按钮）将任何 AI 或网站上的对话保存为 PDF 或打印。支持代码语法高亮（Prism、Highlight.js 等）、表格、图片和公式，长对话也能完整保存。可设置标题、隐藏自己的消息、紧凑模式、字号以及可选的页脚署名。所有处理均在浏览器中完成，不会发送到任何服务器。 也可导出为 Markdown、带图片的 .zip，或交给另一个 AI 继续对话。
 
 🇹🇼 繁體中文
-以簡潔檢視（無選單和按鈕）將任何 AI 或網站上的對話儲存為 PDF 或列印。支援程式碼語法醒目顯示（Prism、Highlight.js 等）、表格、圖片和公式，長對話也能完整保存。可設定標題、隱藏自己的訊息、緊湊模式、字級以及可選的頁尾署名。所有處理均在瀏覽器中完成，不會傳送到任何伺服器。 也可匯出為 Markdown、含圖片的 .zip，或交給另一個 AI 繼續對話。
+還能匯出圖片和 Claude Artifacts。免費、無限制、開源。 以簡潔檢視（無選單和按鈕）將任何 AI 或網站上的對話儲存為 PDF 或列印。支援程式碼語法醒目顯示（Prism、Highlight.js 等）、表格、圖片和公式，長對話也能完整保存。可設定標題、隱藏自己的訊息、緊湊模式、字級以及可選的頁尾署名。所有處理均在瀏覽器中完成，不會傳送到任何伺服器。 也可匯出為 Markdown、含圖片的 .zip，或交給另一個 AI 繼續對話。
 
 https://github.com/GofioDesign/IA-PDF.MD.IA

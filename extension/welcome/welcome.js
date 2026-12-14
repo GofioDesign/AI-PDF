@@ -173,3 +173,7 @@ setInterval(() => { if (document.body.dataset.step === '0' && !pinned) checkPinn
     setTimeout(tick, wait);
   })();
 }
+
+
+// «Compártela» en la pantalla final, debajo de la donación (2.2.9)
+renderShare(document.getElementById('shareBox'), { big: true });

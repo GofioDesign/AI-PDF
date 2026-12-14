@@ -12,7 +12,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
-        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint', 'optBranches', 'branchesTitle', 'branchHead', 'optThreads', 'threadsTitle', 'pickAll', 'pickNone', 'beta', 'betaHint',
+        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint', 'optBranches', 'branchesTitle', 'branchHead', 'optThreads', 'threadsTitle', 'pickAll', 'pickNone', 'beta', 'betaHint', 'shareButton', 'shareLead', 'shareText', 'shareCopy', 'shareCopied', 'shareMail', 'shareMore', 'toc',
         'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote', 'step3Send', 'stepAisPanel', 'openAisPanel', 'aisHere', 'panelDone', 'step2Typing']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
@@ -618,6 +618,34 @@ BETA = {
 }
 for _lang, _t in BETA.items():
     L[_lang].update(zip(['beta', 'betaHint'], _t))
+
+# «Compártela» (2.2.9): botón, frase de la bienvenida, texto que se comparte ({name} = nombre de la extensión),
+# copiar enlace, copiado, correo y «más opciones» (menú del sistema)
+SHARE = {
+  'es': ('Compártela', '¿Conoces a alguien a quien le vendría bien? Compártela, también es una forma de apoyar el proyecto.', 'Uso {name} para guardar mis chats con IA en PDF o Markdown y pasarlos a otra IA. Es gratis:', 'Copiar enlace', 'Enlace copiado ✓', 'Correo', 'Más opciones…'),
+  'en': ('Share it', 'Know someone who would find it useful? Share it: that helps the project too.', 'I use {name} to save my AI chats as PDF or Markdown and pass them to another AI. It’s free:', 'Copy link', 'Link copied ✓', 'Email', 'More options…'),
+  'fr': ('Partagez-la', 'Vous connaissez quelqu’un à qui elle serait utile ? Partagez-la : c’est aussi une façon de soutenir le projet.', 'J’utilise {name} pour enregistrer mes chats d’IA en PDF ou Markdown et les passer à une autre IA. C’est gratuit :', 'Copier le lien', 'Lien copié ✓', 'E-mail', 'Plus d’options…'),
+  'de': ('Teilen', 'Kennen Sie jemanden, dem sie helfen würde? Teilen Sie sie – auch so unterstützen Sie das Projekt.', 'Ich speichere meine KI-Chats mit {name} als PDF oder Markdown und gebe sie an andere KIs weiter. Kostenlos:', 'Link kopieren', 'Link kopiert ✓', 'E-Mail', 'Weitere Optionen …'),
+  'it': ('Condividila', 'Conosci qualcuno a cui potrebbe servire? Condividila: è anche un modo per sostenere il progetto.', 'Uso {name} per salvare le mie chat con l’IA in PDF o Markdown e passarle a un’altra IA. È gratis:', 'Copia link', 'Link copiato ✓', 'E-mail', 'Altre opzioni…'),
+  'pt_BR': ('Compartilhe', 'Conhece alguém que acharia útil? Compartilhe: também é uma forma de apoiar o projeto.', 'Uso o {name} para salvar meus chats com IA em PDF ou Markdown e passá-los para outra IA. É grátis:', 'Copiar link', 'Link copiado ✓', 'E-mail', 'Mais opções…'),
+  'pt_PT': ('Partilhe', 'Conhece alguém a quem daria jeito? Partilhe: também é uma forma de apoiar o projeto.', 'Uso o {name} para guardar os meus chats com IA em PDF ou Markdown e passá-los para outra IA. É grátis:', 'Copiar ligação', 'Ligação copiada ✓', 'E-mail', 'Mais opções…'),
+  'nl': ('Delen', 'Ken je iemand die er iets aan heeft? Deel hem: zo steun je het project ook.', 'Ik gebruik {name} om mijn AI-chats op te slaan als pdf of Markdown en door te geven aan een andere AI. Gratis:', 'Link kopiëren', 'Link gekopieerd ✓', 'E-mail', 'Meer opties…'),
+  'pl': ('Udostępnij', 'Znasz kogoś, komu by się przydała? Udostępnij ją – to też wsparcie dla projektu.', 'Używam {name}, by zapisywać czaty z AI do PDF lub Markdown i przekazywać je innej AI. Za darmo:', 'Kopiuj link', 'Skopiowano link ✓', 'E-mail', 'Więcej opcji…'),
+  'tr': ('Paylaş', 'İşine yarayacak birini tanıyor musunuz? Paylaşın; bu da projeye destek olur.', 'Yapay zekâ sohbetlerimi PDF veya Markdown olarak kaydetmek ve başka bir yapay zekâya aktarmak için {name} kullanıyorum. Ücretsiz:', 'Bağlantıyı kopyala', 'Bağlantı kopyalandı ✓', 'E-posta', 'Diğer seçenekler…'),
+  'ru': ('Поделиться', 'Знаете, кому это пригодится? Поделитесь — это тоже поддержка проекта.', 'Я сохраняю чаты с ИИ в PDF или Markdown и передаю их другому ИИ с помощью {name}. Бесплатно:', 'Копировать ссылку', 'Ссылка скопирована ✓', 'Почта', 'Другие варианты…'),
+  'ja': ('シェアする', '役に立ちそうな人がいたら、ぜひシェアしてください。それもプロジェクトの応援になります。', '{name} で AI チャットを PDF や Markdown に保存したり、別の AI に渡したりしています。無料です：', 'リンクをコピー', 'リンクをコピーしました ✓', 'メール', 'その他…'),
+  'ko': ('공유하기', '도움이 될 만한 사람이 있나요? 공유해 주세요. 그것도 프로젝트를 응원하는 방법입니다.', '{name}(으)로 AI 채팅을 PDF나 Markdown으로 저장하고 다른 AI로 넘기고 있어요. 무료예요:', '링크 복사', '링크 복사됨 ✓', '이메일', '더 보기…'),
+  'zh_CN': ('分享', '认识用得上的人吗？分享给他们，这也是对项目的支持。', '我用 {name} 把 AI 聊天保存为 PDF 或 Markdown，还能交给另一个 AI。免费：', '复制链接', '链接已复制 ✓', '邮件', '更多选项…'),
+  'zh_TW': ('分享', '認識用得上的人嗎？分享給他們，這也是對專案的支持。', '我用 {name} 把 AI 聊天儲存為 PDF 或 Markdown，還能交給另一個 AI。免費：', '複製連結', '已複製連結 ✓', '電子郵件', '更多選項…'),
+}
+for _lang, _t in SHARE.items():
+    L[_lang].update(zip(['shareButton', 'shareLead', 'shareText', 'shareCopy', 'shareCopied', 'shareMail', 'shareMore'], _t))
+
+# Índice con enlaces (2.2.10): casilla y título
+TOC_WORD = {'es': 'Índice', 'en': 'Contents', 'fr': 'Sommaire', 'de': 'Inhalt', 'it': 'Indice', 'pt_BR': 'Índice', 'pt_PT': 'Índice',
+            'nl': 'Inhoud', 'pl': 'Spis treści', 'tr': 'İçindekiler', 'ru': 'Оглавление', 'ja': '目次', 'ko': '목차', 'zh_CN': '目录', 'zh_TW': '目錄'}
+for _lang, _t in TOC_WORD.items():
+    L[_lang]['toc'] = _t
 
 # Nota final del .md (con el crédito activado): {ai} = la IA o web de origen,
 # {name} = el nombre corto de la extensión (enlazado), para que cambie solo con él
