@@ -47,6 +47,23 @@ PAGE = {
 # Notas por versión, de la más nueva a la más antigua. Cada elemento de la
 # lista es un punto; puede llevar <strong>.
 NOTES = {
+  '2.2.10': {
+    'es': ['<strong>Índice con enlaces</strong> al principio del PDF y del .md: salta a cada pregunta, hilo o rama. Se quita con la casilla «Índice».'],
+    'en': ['<strong>Clickable table of contents</strong> at the top of the PDF and the .md: jump to each question, thread or branch. Turn it off with “Contents”.'],
+    'fr': ['<strong>Sommaire cliquable</strong> en tête du PDF et du .md : allez à chaque question, fil ou branche. Désactivable avec « Sommaire ».'],
+    'de': ['<strong>Anklickbares Inhaltsverzeichnis</strong> am Anfang von PDF und .md: zu jeder Frage, jedem Thread oder Zweig springen. Abschaltbar mit „Inhalt“.'],
+    'it': ['<strong>Indice cliccabile</strong> all’inizio del PDF e del .md: vai a ogni domanda, thread o ramo. Si toglie con la casella «Indice».'],
+    'pt_BR': ['<strong>Índice clicável</strong> no início do PDF e do .md: vá direto a cada pergunta, thread ou ramificação. Desative com «Índice».'],
+    'pt_PT': ['<strong>Índice clicável</strong> no início do PDF e do .md: salte para cada pergunta, thread ou ramo. Desative com «Índice».'],
+    'nl': ['<strong>Klikbare inhoudsopgave</strong> bovenaan de pdf en de .md: spring naar elke vraag, thread of vertakking. Uit te zetten met ‘Inhoud’.'],
+    'pl': ['<strong>Klikalny spis treści</strong> na początku PDF i .md: przejdź do każdego pytania, wątku lub gałęzi. Wyłączysz go polem „Spis treści”.'],
+    'tr': ['PDF ve .md başında <strong>tıklanabilir içindekiler</strong>: her soruya, başlığa veya dala atlayın. «İçindekiler» kutusuyla kapatılır.'],
+    'ru': ['<strong>Кликабельное оглавление</strong> в начале PDF и .md: переход к любому вопросу, ветке обсуждения или ветке чата. Отключается флажком «Оглавление».'],
+    'ja': ['PDF と .md の先頭に<strong>クリックできる目次</strong>。各質問・スレッド・ブランチへ移動できます。「目次」で非表示にできます。'],
+    'ko': ['PDF와 .md 맨 앞에 <strong>클릭할 수 있는 목차</strong>: 각 질문, 스레드, 분기로 바로 이동합니다. "목차"로 끌 수 있습니다.'],
+    'zh_CN': ['PDF 和 .md 开头新增<strong>可点击的目录</strong>：直接跳到每个问题、线程或分支。可用“目录”关闭。'],
+    'zh_TW': ['PDF 和 .md 開頭新增<strong>可點選的目錄</strong>：直接跳到每個問題、討論串或分支。可用「目錄」關閉。'],
+  },
   '2.2.9': {
     'es': ['Nuevo botón <strong>«Compártela»</strong> junto a «Apoya el proyecto»: envía la extensión por Mastodon, Bluesky, diaspora* o correo, o copia el enlace, a quien le pueda servir.'],
     'en': ['New <strong>“Share it”</strong> button next to “Support the project”: send the extension by Mastodon, Bluesky, diaspora* or email, or copy the link, to anyone who might find it useful.'],

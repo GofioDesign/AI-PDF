@@ -63,7 +63,7 @@ function sanitize(html) {
 // ---------------------------------------------------------------------------
 // Opciones (se recuerdan entre usos)
 // ---------------------------------------------------------------------------
-const OPTS = { prompts: true, labels: true, compact: false, dark: false, credit: true, font: 'normal' };
+const OPTS = { prompts: true, labels: true, compact: false, dark: false, credit: true, toc: true, font: 'normal' };
 
 function applyOpts(o) {
   document.body.classList.toggle('no-prompts', !o.prompts);
@@ -71,6 +71,8 @@ function applyOpts(o) {
   document.body.classList.toggle('compact', o.compact);
   document.body.classList.toggle('dark', o.dark);
   document.body.classList.toggle('no-credit', !o.credit);
+  document.body.classList.toggle('no-toc', !o.toc);
+  buildToc();
   document.body.classList.remove('font-small', 'font-normal', 'font-large');
   document.body.classList.add(`font-${o.font}`);
 }
@@ -82,7 +84,7 @@ let currentSite = '';
 async function initOpts() {
   let o = { ...OPTS };
   try { o = { ...OPTS, ...(await chrome.storage.local.get(OPTS)) }; } catch {}
-  const map = { optPrompts: 'prompts', optLabels: 'labels', optCompact: 'compact', optDark: 'dark', optCredit: 'credit' };
+  const map = { optPrompts: 'prompts', optLabels: 'labels', optCompact: 'compact', optDark: 'dark', optCredit: 'credit', optToc: 'toc' };
   for (const [id, key] of Object.entries(map)) {
     const el = document.getElementById(id);
     el.checked = o[key];
@@ -193,6 +195,7 @@ function picker(label, names, items, section) {
     const on = boxes.filter((b) => b.checked).length;
     boxes.forEach((b, i) => { items[i].hidden = !b.checked; });
     section.hidden = !on;
+    buildToc();
     sum.textContent = `${label} (${on}/${boxes.length}) `;
     const beta = document.createElement('span');
     beta.className = 'beta';
@@ -230,6 +233,55 @@ function picker(label, names, items, section) {
 // ---------------------------------------------------------------------------
 // Render
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Índice con enlaces (2.2.10): una entrada por pregunta (o, si se ocultan mis
+// mensajes, por la respuesta que la sigue) y por cada hilo o rama visible.
+// Los enlaces internos se conservan en el PDF de Chrome y en el .md.
+// ---------------------------------------------------------------------------
+let tocSeq = 0;
+function buildToc() {
+  const nav = document.getElementById('toc');
+  const box = document.getElementById('messages');
+  if (!nav || !box) return;
+  const prompts = !document.body.classList.contains('no-prompts');
+  const short = (s) => { s = s.replace(/\s+/g, ' ').trim(); return s.length > 90 ? `${s.slice(0, 88).trimEnd()}…` : s; };
+  const entries = [];
+  for (const el of box.querySelectorAll(':scope > section.msg.user, :scope > .extra')) {
+    if (el.matches('.extra')) {
+      if (el.hidden) continue;
+      const groups = [...el.querySelectorAll('.extra-group')].filter((g) => !g.hidden);
+      entries.push({ text: el.querySelector('.extra-title').textContent, target: el.querySelector('.extra-title'), sub: groups.map((g) => ({ text: g.querySelector('.extra-head').textContent, target: g.querySelector('.extra-head') })) });
+      continue;
+    }
+    const target = prompts ? el : el.nextElementSibling?.matches('section.msg.assistant') ? el.nextElementSibling : null;
+    const text = short(el.querySelector('.body')?.textContent || '');
+    if (target && text) entries.push({ text, target });
+  }
+  nav.replaceChildren();
+  const count = entries.reduce((a, e) => a + 1 + (e.sub?.length || 0), 0);
+  nav.hidden = count < 2;
+  if (nav.hidden) return;
+  const h = document.createElement('h2');
+  h.className = 'toc-title';
+  h.textContent = t('toc');
+  nav.appendChild(h);
+  const list = (items) => {
+    const ol = document.createElement('ol');
+    for (const e of items) {
+      if (!e.target.id) e.target.id = `toc-${++tocSeq}`;
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `#${e.target.id}`;
+      a.textContent = e.text;
+      li.appendChild(a);
+      if (e.sub?.length) li.appendChild(list(e.sub));
+      ol.appendChild(li);
+    }
+    return ol;
+  };
+  nav.appendChild(list(entries));
+}
+
 function render(data) {
   currentSite = data.site || '';
   const lang = (chrome.i18n.getUILanguage() || 'es').split('-')[0];
@@ -327,6 +379,7 @@ function render(data) {
     });
   }
 
+  buildToc();
   fitBoards();
 
   // Resaltado de código
@@ -388,12 +441,12 @@ async function maybeAsk() {
 // Markdown: descargar y copiar (lo mismo que se ve, con las opciones actuales)
 // ---------------------------------------------------------------------------
 function markdown(extra = {}) {
-  const { prompts, labels, credit } = currentOpts;
+  const { prompts, labels, credit, toc } = currentOpts;
   const name = `[${t('extShortName')}](${t('moreUrl')})`;
   const creditNote = t('mdCredit').replace('{ai}', currentSite || 'IA').replace('{name}', name);
   return toMarkdown(document.getElementById('doc'), {
     prompts: prompts || document.getElementById('optPrompts').closest('label').hidden,
-    labels, credit, creditNote, image: t('mdImage'), design: t('mdDesign'), ...extra
+    labels, credit, toc, creditNote, image: t('mdImage'), design: t('mdDesign'), ...extra
   });
 }
 

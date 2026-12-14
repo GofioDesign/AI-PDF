@@ -244,6 +244,9 @@
   "shareMore": {
     "message": "Altre opzioni…"
   },
+  "toc": {
+    "message": "Indice"
+  },
   "sendTo": {
     "message": "Invia a:"
   },
@@ -395,7 +398,10 @@
     "message": "Tutte le modifiche su GitHub"
   },
   "newsVersions": {
-    "message": "2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.10,2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_10": {
+    "message": "<strong>Indice cliccabile</strong> all’inizio del PDF e del .md: vai a ogni domanda, thread o ramo. Si toglie con la casella «Indice»."
   },
   "news_2_2_9": {
     "message": "Nuovo pulsante <strong>«Condividila»</strong> accanto a «Sostieni il progetto»: invia l’estensione via Mastodon, Bluesky, diaspora* o e-mail, o copia il link, a chi potrebbe servire."

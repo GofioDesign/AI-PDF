@@ -12,7 +12,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'welcomeRepo', 'moreLink', 'moreUrl',
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
-        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint', 'optBranches', 'branchesTitle', 'branchHead', 'optThreads', 'threadsTitle', 'pickAll', 'pickNone', 'beta', 'betaHint', 'shareButton', 'shareLead', 'shareText', 'shareCopy', 'shareCopied', 'shareMail', 'shareMore',
+        'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint', 'optBranches', 'branchesTitle', 'branchHead', 'optThreads', 'threadsTitle', 'pickAll', 'pickNone', 'beta', 'betaHint', 'shareButton', 'shareLead', 'shareText', 'shareCopy', 'shareCopied', 'shareMail', 'shareMore', 'toc',
         'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote', 'step3Send', 'stepAisPanel', 'openAisPanel', 'aisHere', 'panelDone', 'step2Typing']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
@@ -640,6 +640,12 @@ SHARE = {
 }
 for _lang, _t in SHARE.items():
     L[_lang].update(zip(['shareButton', 'shareLead', 'shareText', 'shareCopy', 'shareCopied', 'shareMail', 'shareMore'], _t))
+
+# Índice con enlaces (2.2.10): casilla y título
+TOC_WORD = {'es': 'Índice', 'en': 'Contents', 'fr': 'Sommaire', 'de': 'Inhalt', 'it': 'Indice', 'pt_BR': 'Índice', 'pt_PT': 'Índice',
+            'nl': 'Inhoud', 'pl': 'Spis treści', 'tr': 'İçindekiler', 'ru': 'Оглавление', 'ja': '目次', 'ko': '목차', 'zh_CN': '目录', 'zh_TW': '目錄'}
+for _lang, _t in TOC_WORD.items():
+    L[_lang]['toc'] = _t
 
 # Nota final del .md (con el crédito activado): {ai} = la IA o web de origen,
 # {name} = el nombre corto de la extensión (enlazado), para que cambie solo con él

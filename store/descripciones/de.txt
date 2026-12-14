@@ -1,6 +1,6 @@
 Speichern oder drucken Sie Ihre Gespräche mit jeder KI als PDF – in einer sauberen, gut lesbaren Ansicht ohne Menüs, Schaltflächen und Seitenleisten.
 
-Auch als Markdown, als .zip mit den Bildern – oder geben Sie es an eine andere KI weiter, um das Gespräch dort fortzusetzen.
+Auch als Markdown, als .zip mit den Bildern – oder geben Sie es an eine andere KI weiter, um das Gespräch dort fortzusetzen. Exportiert auch Bilder und Artefakte von Claude. Kostenlos, unbegrenzt und Open Source.
 
 FUNKTIONIERT MIT
 • Den wichtigsten KI-Assistenten, etwa ChatGPT, Claude oder Gemini.
@@ -18,6 +18,7 @@ DAS BEKOMMEN SIE
 
 MEHR ALS EIN PDF
 • Markdown: Laden Sie die .md herunter oder kopieren Sie sie, mit denselben Optionen wie beim PDF.
+• Ein anklickbares Inhaltsverzeichnis am Anfang von PDF und .md, um zu jeder Frage zu springen.
 • Eine .zip mit der .md, den Bildern, den Designs und den Artefakten von Claude als eigene Dateien (in der Testphase).
 • Geben Sie den Chat an eine andere KI weiter: Wählen Sie Ihre KIs unter „Meine KIs“, klicken Sie auf die gewünschte und fügen Sie den Chat mit der Schaltfläche „Chat hier einfügen“ ein. Ohne Sie wird nie etwas gesendet (in der Testphase).
 • Weitere Zweige des Chats: die Versionen, die beim Bearbeiten einer Nachricht oder beim Neugenerieren einer Antwort entstehen (in der Testphase).

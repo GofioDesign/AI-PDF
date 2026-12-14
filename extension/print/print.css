@@ -286,3 +286,14 @@ body.dark .ai-perm { background: #3a3110; border-color: #7a6420; color: #f3e3b0;
 .beta { display: inline-block; vertical-align: middle; margin-left: 2px; padding: 0 6px; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 16px; letter-spacing: .03em; text-transform: uppercase; color: #8a4b00; background: #ffe3b3; cursor: help; }
 .dark .beta { color: #ffd28a; background: #5a3a10; }
 @media print { .beta { display: none; } }
+
+/* Índice con enlaces (2.2.10); sale en el PDF con sus enlaces */
+.toc { margin: 0 0 28px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--accent) 4%, transparent); }
+.toc[hidden], body.no-toc .toc { display: none; }
+.toc-title { margin: 0 0 8px; font-size: 1.05em; }
+.toc ol { margin: 0; padding-left: 1.4em; }
+.toc ol ol { margin-top: 2px; list-style: lower-alpha; }
+.toc li { margin: 3px 0; }
+.toc a { color: var(--accent); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+@media print { .toc { break-inside: avoid-page; background: none; } }

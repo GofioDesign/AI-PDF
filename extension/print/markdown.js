@@ -3,6 +3,7 @@
 // título (editado o no), línea de datos y un <section class="msg …"> por turno.
 //   opts.prompts  incluir los mensajes del usuario
 //   opts.labels   cabecera por turno («Tú:», «ChatGPT:»…)
+//   opts.toc      índice con enlaces (el de la vista, nav.toc)
 //   opts.credit   nota final (opts.creditNote, Markdown ya montado)
 //   opts.image / opts.design   notas en lugar de imágenes no públicas y diseños
 //   opts.asset(el)  (para el .zip) ruta del archivo de una imagen o de un diseño
@@ -155,11 +156,26 @@
     if (title) out.push(`# ${esc(title)}`);
     const meta = doc.querySelector('.doc-head .meta');
     if (meta) out.push(`*${inline(meta).trim()}*`);
+    // Índice con enlaces (si se ve en la vista): lista con enlaces a anclas <a id>
+    const toc = doc.querySelector('nav.toc');
+    const targets = new Set();
+    if (opts.toc && toc && !toc.hidden) {
+      const list = (ol, depth) => [...ol.children].flatMap((li) => {
+        const a = li.querySelector(':scope > a');
+        const id = a.getAttribute('href').slice(1);
+        targets.add(id);
+        const sub = li.querySelector(':scope > ol');
+        return [`${'  '.repeat(depth)}- [${esc(a.textContent.trim())}](#${id})`, ...(sub ? list(sub, depth + 1) : [])];
+      });
+      const ol = toc.querySelector('ol');
+      if (ol) out.push(`## ${esc(toc.querySelector('.toc-title')?.textContent.trim() || '')}`, list(ol, 0).join('\n'));
+    }
+    const anchor = (el) => (el.id && targets.has(el.id) ? `<a id="${el.id}"></a>\n\n` : '');
     for (const msg of doc.querySelectorAll('section.msg, .extra-title, .extra-head')) {
       // Hilos o ramas ocultos con su opción: fuera
       if (msg.closest('.extra[hidden], .extra-group[hidden]')) continue;
       if (!msg.matches('section.msg')) {
-        out.push(`${msg.matches('.extra-title') ? '##' : '###'} ${esc(msg.textContent.trim())}`);
+        out.push(`${anchor(msg)}${msg.matches('.extra-title') ? '##' : '###'} ${esc(msg.textContent.trim())}`);
         continue;
       }
       if (!prompts && msg.classList.contains('user')) continue;
@@ -168,6 +184,8 @@
       if (!text) continue;
       const who = msg.querySelector('.who')?.textContent.trim();
       out.push('---');
+      const an = anchor(msg).trim();
+      if (an) out.push(an);
       if (labels && who) out.push(`**${esc(who)}:**`);
       out.push(text);
     }

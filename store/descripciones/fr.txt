@@ -1,6 +1,6 @@
 Enregistrez en PDF ou imprimez vos conversations avec n’importe quelle IA dans une vue épurée et facile à lire : sans menus, boutons ni barres latérales.
 
-Aussi en Markdown, en .zip avec ses images, ou transmettez-la à une autre IA pour y poursuivre la conversation.
+Aussi en Markdown, en .zip avec ses images, ou transmettez-la à une autre IA pour y poursuivre la conversation. Exporte aussi les images et les artefacts de Claude. Gratuite, sans limite et open source.
 
 FONCTIONNE AVEC
 • Les principaux assistants d’IA, comme ChatGPT, Claude ou Gemini.
@@ -18,6 +18,7 @@ CE QUE VOUS OBTENEZ
 
 BIEN PLUS QU’UN PDF
 • Markdown : téléchargez le .md ou copiez-le, avec les mêmes options que le PDF.
+• Une table des matières cliquable en tête du PDF et du .md, pour aller à chaque question.
 • Un .zip avec le .md, les images, les designs et les artefacts de Claude dans des fichiers séparés (en test).
 • Transmettez le chat à une autre IA : choisissez vos IA dans « Mes IA », cliquez sur celle que vous voulez et collez le chat avec le bouton « Coller le chat ici ». Rien n’est jamais envoyé sans vous (en test).
 • Autres branches du chat : les versions créées quand vous modifiez un message ou régénérez une réponse (en test).

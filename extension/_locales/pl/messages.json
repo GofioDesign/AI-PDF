@@ -244,6 +244,9 @@
   "shareMore": {
     "message": "Więcej opcji…"
   },
+  "toc": {
+    "message": "Spis treści"
+  },
   "sendTo": {
     "message": "Wyślij do:"
   },
@@ -395,7 +398,10 @@
     "message": "Wszystkie zmiany na GitHubie"
   },
   "newsVersions": {
-    "message": "2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.10,2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_10": {
+    "message": "<strong>Klikalny spis treści</strong> na początku PDF i .md: przejdź do każdego pytania, wątku lub gałęzi. Wyłączysz go polem „Spis treści”."
   },
   "news_2_2_9": {
     "message": "Nowy przycisk <strong>„Udostępnij”</strong> obok „Wesprzyj projekt”: wyślij rozszerzenie przez Mastodon, Bluesky, diaspora* lub e-mail albo skopiuj link dla osób, którym może się przydać."

@@ -81,6 +81,8 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 - **Compártela** (2.2.9): `extension/share.js` + `share.css`, `renderShare(box, {big})` en la vista (junto a «Apoya el proyecto»), en el aviso de donación y en la pantalla final de la bienvenida. Enlaces de compartir de cada red con `shareText` y la ficha de la tienda (`STORE_URL`); «Más opciones…» con `navigator.share` si existe.
 
+- **Índice** (2.2.10): `buildToc()` en print.js rellena `nav#toc` (casilla «Índice», `toc` en OPTS) con una entrada por pregunta (o por la respuesta siguiente si se ocultan mis mensajes) y por cada hilo o rama visible; se rehace al cambiar opciones o desplegables. markdown.js lo copia como lista con enlaces a `<a id="toc-n">`. Los enlaces internos se conservan en el PDF de Chrome.
+
 ## Capturas de la tienda
 
 - `node tools/screens/shots.js [idiomas]` genera `store/chrome/vista/<idioma>/01-05.png` con la vista real (stub de `chrome.*`, chats de ejemplo en `T`: español para `es`, inglés para el resto). `python3 tools/screens/pages.py` genera el `README.md` de cada carpeta, la página «Ver capturas» enlazada desde cada descripción (`SHOTS_URL`). Repetir ambos si cambia la vista.

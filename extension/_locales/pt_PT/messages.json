@@ -244,6 +244,9 @@
   "shareMore": {
     "message": "Mais opções…"
   },
+  "toc": {
+    "message": "Índice"
+  },
   "sendTo": {
     "message": "Enviar para:"
   },
@@ -395,7 +398,10 @@
     "message": "Todas as alterações no GitHub"
   },
   "newsVersions": {
-    "message": "2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.10,2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_10": {
+    "message": "<strong>Índice clicável</strong> no início do PDF e do .md: salte para cada pergunta, thread ou ramo. Desative com «Índice»."
   },
   "news_2_2_9": {
     "message": "Novo botão <strong>«Partilhe»</strong> ao lado de «Apoie o projeto»: envie a extensão por Mastodon, Bluesky, diaspora* ou e-mail, ou copie a ligação, a quem lhe possa dar jeito."
