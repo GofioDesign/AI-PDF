@@ -1,5 +1,7 @@
 // Chats de IA → Vista limpia + PDF — service worker
-importScripts('targets.js');
+// En Chrome es un service worker; en Firefox, una página de fondo que ya carga
+// targets.js antes (background.scripts del manifest de Firefox).
+if (typeof importScripts === 'function') importScripts('targets.js');
 
 // Pantalla de bienvenida: al instalar, y al actualizar desde la 1.x
 // (los usuarios de la versión anterior descubren que ahora vale para cualquier IA).
@@ -123,17 +125,25 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   return true;
 });
 
-// Páginas que Chrome no deja leer a ninguna extensión: las suyas (chrome://),
-// las de extensiones (también nuestra bienvenida) y la Chrome Web Store.
+// Páginas que el navegador no deja leer a ninguna extensión: las suyas
+// (chrome://, about:, resource:), las de extensiones (también nuestra
+// bienvenida) y las tiendas (Chrome Web Store; en Firefox, addons.mozilla.org
+// y otros dominios de Mozilla).
 function isRestricted(url) {
-  return !!url && (/^(chrome|chrome-extension|chrome-search|chrome-untrusted|edge|about|devtools|view-source):/i.test(url) ||
-    /^https:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore)\//i.test(url));
+  return !!url && (/^(chrome|chrome-extension|chrome-search|chrome-untrusted|edge|about|devtools|view-source|moz-extension|resource):/i.test(url) ||
+    /^https:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore)\//i.test(url) ||
+    /^https:\/\/((discovery\.)?addons\.mozilla\.org|(\w+\.)?accounts\.firefox\.com|support\.mozilla\.org|addons\.cdn\.mozilla\.net)\//i.test(url));
 }
 
 // En esas páginas, en vez del «!», el panel lateral explica qué hacer y deja
-// elegir «Mis IAs». sidePanel.open necesita el clic: se llama sin esperar nada antes.
+// elegir «Mis IAs». Abrirlo necesita el clic: se llama sin esperar nada antes.
+// Chrome: sidePanel; Firefox: la barra lateral (sidebarAction).
 function openPanel(tab) {
-  return chrome.sidePanel.open({ windowId: tab.windowId }).then(() => true, (err) => {
+  const sidebar = globalThis.browser?.sidebarAction;
+  const open = chrome.sidePanel?.open ? chrome.sidePanel.open({ windowId: tab.windowId })
+    : sidebar?.open ? (sidebar.setPanel({ windowId: tab.windowId, panel: chrome.runtime.getURL('options/panel.html') }).catch(() => {}), sidebar.open())
+    : Promise.reject(new Error('sin panel lateral'));
+  return open.then(() => true, (err) => {
     console.warn('[IA → PDF · MD · IA] panel', err);
     return false;
   });

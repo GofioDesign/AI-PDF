@@ -316,6 +316,9 @@
   "historyTitle": {
     "message": "История версий"
   },
+  "history230": {
+    "message": "Теперь и для Firefox."
+  },
   "history2210": {
     "message": "Кликабельное оглавление в просмотре, PDF и .md."
   },

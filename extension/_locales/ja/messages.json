@@ -316,6 +316,9 @@
   "historyTitle": {
     "message": "バージョン履歴"
   },
+  "history230": {
+    "message": "Firefox にも対応しました。"
+  },
   "history2210": {
     "message": "表示・PDF・.md にクリックできる目次。"
   },

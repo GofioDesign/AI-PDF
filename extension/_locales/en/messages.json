@@ -316,6 +316,9 @@
   "historyTitle": {
     "message": "Version history"
   },
+  "history230": {
+    "message": "Now also for Firefox."
+  },
   "history2210": {
     "message": "Clickable table of contents in the view, the PDF and the .md."
   },

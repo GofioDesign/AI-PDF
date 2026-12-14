@@ -316,6 +316,9 @@
   "historyTitle": {
     "message": "版本历史"
   },
+  "history230": {
+    "message": "现在也支持 Firefox。"
+  },
   "history2210": {
     "message": "视图、PDF 和 .md 中的可点击目录。"
   },

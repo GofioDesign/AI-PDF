@@ -2,15 +2,15 @@
 
 ![IA → PDF · MD · IA: guarda tus chats con IA en PDF o Markdown, o pásalos a otra IA](store/og/social-preview-1280x640.png)
 
-Extensión de Chrome para **imprimir o guardar en PDF o Markdown tus conversaciones con una IA**, o **pasarlas a otra IA**, en una vista limpia: sin menús, botones ni barras laterales, con el código resaltado, tablas, fórmulas, imágenes y enlaces.
+Extensión de Chrome y Firefox para **imprimir o guardar en PDF o Markdown tus conversaciones con una IA**, o **pasarlas a otra IA**, en una vista limpia: sin menús, botones ni barras laterales, con el código resaltado, tablas, fórmulas, imágenes y enlaces.
 
-[**Instalar desde la Chrome Web Store**](https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap) · [Descargar el zip](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) · [Política de privacidad](PRIVACY.md)
+[**Instalar desde la Chrome Web Store**](https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap) · Firefox (próximamente en addons.mozilla.org) · [Descargar el zip](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) · [Política de privacidad](PRIVACY.md)
 
 ![Vista limpia de un chat, lista para imprimir o guardar en PDF, Markdown o .zip](store/chrome/vista/es/01-vista.png)
 
 [Más capturas, en 15 idiomas](store/chrome/vista/) · [Bienvenida](store/bienvenida/) · [PDF de ejemplo](store/ejemplo.pdf)
 
-> *In English:* AI → PDF · MD · AI is a Chrome extension that turns an AI chat (ChatGPT, Claude, Gemini and more) into a clean page you can print, save as PDF, Markdown or .zip, or pass to another AI to carry on. Everything runs locally in your browser. Available in 15 languages.
+> *In English:* AI → PDF · MD · AI is a Chrome and Firefox extension that turns an AI chat (ChatGPT, Claude, Gemini and more) into a clean page you can print, save as PDF, Markdown or .zip, or pass to another AI to carry on. Everything runs locally in your browser. Available in 15 languages.
 
 ## Funciona con
 
@@ -82,6 +82,7 @@ Al actualizar a una versión con novedades se abre, en segundo plano, una págin
 
 | Versión | Mejoras |
 |---|---|
+| 2.3.0 | También para Firefox (zip propio en cada release; ver FIREFOX.md). |
 | 2.2.10 | Índice con enlaces al principio de la vista, del PDF y del .md. |
 | 2.2.9 | Botón «Compártela» (Mastodon, Bluesky, diaspora*, correo o copiar enlace) para recomendar la extensión. |
 | 2.2.8 | Etiqueta «beta» en lo que aún está en pruebas. |
@@ -119,6 +120,8 @@ No recoge, envía ni guarda ningún dato fuera de tu navegador. Solo lee la pest
 
 Instalada así no se actualiza sola: repite los pasos con cada versión nueva.
 
+**En Firefox (140 o posterior):** cuando esté publicada, desde addons.mozilla.org. Para probarla antes: descarga `ia-pdf-md-ia-<versión>-firefox.zip` del [último release](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest), abre `about:debugging#/runtime/this-firefox` → **Cargar complemento temporal…** y elige el zip (se quita al cerrar Firefox). Detalles en [FIREFOX.md](FIREFOX.md).
+
 ## Si una IA deja de funcionar
 
 Las webs de IA cambian a menudo. Si en alguna sale vacío o mal, abre un [issue](https://github.com/GofioDesign/IA-PDF.MD.IA/issues) con el nombre del sitio y, si puedes, una captura.
@@ -148,7 +151,7 @@ store/            capturas, bienvenida, imagen social y descripciones para la Ch
 - **Cambiar un texto:** edítalo en `tools/locales.py` y ejecuta `python3 tools/locales.py`, que regenera `extension/_locales/`.
 - **Novedades de una versión:** añade sus notas al principio de `NOTES` en `tools/news.py` y su línea al historial de la bienvenida (`tools/locales.py` y `welcome/welcome.html`).
 - **Capturas:** `node tools/screens/shots.js` (vista en los 15 idiomas y `store/ejemplo.pdf`) y `node tools/screens/welcome.js` (bienvenida en español e inglés, `store/bienvenida/`).
-- **Generar el zip en local:** `./build.sh` → `dist/ia-pdf-md-ia-<versión>.zip`.
+- **Generar los zips en local:** `./build.sh` → `dist/ia-pdf-md-ia-<versión>.zip` (Chrome) y `dist/ia-pdf-md-ia-<versión>-firefox.zip` (Firefox, con `tools/firefox.py`).
 
 ### Publicar una versión nueva
 
@@ -156,7 +159,7 @@ Los releases son automáticos:
 
 1. Sube `"version"` en `extension/manifest.json` y añade la fila de esa versión al *Historial* de [`CHROMEWEBSTORE.md`](CHROMEWEBSTORE.md); será la nota del release.
 2. Fusiona en `main`. El workflow **Release** ([`.github/workflows/release.yml`](.github/workflows/release.yml)) genera el zip y publica el release `v<versión>` con el zip adjunto. Si ese release ya existe, no hace nada.
-3. Sube el zip del release a la Chrome Web Store (elemento existente → *Package → Upload new package*).
+3. Sube el zip del release a la Chrome Web Store (elemento existente → *Package → Upload new package*) y el `-firefox.zip` a addons.mozilla.org ([FIREFOX.md](FIREFOX.md)).
 
 También se puede lanzar a mano en *Actions → Release → Run workflow*.
 

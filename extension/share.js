@@ -1,7 +1,10 @@
 // «Compártela» (2.2.9): botón que despliega cómo compartir la extensión con quien le pueda servir.
 // renderShare(box, { big }) en la bienvenida (pantalla final), la vista de impresión y su aviso de donación.
 // Solo abre enlaces de compartir de cada red con el texto y la dirección de la tienda; no envía nada por su cuenta.
-const STORE_URL = 'https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap';
+// Ficha de la tienda: Chrome Web Store o, en Firefox, addons.mozilla.org (slug elegido al subirla: FIREFOX.md)
+const STORE_URL = location.protocol === 'moz-extension:'
+  ? 'https://addons.mozilla.org/firefox/addon/ia-pdf-md-ia/'
+  : 'https://chromewebstore.google.com/detail/debjfadjodahfmiabgdclllhgoggaiap';
 
 function renderShare(box, opts = {}) {
   const tr = (k, s) => chrome.i18n.getMessage(k, s) || k;

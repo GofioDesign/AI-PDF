@@ -1,6 +1,6 @@
 # IA → PDF · MD · IA — contexto para Claude
 
-Extensión de Chrome (Manifest V3) de **Gofio Design** (Juan Alberto) para **imprimir o guardar en PDF conversaciones con IAs** en una vista limpia: sin menús, botones ni barras laterales, con código resaltado, tablas, fórmulas e imágenes.
+Extensión de Chrome (Manifest V3) de **Gofio Design**, también para **Firefox** desde la 2.3.0 (ver abajo), (Juan Alberto) para **imprimir o guardar en PDF conversaciones con IAs** en una vista limpia: sin menús, botones ni barras laterales, con código resaltado, tablas, fórmulas e imágenes.
 
 - Nombre traducido según idioma (desde la 2.2.5, elegido por el usuario el 13-12-2026): «IA → PDF · MD · IA», «AI → PDF · MD · AI», «KI → PDF · MD · KI», «YZ → PDF · MD · YZ», «ИИ → PDF · MD · ИИ»… Antes «IA → PDF». Sin `short_name` en el manifest (pasaría de 12 caracteres).
 - Es la **2.0.0 del ítem existente** `debjfadjodahfmiabgdclllhgoggaiap` de la Chrome Web Store (antes «ChatGPT → Vista limpia + impresión», v1.5.1). Nunca crear un ítem nuevo: se pierden usuarios, valoraciones e ID, y los duplicados están prohibidos.
@@ -32,10 +32,11 @@ tools/
   news.py           notas de novedades por versión (15 idiomas); locales.py las incluye
   store_descriptions.py / store_combined.py   generan las descripciones de la tienda por idioma y la combinada (<10 000, lo comprueba el script)
 store/              capturas (chrome/vista, chrome/LEEME.md), bienvenida/, ejemplo.pdf, og/, descripciones (descripciones/<idioma>.txt, descripcion-combinada.txt)
-build.sh            genera dist/ia-pdf-md-ia-<versión>.zip (archivos en la raíz del zip)
+build.sh            genera dist/ia-pdf-md-ia-<versión>.zip (archivos en la raíz del zip) y, con tools/firefox.py, dist/ia-pdf-md-ia-<versión>-firefox.zip
 .github/workflows/release.yml   al llegar a main una versión nueva del manifest, crea el release v<versión> con el zip
 tools/release_notes.py         notas del release = fila de esa versión en el Historial de CHROMEWEBSTORE.md
 CHROMEWEBSTORE.md   campos de la ficha y de privacidad
+FIREFOX.md          versión de Firefox: qué cambia y cómo subirla a addons.mozilla.org (AMO)
 ```
 
 Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta el script; **no edites los messages.json a mano**.
@@ -85,6 +86,13 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 - **Compártela** (2.2.9): `extension/share.js` + `share.css`, `renderShare(box, {big})` en la vista (junto a «Apoya el proyecto»), en el aviso de donación y en la pantalla final de la bienvenida. Enlaces de compartir de cada red con `shareText` y la ficha de la tienda (`STORE_URL`); «Más opciones…» con `navigator.share` si existe.
 
 - **Índice** (2.2.10): `buildToc()` en print.js rellena `nav#toc` (casilla «Índice», `toc` en OPTS) con una entrada por pregunta (o por la respuesta siguiente si se ocultan mis mensajes) y por cada hilo o rama visible; se rehace al cambiar opciones o desplegables. markdown.js lo copia como lista con enlaces a `<a id="toc-n">`. Los enlaces internos se conservan en el PDF de Chrome.
+
+## Firefox (2.3.0)
+
+- Una sola base de código. `tools/firefox.py` copia `extension/` a `dist/firefox/` y cambia: manifest (`background.scripts` con targets.js, `sidebar_action` en vez de `side_panel`/`sidePanel`, `action.default_area: navbar`, gecko id **`ia-pdf-md-ia@gofiodesign.eu`, que no se puede cambiar nunca**, `strict_min_version 140.0`, `data_collection_permissions: none`) y textos (`FX`: step1Text, reviewText, permNote en 15 idiomas; en el resto «Chrome» → «Firefox»; falla si queda alguno).
+- El JS detecta Firefox solo: `importScripts` si existe; `browser.sidebarAction` si no hay `chrome.sidePanel` (setPanel + open sin `await`, necesitan el clic); tienda AMO (`addons.mozilla.org/firefox/addon/ia-pdf-md-ia/`) si `location.protocol === 'moz-extension:'`; `isRestricted` incluye about:, moz-extension:, addons.mozilla.org…
+- Si añades un texto que nombre Chrome o una API solo de Chrome, revisa `tools/firefox.py` y la detección. El workflow pasa `web-ext lint` (0 errores; los avisos de sidePanel/onUserSettingsChanged son esperados).
+- **Sin probar aún en un Firefox real** (la nube no descarga Firefox); el usuario lo prueba con `about:debugging` → «Cargar complemento temporal».
 
 ## Capturas de la tienda
 

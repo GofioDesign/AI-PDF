@@ -8,7 +8,7 @@ _Última actualización: 14 de diciembre de 2026_
 
 - La extensión **lee una pestaña solo cuando pulsas su icono** (o el atajo Alt+Shift+P), y solo la que tienes abierta en ese momento. Lo demás (pasar el chat a otra IA, pegarlo, descargar el .md o el .zip) ocurre solo cuando pulsas sus botones.
 - Lee el texto de la conversación de esa pestaña para crear una vista de impresión limpia, que se abre en una pestaña nueva de tu navegador.
-- Esa copia se guarda temporalmente en la memoria de sesión de Chrome y se borra sola, como muy tarde al cerrar el navegador.
+- Esa copia se guarda temporalmente en la memoria de sesión del navegador (Chrome o Firefox) y se borra sola, como muy tarde al cerrar el navegador.
 - Para completar la copia (imágenes que solo se ven con tu sesión, otras ramas del chat al editar o regenerar, los hilos de un proyecto de Claude Code), la extensión pide esos datos **a la propia web de la IA que tienes abierta**, con tu sesión, igual que hace la página al mostrarlos. No los pide a ninguna otra web.
 - Todo ocurre en tu ordenador. Nada se envía a Gofio Design ni a terceros.
 
@@ -25,7 +25,7 @@ _Última actualización: 14 de diciembre de 2026_
 
 ## Qué guarda
 
-En el almacenamiento local de Chrome, y solo en tu navegador:
+En el almacenamiento local del navegador, y solo en tu navegador:
 
 - Tus **preferencias de la vista de impresión** (por ejemplo, tamaño de letra, si mostrar tus mensajes o el crédito al pie) y la lista de **«Mis IAs»**.
 - La **fecha de instalación** y **cuántas veces has usado la extensión**, únicamente para mostrar de vez en cuando una invitación a valorarla (cada 5 usos, hasta que la valores o elijas no volver a verla) y, como mucho una vez al año, una invitación a hacer una donación voluntaria.

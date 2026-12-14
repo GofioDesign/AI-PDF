@@ -13,7 +13,7 @@ KEYS = ['extName', 'extShortName', 'extDescription', 'actionTitle', 'badgeError'
         'reviewTitle', 'reviewText', 'reviewButton', 'reviewLater', 'reviewNever',
         'donateTitle', 'donateText', 'donateButton', 'donateLater', 'artifactAsk', 'artifactButton', 'moreExtensions', 'supportProject',
         'mdDownload', 'mdCopy', 'mdCopied', 'mdImage', 'mdDesign', 'mdCredit', 'zipDownload', 'zipHint', 'optBranches', 'branchesTitle', 'branchHead', 'optThreads', 'threadsTitle', 'pickAll', 'pickNone', 'beta', 'betaHint', 'shareButton', 'shareLead', 'shareText', 'shareCopy', 'shareCopied', 'shareMail', 'shareMore', 'toc',
-        'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history2210', 'history229', 'history227', 'history226', 'history225', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote', 'step3Send', 'stepAisPanel', 'openAisPanel', 'aisHere', 'panelDone', 'step2Typing']
+        'sendTo', 'myAis', 'myAisHint', 'otherMode', 'reuseTab', 'addHandoff', 'noTargets', 'handoffPrompt', 'handoffCode', 'pasteHere', 'pasteClose', 'sentButton', 'sentClipboard', 'optionsTitle', 'step4Title', 'step4Text', 'tipOptions', 'roadmapTitle', 'roadmap1', 'roadmap2', 'roadmap3', 'roadmapIdeas', 'historyTitle', 'history230', 'history2210', 'history229', 'history227', 'history226', 'history225', 'history220', 'history213', 'history212', 'history211', 'history210', 'history200', 'navBack', 'navNext', 'navFinish', 'doneTitle', 'doneLead', 'pinHint', 'pinDone', 'panelNote', 'privacyTitle', 'permNote', 'step3Send', 'stepAisPanel', 'openAisPanel', 'aisHere', 'panelDone', 'step2Typing']
 
 EXT_ES = 'https://gofiodesign.eu/extensiones.html'
 EXT_EN = 'https://gofiodesign.eu/extensions.html'
@@ -827,6 +827,17 @@ HISTORY_22 = {
 }
 for _lang, _t in HISTORY_22.items():
     L[_lang].update(zip(['history2210', 'history229', 'history227', 'history226', 'history225'], _t))
+
+# Historial 2.3.0: también para Firefox (addons.mozilla.org; tools/firefox.py)
+HISTORY_23 = {
+  'es': 'También para Firefox.', 'en': 'Now also for Firefox.', 'fr': 'Désormais aussi pour Firefox.',
+  'de': 'Jetzt auch für Firefox.', 'it': 'Ora anche per Firefox.', 'pt_BR': 'Agora também para o Firefox.',
+  'pt_PT': 'Agora também para o Firefox.', 'nl': 'Nu ook voor Firefox.', 'pl': 'Teraz także dla Firefoksa.',
+  'tr': 'Artık Firefox için de.', 'ru': 'Теперь и для Firefox.', 'ja': 'Firefox にも対応しました。',
+  'ko': '이제 Firefox에서도 사용할 수 있습니다.', 'zh_CN': '现在也支持 Firefox。', 'zh_TW': '現在也支援 Firefox。',
+}
+for _lang, _t in HISTORY_23.items():
+    L[_lang]['history230'] = _t
 
 # Bienvenida en pantallas: navegación y pantalla final (donación)
 WIZARD = {'es': ('Atrás', 'Siguiente', 'Finalizar', '¡Todo listo!', 'Ya puedes guardar en PDF o Markdown cualquier chat, o pasarlo a otra IA.'), 'en': ('Back', 'Next', 'Finish', 'All set!', 'You can now save any chat as PDF or Markdown, or pass it to another AI.'), 'fr': ('Retour', 'Suivant', 'Terminer', 'Tout est prêt !', 'Vous pouvez maintenant enregistrer n’importe quel chat en PDF ou en Markdown, ou le passer à une autre IA.'), 'de': ('Zurück', 'Weiter', 'Fertig', 'Alles bereit!', 'Du kannst jetzt jeden Chat als PDF oder Markdown speichern oder an eine andere KI weitergeben.'), 'it': ('Indietro', 'Avanti', 'Fine', 'Tutto pronto!', 'Ora puoi salvare qualsiasi chat in PDF o Markdown, o passarla a un’altra IA.'), 'pt_BR': ('Voltar', 'Próximo', 'Concluir', 'Tudo pronto!', 'Agora você pode salvar qualquer chat em PDF ou Markdown, ou passá-lo para outra IA.'), 'pt_PT': ('Voltar', 'Seguinte', 'Concluir', 'Tudo pronto!', 'Já pode guardar qualquer chat em PDF ou Markdown, ou passá-lo para outra IA.'), 'nl': ('Terug', 'Volgende', 'Voltooien', 'Helemaal klaar!', 'Je kunt nu elke chat als PDF of Markdown bewaren, of doorgeven aan een andere AI.'), 'pl': ('Wstecz', 'Dalej', 'Zakończ', 'Gotowe!', 'Teraz możesz zapisać dowolny czat jako PDF lub Markdown albo przekazać go innej AI.'), 'tr': ('Geri', 'İleri', 'Bitir', 'Her şey hazır!', 'Artık her sohbeti PDF veya Markdown olarak kaydedebilir ya da başka bir yapay zekâya aktarabilirsin.'), 'ru': ('Назад', 'Далее', 'Готово', 'Всё готово!', 'Теперь можно сохранить любой чат в PDF или Markdown или передать его другому ИИ.'), 'ja': ('戻る', '次へ', '完了', '準備完了！', 'どのチャットも PDF や Markdown で保存したり、別の AI に渡したりできます。'), 'ko': ('이전', '다음', '완료', '모두 준비됐어요!', '이제 어떤 채팅이든 PDF나 Markdown으로 저장하거나 다른 AI로 넘길 수 있습니다.'), 'zh_CN': ('上一步', '下一步', '完成', '一切就绪！', '现在你可以把任何聊天保存为 PDF 或 Markdown，或交给另一个 AI。'), 'zh_TW': ('上一步', '下一步', '完成', '一切就緒！', '現在你可以把任何聊天儲存為 PDF 或 Markdown，或交給另一個 AI。')}

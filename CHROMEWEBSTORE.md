@@ -1,11 +1,11 @@
 # Chrome Web Store — IA → PDF · MD · IA
 
-> Última actualización: 2026-12-14 · Versión 2.2.10 (publicada en la tienda: la 2.1.2, según sus estadísticas: 1.5.1, 2.0.0 y 2.1.2; de la 2.1.3 a la 2.2.10, pendientes de enviar)
+> Última actualización: 2026-12-14 · Versión 2.3.0 (publicada en la tienda: la 2.1.2, según sus estadísticas: 1.5.1, 2.0.0 y 2.1.2; de la 2.1.3 a la 2.3.0, pendientes de enviar). Firefox: [FIREFOX.md](FIREFOX.md)
 > Elemento existente: `debjfadjodahfmiabgdclllhgoggaiap` (antes «ChatGPT → Vista limpia + impresión», v1.5.1)
 
 **Cómo subirla:** en la consola de desarrollador abre el elemento existente → **Package → Upload new package** → el zip del [último release](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) (o `dist/ia-pdf-md-ia-<versión>.zip` de `./build.sh`). No crees un elemento nuevo, para conservar usuarios, valoraciones e ID.
 
-**Al subir la 2.2.10, en la consola (todo cambia desde la 2.1.2 publicada):**
+**Al subir la 2.3.0, en la consola (todo cambia desde la 2.1.2 publicada):**
 - *Store listing → Description*: pegar **cada uno de los 15 idiomas** (`store/descripciones/<idioma>.txt` o `store/descripciones.html`), o en todos la combinada `store/descripcion-combinada.txt` (9.388 caracteres; la consola no admite más de 10.000). Lo que aún se está probando lleva «(en pruebas)».
 - *Store listing → imágenes*: promo, marquesina y 5 capturas por idioma (ver «Imágenes» abajo y `store/chrome/LEEME.md`).
 - *Privacy practices*: pegar el propósito único y **todas** las justificaciones de abajo (nuevas en la 2.2.8 y vigentes en la 2.2.10; incluyen `sidePanel`).
@@ -105,6 +105,7 @@ https://github.com/GofioDesign/IA-PDF.MD.IA/blob/main/PRIVACY.md
 
 | Versión | Fecha | Cambios | Estado |
 |---|---|---|---|
+| 2.3.0 | 2026-12-14 | También para Firefox: `./build.sh` y el release generan además `ia-pdf-md-ia-<versión>-firefox.zip` (`tools/firefox.py`: página de fondo en vez de service worker, barra lateral `sidebar_action` en vez de `sidePanel`, id de gecko, `data_collection_permissions: none`, textos sin «Chrome»). En Chrome no cambia nada salvo esta línea en el historial de la bienvenida. Subida a AMO: FIREFOX.md. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.10 | 2026-12-14 | Índice con enlaces al principio de la vista, del PDF (los enlaces internos se conservan) y del .md (anclas `<a id>`): una entrada por pregunta (o por su respuesta si se ocultan mis mensajes) y por cada hilo o rama visible; casilla «Índice». Descripción: al principio, que exporta imágenes y artefactos y que es gratis, sin límites y de código abierto; viñeta del índice. Nota de novedades. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.9 | 2026-12-13 | Botón «Compártela» (Mastodon, Bluesky, diaspora*, correo, copiar enlace y, si Chrome lo ofrece, el menú del sistema) junto a «Apoya el proyecto» en la vista, en el aviso de donación y en la pantalla final de la bienvenida; enlaza a la ficha de la tienda. No sale en el PDF. Nota de novedades. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.8 | 2026-12-13 | Etiqueta «beta» (con aviso al pasar el ratón) en lo que aún está en pruebas: «Pasar a» otra IA, «Descargar .zip» y los desplegables «Hilos» y «Otras ramas». Descripción breve y larga nuevas en 15 idiomas (Markdown, .zip, pasar a otra IA, ramas, hilos de Claude Code, «(en pruebas)»); propósito único y justificaciones de permisos nuevos; política de privacidad más precisa. Sin permisos nuevos. | Pendiente de enviar |
