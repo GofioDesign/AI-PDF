@@ -47,6 +47,23 @@ PAGE = {
 # Notas por versión, de la más nueva a la más antigua. Cada elemento de la
 # lista es un punto; puede llevar <strong>.
 NOTES = {
+  '2.2.11': {
+    'es': ['<strong>Barra renovada</strong>: las acciones, en una fila; las casillas de la vista, en «Opciones».'],
+    'en': ['<strong>Redesigned toolbar</strong>: actions in one row, view settings under “Options”.'],
+    'fr': ['<strong>Barre repensée</strong> : les actions sur une ligne, les réglages de la vue dans « Options ».'],
+    'de': ['<strong>Neu gestaltete Leiste</strong>: Aktionen in einer Reihe, Ansichtseinstellungen unter „Optionen“.'],
+    'it': ['<strong>Barra rinnovata</strong>: le azioni in una riga, le impostazioni della vista in «Opzioni».'],
+    'pt_BR': ['<strong>Barra renovada</strong>: as ações numa linha, os ajustes da visualização em “Opções”.'],
+    'pt_PT': ['<strong>Barra renovada</strong>: as ações numa linha, as definições da vista em «Opções».'],
+    'nl': ['<strong>Vernieuwde werkbalk</strong>: acties op één rij, weergave-instellingen onder ‘Opties’.'],
+    'pl': ['<strong>Nowy pasek</strong>: akcje w jednym rzędzie, ustawienia widoku w „Opcje”.'],
+    'tr': ['<strong>Yenilenen çubuk</strong>: işlemler tek satırda, görünüm ayarları «Seçenekler» altında.'],
+    'ru': ['<strong>Обновлённая панель</strong>: действия в одну строку, настройки вида в меню «Настройки».'],
+    'ja': ['<strong>ツールバーを刷新</strong>：操作は 1 行に、表示の設定は「オプション」に。'],
+    'ko': ['<strong>새로워진 도구 모음</strong>: 작업은 한 줄에, 보기 설정은 "옵션"에.'],
+    'zh_CN': ['<strong>全新工具栏</strong>：操作排成一行，视图设置收进“选项”。'],
+    'zh_TW': ['<strong>全新工具列</strong>：操作排成一列，檢視設定收進「選項」。'],
+  },
   '2.2.10': {
     'es': ['<strong>Índice con enlaces</strong> al principio del PDF y del .md: salta a cada pregunta, hilo o rama. Se quita con la casilla «Índice».'],
     'en': ['<strong>Clickable table of contents</strong> at the top of the PDF and the .md: jump to each question, thread or branch. Turn it off with “Contents”.'],

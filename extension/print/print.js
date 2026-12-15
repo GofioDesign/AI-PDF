@@ -224,8 +224,6 @@ function picker(label, names, items, section) {
     menu.appendChild(l);
   });
   det.appendChild(menu);
-  // Cerrar al pulsar fuera
-  document.addEventListener('click', (e) => { if (det.open && !det.contains(e.target)) det.open = false; });
   document.getElementById('pickers').appendChild(det);
   update();
 }
@@ -664,6 +662,13 @@ function notFound() {
   cl.href = t('moreUrl');
   await initOpts();
   document.getElementById('printBtn').addEventListener('click', () => window.print());
+  // Desplegables de la barra («Opciones», hilos, ramas): se cierran al pulsar fuera o con Esc
+  const menus = () => document.querySelectorAll('#toolbar details[open]');
+  document.addEventListener('click', (e) => menus().forEach((d) => { if (!d.contains(e.target)) d.open = false; }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    menus().forEach((d) => { d.open = false; if (d.contains(document.activeElement)) d.querySelector('summary').focus(); });
+  });
   initMarkdown();
   await initSend();
 

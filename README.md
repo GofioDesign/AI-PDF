@@ -82,6 +82,7 @@ Al actualizar a una versión con novedades se abre, en segundo plano, una págin
 
 | Versión | Mejoras |
 |---|---|
+| 2.2.11 | Barra de la vista remodelada: acciones arriba, ajustes en «Opciones», enlaces secundarios abajo; lista para idiomas de derecha a izquierda. |
 | 2.2.10 | Índice con enlaces al principio de la vista, del PDF y del .md. |
 | 2.2.9 | Botón «Compártela» (Mastodon, Bluesky, diaspora*, correo o copiar enlace) para recomendar la extensión. |
 | 2.2.8 | Etiqueta «beta» en lo que aún está en pruebas. |
