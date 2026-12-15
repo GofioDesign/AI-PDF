@@ -177,3 +177,5 @@ setInterval(() => { if (document.body.dataset.step === '0' && !pinned) checkPinn
 
 // «Compártela» en la pantalla final, debajo de la donación (2.2.9)
 renderShare(document.getElementById('shareBox'), { big: true });
+// Franja «Apoya el proyecto» en cada paso (la pantalla final ya lo tiene en grande)
+renderSupport(document.getElementById('supportBox'));

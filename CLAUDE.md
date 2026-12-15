@@ -21,6 +21,7 @@ extension/
                     y markdown.js: toMarkdown(main#doc, opts) → .md de lo que se ve (botones «Descargar .md» y «Copiar Markdown»)
   targets.js        IAs destino de «Pasar a» (AI_TARGETS); aimenu.js: lista «Mis IAs»
   share.js|css      botón «Compártela»
+  support.js|css    franja «Apoya el proyecto» (bienvenida y novedades)
   options/          página de opciones y panel lateral (panel.html)
   lib/              highlight.js (+ licencia) y su tema github, marked, zip.js
   welcome/          bienvenida en pantallas (asistente en welcome.js: Atrás/Siguiente, puntos, flechas; al final «¡Todo listo!» con la donación en grande): 4 pasos (1 fijar, 2 «Mis IAs»: botón que abre el panel lateral, cuyo «Confirmar» manda `aisConfirmed` y pasa de pantalla; 3 «Abre tu chat en {ai}» con el nombre escribiéndose; 4 guardar o «Pasar a»), trucos, «Lo próximo» (roadmap: ROADMAP en locales.py), historial plegable (HISTORY en locales.py; añade cada versión nueva) y botón grande de donar. Roadmap e historial también en el README
@@ -66,6 +67,7 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 
 ## Vista de impresión
 
+- **Barra** (2.2.11, maqueta B elegida por el usuario el 15-12-2026): fila 1 = «Imprimir / Guardar PDF» (único botón azul), .md, Copiar, .zip, «⚙ Opciones» (`details#optMenu`: casillas y tamaño) y los desplegables de hilos y ramas; fila 2 = «Pasar a»; abajo `printHint` con Más extensiones, Apoya el proyecto y Compártela. Contenido 860 px, igual que la hoja: la fila 1 cabe en los 15 idiomas (el alemán, 856 px, es el más largo; si se añade un botón, medirlo). Propiedades lógicas (`inline-start/end`) para el árabe. Los `details` de la barra se cierran al pulsar fuera o con Esc (print.js). Guías: jakubkrehel/skills «better-layout» e Impeccable.
 - Opciones (guardadas en `storage`): mostrar mis mensajes, quién habla, índice, compacto, tema oscuro en pantalla, tamaño de letra y **crédito al pie «Generado con IA → PDF · MD · IA · gofiodesign.eu», activado por defecto**.
 - Título editable con un clic.
 - **Imágenes y .zip** (2.2.6): `inlineImages` (al principio de extract.js) pide cada imagen con la sesión de la página (`fetch` con credenciales y, si falla, sin ellas), la reduce (máx. 2000 px, WebP) y la deja como `data:` con la dirección original en `data-orig` (el .md suelto enlaza esa dirección). Presupuesto 6 MB por la cuota de 10 MB de `storage.session`. «Descargar .zip» (`zipFiles` en print.js, `lib/zip.js` sin compresión): `<título>/<título>.md`, `images/`, `designs/` (HTML de cada página de un diseño) y `artifacts/` (original de cada artefacto). Probado en local con una imagen que exige cookie; **pendiente de probar en ChatGPT real**.
@@ -85,6 +87,7 @@ Para cambiar un texto: edítalo en `tools/locales.py` (los 15 idiomas) y ejecuta
 - **Compártela** (2.2.9): `extension/share.js` + `share.css`, `renderShare(box, {big})` en la vista (junto a «Apoya el proyecto»), en el aviso de donación y en la pantalla final de la bienvenida. Enlaces de compartir de cada red con `shareText` y la ficha de la tienda (`STORE_URL`); «Más opciones…» con `navigator.share` si existe.
 
 - **Índice** (2.2.10): `buildToc()` en print.js rellena `nav#toc` (casilla «Índice», `toc` en OPTS) con una entrada por pregunta (o por la respuesta siguiente si se ocultan mis mensajes) y por cada hilo o rama visible; se rehace al cambiar opciones o desplegables. markdown.js lo copia como lista con enlaces a `<a id="toc-n">`. Los enlaces internos se conservan en el PDF de Chrome.
+- **Apoya el proyecto** (2.2.12, pedido por el usuario el 15-12-2026: «como la de valóranos»): `extension/support.js` + `support.css`, `renderSupport(box, {rate})`, franja con el formato del aviso de valoración (título en negrita, texto y botones Donar, Compártela, Valórala, Ideas y código en GitHub). En la bienvenida, en cada paso entre la tarjeta y la privacidad (oculta en la pantalla final, que ya tiene la donación en grande), sin «Valórala»; en novedades, arriba, con «Valórala». Textos `support*` en locales.py.
 
 ## Capturas de la tienda
 

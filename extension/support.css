@@ -1,0 +1,25 @@
+/* «Apoya el proyecto» (2.2.12): mismo formato que el aviso de valoración de la vista */
+.support-bar {
+  display: flex; gap: 16px; align-items: flex-start; margin: 0 0 22px; padding: 18px 20px; border-radius: 16px;
+  background: #eef4fe; border: 1px solid #b9d2fa; color: #1f2328; font-size: 15px; line-height: 1.5; text-align: left;
+}
+.support-icon {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: #fff; color: #e53935; font-size: 22px; line-height: 1; box-shadow: 0 2px 8px rgba(26,115,232,.15);
+}
+.support-body { flex: 1; min-width: 0; }
+.support-body p { margin: 0 0 12px; color: #3d4650; }
+.support-body strong { color: #1f2328; }
+.support-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sbtn {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; text-decoration: none;
+  padding: 7px 16px; border-radius: 999px; border: 1px solid #dde3ea; background: #fff; color: #1f2328;
+}
+.sbtn:hover { background: #f4f6fa; }
+.sbtn.primary { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+.sbtn.primary:hover { background: #1765cc; }
+.sbtn.primary .sbtn-mark { color: #fff; }
+.sbtn-mark { color: #e8a200; }
+.support-actions .share summary { padding: 6px 16px; font-size: 14px; }
+.support-actions .share-menu { left: 0; transform: none; }
+@media (max-width: 560px) { .support-bar { flex-direction: column; } }

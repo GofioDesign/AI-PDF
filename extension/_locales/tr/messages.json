@@ -247,6 +247,21 @@
   "toc": {
     "message": "İçindekiler"
   },
+  "supportTitle": {
+    "message": "Beğendiniz mi? Büyümesine yardım edin."
+  },
+  "supportText": {
+    "message": "Ücretsiz, reklamsız ve açık kaynak. Böyle destek olabilirsiniz:"
+  },
+  "supportDonate": {
+    "message": "Bağış yap"
+  },
+  "supportRate": {
+    "message": "Puan ver"
+  },
+  "supportIdeas": {
+    "message": "GitHub’da fikir ve kod"
+  },
   "sendTo": {
     "message": "Gönder:"
   },
@@ -315,6 +330,12 @@
   },
   "historyTitle": {
     "message": "Sürüm geçmişi"
+  },
+  "history2212": {
+    "message": "Bağış, paylaşım ve katkı karşılama ve yenilikler sayfasında göz önünde."
+  },
+  "history2211": {
+    "message": "Daha düzenli çubuk, ayarlar «Seçenekler» altında."
   },
   "history2210": {
     "message": "Görünümde, PDF’de ve .md’de tıklanabilir içindekiler."
@@ -413,7 +434,13 @@
     "message": "Tüm değişiklikler GitHub'da"
   },
   "newsVersions": {
-    "message": "2.2.10,2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.12,2.2.11,2.2.10,2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_12": {
+    "message": "<strong>Projeye destek</strong>: bağış, paylaşım ve katkı artık karşılama ekranında ve bu sayfada göz önünde."
+  },
+  "news_2_2_11": {
+    "message": "<strong>Yenilenen çubuk</strong>: işlemler tek satırda, görünüm ayarları «Seçenekler» altında."
   },
   "news_2_2_10": {
     "message": "PDF ve .md başında <strong>tıklanabilir içindekiler</strong>: her soruya, başlığa veya dala atlayın. «İçindekiler» kutusuyla kapatılır."
