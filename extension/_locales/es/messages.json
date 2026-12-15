@@ -316,6 +316,9 @@
   "historyTitle": {
     "message": "Historial de versiones"
   },
+  "history2211": {
+    "message": "Barra de la vista más ordenada, con los ajustes en «Opciones»."
+  },
   "history2210": {
     "message": "Índice con enlaces en la vista, el PDF y el .md."
   },
@@ -413,7 +416,10 @@
     "message": "Todos los cambios en GitHub"
   },
   "newsVersions": {
-    "message": "2.2.10,2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.11,2.2.10,2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_11": {
+    "message": "<strong>Barra renovada</strong>: las acciones, en una fila; las casillas de la vista, en «Opciones»."
   },
   "news_2_2_10": {
     "message": "<strong>Índice con enlaces</strong> al principio del PDF y del .md: salta a cada pregunta, hilo o rama. Se quita con la casilla «Índice»."

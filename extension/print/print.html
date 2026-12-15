@@ -10,44 +10,54 @@
 </head>
 <body>
   <div class="toolbar" id="toolbar">
-    <div class="toolbar-inner">
-      <img src="../icons/icon-32.png" alt="" width="22" height="22">
-      <label><input type="checkbox" id="optPrompts" checked> <span data-i18n="optPrompts"></span></label>
-      <label><input type="checkbox" id="optLabels" checked> <span data-i18n="optLabels"></span></label>
-      <span class="pickers" id="pickers"></span>
-      <label><input type="checkbox" id="optCompact"> <span data-i18n="optCompact"></span></label>
-      <label><input type="checkbox" id="optCredit" checked> <span data-i18n="optCredit"></span></label>
-      <label><input type="checkbox" id="optToc" checked> <span data-i18n="toc"></span></label>
-      <label><input type="checkbox" id="optDark"> <span data-i18n="optDark"></span></label>
-      <label><span data-i18n="optFont"></span>
-        <select id="optFont">
-          <option value="small" data-i18n="fontSmall"></option>
-          <option value="normal" data-i18n="fontNormal" selected></option>
-          <option value="large" data-i18n="fontLarge"></option>
-        </select>
-      </label>
-      <div class="print-col">
+    <div class="tb">
+      <div class="tb-row tb-main">
+        <img class="tb-logo" src="../icons/icon-32.png" alt="" width="22" height="22">
         <button id="printBtn" type="button" data-i18n="printButton"></button>
-        <div class="md-row">
+        <div class="tb-group" role="group">
           <button id="mdDownload" type="button" class="md-btn" data-i18n="mdDownload"></button>
           <button id="mdCopy" type="button" class="md-btn" data-i18n="mdCopy"></button>
           <button id="zipDownload" type="button" class="md-btn" data-i18n-title="zipHint"><span data-i18n="zipDownload"></span> <span class="beta" data-i18n="beta" data-i18n-title="betaHint"></span></button>
         </div>
-        <a class="support" id="supportLink" target="_blank" rel="noopener"><span data-i18n="supportProject"></span> <span class="heart" aria-hidden="true">♥</span></a>
-        <span class="share-box" id="shareBox"></span>
+        <details class="tb-menu" id="optMenu">
+          <summary data-i18n="optionsTitle"></summary>
+          <div class="tb-menu-panel">
+        <label><input type="checkbox" id="optPrompts" checked> <span data-i18n="optPrompts"></span></label>
+        <label><input type="checkbox" id="optLabels" checked> <span data-i18n="optLabels"></span></label>
+        <label><input type="checkbox" id="optToc" checked> <span data-i18n="toc"></span></label>
+        <label><input type="checkbox" id="optCompact"> <span data-i18n="optCompact"></span></label>
+        <label><input type="checkbox" id="optCredit" checked> <span data-i18n="optCredit"></span></label>
+        <label><input type="checkbox" id="optDark"> <span data-i18n="optDark"></span></label>
+        <label><span data-i18n="optFont"></span>
+          <select id="optFont">
+            <option value="small" data-i18n="fontSmall"></option>
+            <option value="normal" data-i18n="fontNormal" selected></option>
+            <option value="large" data-i18n="fontLarge"></option>
+          </select>
+        </label>
+          </div>
+        </details>
+        <span class="pickers" id="pickers"></span>
+      </div>
+      <div class="tb-row send-row" id="sendRow">
+        <span class="send-label"><span data-i18n="sendTo"></span> <span class="beta" data-i18n="beta" data-i18n-title="betaHint"></span></span>
+        <span class="send-buttons" id="sendButtons"></span>
+        <button type="button" class="ai-edit" id="aiEdit" aria-expanded="false" aria-controls="aiInline" data-i18n="myAis"></button>
+        <span class="send-status" id="sendStatus" role="status"></span>
+      </div>
+      <div class="ai-inline" id="aiInline" hidden>
+        <p class="ai-hint" data-i18n="myAisHint"></p>
+        <div id="aiMenu"></div>
+      </div>
+      <div class="tb-row tb-foot">
+        <p class="hint" data-i18n="printHint"></p>
+        <div class="tb-aside">
+          <a class="more" id="moreLink" target="_blank" rel="noopener" data-i18n="moreExtensions"></a>
+          <a class="support" id="supportLink" target="_blank" rel="noopener"><span data-i18n="supportProject"></span> <span class="heart" aria-hidden="true">♥</span></a>
+          <span class="share-box" id="shareBox"></span>
+        </div>
       </div>
     </div>
-    <div class="send-row" id="sendRow">
-      <span class="send-label"><span data-i18n="sendTo"></span> <span class="beta" data-i18n="beta" data-i18n-title="betaHint"></span></span>
-      <span class="send-buttons" id="sendButtons"></span>
-      <button type="button" class="ai-edit" id="aiEdit" aria-expanded="false" aria-controls="aiInline" data-i18n="myAis"></button>
-      <span class="send-status" id="sendStatus" role="status"></span>
-    </div>
-    <div class="ai-inline" id="aiInline" hidden>
-      <p class="ai-hint" data-i18n="myAisHint"></p>
-      <div id="aiMenu"></div>
-    </div>
-    <p class="hint"><span data-i18n="printHint"></span> <a class="more" id="moreLink" target="_blank" rel="noopener" data-i18n="moreExtensions"></a></p>
   </div>
 
   <div class="review-bar" id="reviewBar" role="region" hidden>
