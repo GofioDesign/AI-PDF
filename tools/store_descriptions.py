@@ -12,6 +12,7 @@ LANGS_LINE = {
 }
 
 D = {}
+SEP = lambda k: '' if k in ('ja', 'zh_CN', 'zh_TW') else ' '  # sin espacio tras 。 en chino y japonés
 
 D['es'] = f'''Guarda en PDF o imprime tus conversaciones con cualquier IA en una vista limpia y fácil de leer: sin menús, botones ni barras laterales.
 
@@ -933,7 +934,7 @@ for _k in D:
     _i = next(i for i, b in enumerate(_s) if b == _s[3])  # QUÉ OBTIENES
     _s.insert(_i + 1, MORE[_k] + f'\n{SHOTS[_k][1]}: {SHOTS_URL.format(lang=_k)}')
     _j = next(i for i, b in enumerate(_s) if b.split('\n')[1:2] == [REPO]) - 1  # bloque de privacidad, justo antes del código abierto
-    _s[_j] = _s[_j] + ' ' + PRIV[_k]
+    _s[_j] = _s[_j] + SEP(_k) + PRIV[_k]
     D[_k] = '\n\n'.join(_s)
 
 # 2.2.10: lo que nos distingue, al principio (pedido del usuario): imágenes y artefactos, gratis y de código abierto
@@ -973,7 +974,7 @@ TOC = {
 }
 for _k in D:
     _s = D[_k].split('\n\n')
-    _s[1] = _s[1] + ' ' + FREE[_k]
+    _s[1] = _s[1] + SEP(_k) + FREE[_k]
     _i = next(i for i, b in enumerate(_s) if b.startswith(MORE[_k].split('\n')[0]))
     _l = _s[_i].split('\n')
     _l.insert(2, TOC[_k])  # después de Markdown
@@ -991,7 +992,7 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(out, 'descripciones'), exist_ok=True)
     blocks = []
     for k, text in D.items():
-        assert len(text) < 16000, k
+        assert len(text) <= 9700, (k, len(text))  # la consola no admite más de 10.000 por idioma
         open(os.path.join(out, 'descripciones', f'{k}.txt'), 'w', encoding='utf-8').write(text)
         blocks.append(f'''<section id="{k}"><header><h2>{NAMES[k]}</h2><span>{len(text)} caracteres</span>
 <button type="button" data-target="t-{k}">Copiar</button></header>
@@ -1013,7 +1014,7 @@ button.ok{{background:#1e8e3e}}
 textarea{{width:100%;box-sizing:border-box;margin-top:10px;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid #dde3ea;border-radius:8px;padding:10px;resize:vertical;background:#fafbfc}}
 </style></head><body><main>
 <h1>IA → PDF · Descripciones para la Chrome Web Store</h1>
-<p class="intro">En la ficha (Store listing), elige cada idioma en el selector de arriba, pega su descripción y guarda. Todas dicen lo mismo que la española, para evitar el aviso de «Mismatching metadata».</p>
+<p class="intro">En la ficha (Store listing), elige cada idioma en el selector de arriba, pega su descripción y guarda. Cada idioma de la consola tiene su propia descripción (quien visita la ficha ve la de su idioma; si no hay, la española). Todas dicen lo mismo que la española, para evitar el aviso de «Mismatching metadata».</p>
 <nav>{nav}</nav>
 {''.join(blocks)}
 </main>
