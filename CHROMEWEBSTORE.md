@@ -6,7 +6,7 @@
 **Cómo subirla:** en la consola de desarrollador abre el elemento existente → **Package → Upload new package** → el zip del [último release](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) (o `dist/ia-pdf-md-ia-<versión>.zip` de `./build.sh`). No crees un elemento nuevo, para conservar usuarios, valoraciones e ID.
 
 **Al subir la 2.2.10, en la consola (todo cambia desde la 2.1.2 publicada):**
-- *Store listing → Description*: pegar **cada uno de los 15 idiomas** (`store/descripciones/<idioma>.txt` o `store/descripciones.html`), o en todos la combinada `store/descripcion-combinada.txt` (9.388 caracteres; la consola no admite más de 10.000). Lo que aún se está probando lleva «(en pruebas)».
+- *Store listing → Description*: elegir cada uno de los 15 idiomas en el selector de la consola y pegar **su** descripción completa (`store/descripciones/<idioma>.txt` o `store/descripciones.html`). Quien visita la ficha ve la de su idioma (si no hay, la española), así que no hace falta una combinada. Lo que aún se está probando lleva «(en pruebas)».
 - *Store listing → imágenes*: promo, marquesina y 5 capturas por idioma (ver «Imágenes» abajo y `store/chrome/LEEME.md`).
 - *Privacy practices*: pegar el propósito único y **todas** las justificaciones de abajo (nuevas en la 2.2.8 y vigentes en la 2.2.10; incluyen `sidePanel`).
 - El nombre y la descripción breve salen del manifest (ya traducidos en el zip).
@@ -25,9 +25,7 @@ IA → PDF · MD · IA
 Guarda tus chats de ChatGPT, Claude o Gemini en PDF o Markdown, con código e imágenes, o pásalos a otra IA para seguir allí.
 ```
 
-**Descripción** — una de estas dos opciones, generadas por los scripts (no editarlas a mano):
-- Por idioma: `store/descripciones/<idioma>.txt` (`python3 tools/store_descriptions.py`).
-- Combinada, la misma en todos los idiomas: `store/descripcion-combinada.txt` (`python3 tools/store_combined.py`, que falla si pasa de 9.700 caracteres; la consola no admite más de 10.000). Español e inglés en versión compacta; los otros 13 idiomas, un párrafo cada uno.
+**Descripción** — una por idioma, completa y con el mismo contenido que la española: `store/descripciones/<idioma>.txt` (`python3 tools/store_descriptions.py`, que falla si alguna pasa de 9.700 caracteres; la consola no admite más de 10.000). No editarlas a mano. La combinada multilingüe se quitó el 15-12-2026: cada idioma de la consola tiene su propia descripción.
 
 No volver a poner listas de nombres de IAs: Google lo considera keyword stuffing (rechazo «Yellow Argon»); como mucho 5 plataformas, y la lista completa por enlace (README `#funciona-con`).
 

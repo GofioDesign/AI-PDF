@@ -30,8 +30,8 @@ extension/
 tools/
   locales.py        FUENTE ÚNICA de los textos de los 15 idiomas → `python3 tools/locales.py` regenera _locales
   news.py           notas de novedades por versión (15 idiomas); locales.py las incluye
-  store_descriptions.py / store_combined.py   generan las descripciones de la tienda por idioma y la combinada (<10 000, lo comprueba el script)
-store/              capturas (chrome/vista, chrome/LEEME.md), bienvenida/, ejemplo.pdf, og/, descripciones (descripciones/<idioma>.txt, descripcion-combinada.txt)
+  store_descriptions.py   genera la descripción completa de la tienda en cada idioma (≤9 700, lo comprueba; cada idioma de la consola tiene la suya)
+store/              capturas (chrome/vista, chrome/LEEME.md), bienvenida/, ejemplo.pdf, og/, descripciones (descripciones/<idioma>.txt, descripciones.html)
 build.sh            genera dist/ia-pdf-md-ia-<versión>.zip (archivos en la raíz del zip)
 .github/workflows/release.yml   al llegar a main una versión nueva del manifest, crea el release v<versión> con el zip
 tools/release_notes.py         notas del release = fila de esa versión en el Historial de CHROMEWEBSTORE.md
