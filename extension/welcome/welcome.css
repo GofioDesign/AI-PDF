@@ -230,3 +230,7 @@ body[data-step="done"] .wiz-nav { justify-content: flex-start; }
 .typing:empty::before { content: '\200b'; }
 @keyframes caret { 50% { border-color: transparent; } }
 @media (prefers-reduced-motion: reduce) { .typing { animation: none; border-right: 0; } }
+
+/* Franja «Apoya el proyecto» (2.2.12): en cada paso; en la pantalla final ya está en grande */
+#supportBox .support-bar { margin: 20px 0 0; }
+body[data-step="done"] #supportBox { display: none; }

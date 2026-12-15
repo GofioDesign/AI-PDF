@@ -61,6 +61,9 @@ if (versions.includes('2.2.0')) {
   renderAiMenu(document.getElementById('aiMenu'));
 }
 
+// «Apoya el proyecto»: donar, compartir, valorar e ideas, arriba y a la vista
+renderSupport(document.getElementById('support'), { rate: true });
+
 // «No abrir esta página en las próximas actualizaciones»
 const off = document.getElementById('off');
 chrome.storage.local.get('newsOff').then(({ newsOff }) => { off.checked = !!newsOff; });

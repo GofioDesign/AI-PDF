@@ -247,6 +247,21 @@
   "toc": {
     "message": "Spis treści"
   },
+  "supportTitle": {
+    "message": "Podoba ci się? Pomóż jej się rozwijać."
+  },
+  "supportText": {
+    "message": "Jest darmowa, bez reklam i open source. Tak możesz pomóc:"
+  },
+  "supportDonate": {
+    "message": "Wesprzyj"
+  },
+  "supportRate": {
+    "message": "Oceń"
+  },
+  "supportIdeas": {
+    "message": "Pomysły i kod na GitHubie"
+  },
   "sendTo": {
     "message": "Wyślij do:"
   },
@@ -315,6 +330,9 @@
   },
   "historyTitle": {
     "message": "Historia wersji"
+  },
+  "history2212": {
+    "message": "Darowizna, udostępnianie i współpraca widoczne w powitaniu i nowościach."
   },
   "history2211": {
     "message": "Uporządkowany pasek, z ustawieniami w „Opcje”."
@@ -416,7 +434,10 @@
     "message": "Wszystkie zmiany na GitHubie"
   },
   "newsVersions": {
-    "message": "2.2.11,2.2.10,2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.12,2.2.11,2.2.10,2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_12": {
+    "message": "<strong>Wesprzyj projekt</strong>: darowizna, udostępnianie i współpraca – teraz dobrze widoczne w powitaniu i na tej stronie."
   },
   "news_2_2_11": {
     "message": "<strong>Nowy pasek</strong>: akcje w jednym rzędzie, ustawienia widoku w „Opcje”."

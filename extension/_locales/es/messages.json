@@ -247,6 +247,21 @@
   "toc": {
     "message": "Índice"
   },
+  "supportTitle": {
+    "message": "¿Te gusta? Ayúdanos a que siga creciendo."
+  },
+  "supportText": {
+    "message": "Es gratis, sin anuncios y de código abierto. Así puedes colaborar:"
+  },
+  "supportDonate": {
+    "message": "Donar"
+  },
+  "supportRate": {
+    "message": "Valórala"
+  },
+  "supportIdeas": {
+    "message": "Ideas y código en GitHub"
+  },
   "sendTo": {
     "message": "Pasar a:"
   },
@@ -315,6 +330,9 @@
   },
   "historyTitle": {
     "message": "Historial de versiones"
+  },
+  "history2212": {
+    "message": "Donar, compartir y colaborar, a la vista en la bienvenida y en las novedades."
   },
   "history2211": {
     "message": "Barra de la vista más ordenada, con los ajustes en «Opciones»."
@@ -416,7 +434,10 @@
     "message": "Todos los cambios en GitHub"
   },
   "newsVersions": {
-    "message": "2.2.11,2.2.10,2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+    "message": "2.2.12,2.2.11,2.2.10,2.2.9,2.2.7,2.2.6,2.2.5,2.2.0,2.1.3,2.1.2,2.1.1,2.1.0"
+  },
+  "news_2_2_12": {
+    "message": "<strong>Apoya el proyecto</strong>: donar, compartir y colaborar, ahora a la vista en la bienvenida y en esta página."
   },
   "news_2_2_11": {
     "message": "<strong>Barra renovada</strong>: las acciones, en una fila; las casillas de la vista, en «Opciones»."

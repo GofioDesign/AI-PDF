@@ -1,11 +1,11 @@
 # Chrome Web Store — IA → PDF · MD · IA
 
-> Última actualización: 2026-12-15 · Versión 2.2.11 (publicada en la tienda: la 2.1.2, según sus estadísticas: 1.5.1, 2.0.0 y 2.1.2; de la 2.1.3 a la 2.2.11, pendientes de enviar)
+> Última actualización: 2026-12-15 · Versión 2.2.12 (publicada en la tienda: la 2.1.2, según sus estadísticas: 1.5.1, 2.0.0 y 2.1.2; de la 2.1.3 a la 2.2.12, pendientes de enviar)
 > Elemento existente: `debjfadjodahfmiabgdclllhgoggaiap` (antes «ChatGPT → Vista limpia + impresión», v1.5.1)
 
 **Cómo subirla:** en la consola de desarrollador abre el elemento existente → **Package → Upload new package** → el zip del [último release](https://github.com/GofioDesign/IA-PDF.MD.IA/releases/latest) (o `dist/ia-pdf-md-ia-<versión>.zip` de `./build.sh`). No crees un elemento nuevo, para conservar usuarios, valoraciones e ID.
 
-**Al subir la 2.2.11, en la consola (todo cambia desde la 2.1.2 publicada):**
+**Al subir la 2.2.12, en la consola (todo cambia desde la 2.1.2 publicada):**
 - *Store listing → Description*: elegir cada uno de los 15 idiomas en el selector de la consola y pegar **su** descripción completa (`store/descripciones/<idioma>.txt` o `store/descripciones.html`). Quien visita la ficha ve la de su idioma (si no hay, la española), así que no hace falta una combinada. Lo que aún se está probando lleva «(en pruebas)».
 - *Store listing → imágenes*: promo, marquesina y 5 capturas por idioma (ver «Imágenes» abajo y `store/chrome/LEEME.md`).
 - *Privacy practices*: pegar el propósito único y **todas** las justificaciones de abajo (nuevas en la 2.2.8 y vigentes en la 2.2.10; incluyen `sidePanel`).
@@ -103,6 +103,7 @@ https://github.com/GofioDesign/IA-PDF.MD.IA/blob/main/PRIVACY.md
 
 | Versión | Fecha | Cambios | Estado |
 |---|---|---|---|
+| 2.2.12 | 2026-12-15 | Franja «Apoya el proyecto» con el formato del aviso de valoración: en la bienvenida (cada paso; la pantalla final mantiene la donación en grande) y arriba en la página de novedades. Botones Donar (PayPal), Compártela, Valórala (solo en novedades) e Ideas y código en GitHub. Nota de novedades. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.11 | 2026-12-15 | Barra de la vista remodelada: en la primera fila «Imprimir / Guardar PDF» y los botones .md, Copiar y .zip, más «Opciones» (desplegable con las casillas y el tamaño) y los desplegables de hilos y ramas; debajo «Pasar a»; abajo la nota de impresión con Más extensiones, Apoya el proyecto y Compártela. Propiedades lógicas para idiomas de derecha a izquierda. Capturas regeneradas. Nota de novedades. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.10 | 2026-12-14 | Índice con enlaces al principio de la vista, del PDF (los enlaces internos se conservan) y del .md (anclas `<a id>`): una entrada por pregunta (o por su respuesta si se ocultan mis mensajes) y por cada hilo o rama visible; casilla «Índice». Descripción: al principio, que exporta imágenes y artefactos y que es gratis, sin límites y de código abierto; viñeta del índice. Nota de novedades. Sin permisos nuevos. | Pendiente de enviar |
 | 2.2.9 | 2026-12-13 | Botón «Compártela» (Mastodon, Bluesky, diaspora*, correo, copiar enlace y, si Chrome lo ofrece, el menú del sistema) junto a «Apoya el proyecto» en la vista, en el aviso de donación y en la pantalla final de la bienvenida; enlaza a la ficha de la tienda. No sale en el PDF. Nota de novedades. Sin permisos nuevos. | Pendiente de enviar |

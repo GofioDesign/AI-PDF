@@ -47,6 +47,23 @@ PAGE = {
 # Notas por versión, de la más nueva a la más antigua. Cada elemento de la
 # lista es un punto; puede llevar <strong>.
 NOTES = {
+  '2.2.12': {
+    'es': ['<strong>Apoya el proyecto</strong>: donar, compartir y colaborar, ahora a la vista en la bienvenida y en esta página.'],
+    'en': ['<strong>Support the project</strong>: donate, share and contribute, now easy to find in the welcome and on this page.'],
+    'fr': ['<strong>Soutenir le projet</strong> : faire un don, partager et contribuer, désormais bien visibles dans l’accueil et sur cette page.'],
+    'de': ['<strong>Projekt unterstützen</strong>: Spenden, Teilen und Mitmachen, jetzt gut sichtbar in der Begrüßung und auf dieser Seite.'],
+    'it': ['<strong>Sostieni il progetto</strong>: donare, condividere e contribuire, ora ben visibili nel benvenuto e in questa pagina.'],
+    'pt_BR': ['<strong>Apoie o projeto</strong>: doar, compartilhar e colaborar, agora em destaque nas boas-vindas e nesta página.'],
+    'pt_PT': ['<strong>Apoie o projeto</strong>: doar, partilhar e colaborar, agora em destaque nas boas-vindas e nesta página.'],
+    'nl': ['<strong>Steun het project</strong>: doneren, delen en meewerken, nu goed zichtbaar in het welkom en op deze pagina.'],
+    'pl': ['<strong>Wesprzyj projekt</strong>: darowizna, udostępnianie i współpraca – teraz dobrze widoczne w powitaniu i na tej stronie.'],
+    'tr': ['<strong>Projeye destek</strong>: bağış, paylaşım ve katkı artık karşılama ekranında ve bu sayfada göz önünde.'],
+    'ru': ['<strong>Поддержать проект</strong>: пожертвовать, поделиться и помочь — теперь на виду в приветствии и на этой странице.'],
+    'ja': ['<strong>プロジェクトを応援</strong>：寄付・シェア・協力の方法を、ようこそ画面とこのページで見つけやすくしました。'],
+    'ko': ['<strong>프로젝트 응원</strong>: 후원, 공유, 참여 방법을 환영 화면과 이 페이지에서 바로 볼 수 있어요.'],
+    'zh_CN': ['<strong>支持项目</strong>：捐赠、分享和参与，现在在欢迎页和本页一眼可见。'],
+    'zh_TW': ['<strong>支持專案</strong>：捐款、分享和參與，現在在歡迎頁和本頁一眼可見。'],
+  },
   '2.2.11': {
     'es': ['<strong>Barra renovada</strong>: las acciones, en una fila; las casillas de la vista, en «Opciones».'],
     'en': ['<strong>Redesigned toolbar</strong>: actions in one row, view settings under “Options”.'],
